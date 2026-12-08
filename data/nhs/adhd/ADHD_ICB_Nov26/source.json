@@ -1,0 +1,13 @@
+{
+  "dataset": "adhd",
+  "original_file": "ADHD_ICB_Nov26.csv",
+  "original_sha256": "bab95606f029017891785c89f3282716c822abfe2bf50bd665e2904140503553",
+  "original_bytes": 4801749,
+  "extracted": "2026-12-08",
+  "files": [
+    {
+      "file": "ADHD_ICB_Nov26.csv",
+      "rows_kept": 972
+    }
+  ]
+}
