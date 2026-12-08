@@ -3,7 +3,7 @@
 # Where GOV.UK gives only a month, set `date` to the last day of that month (for
 # sorting) and `display` to the month as GOV.UK prints it.
 # Check https://www.gov.uk/search/research-and-statistics?content_store_document_type=upcoming_statistics
-checked: 2026-11-10
+checked: 2026-12-08
 releases:
   - key: tribunals
     title: Tribunals statistics quarterly, July to September 2026
@@ -14,39 +14,43 @@ releases:
   - key: ehcp
     title: "Education, health and care plans: reporting year 2027"
     covers: Plans in place in January 2027, and requests, 20-week timeliness, annual reviews and tribunal appeal rates for the 2026 calendar year
-    date: 2027-06-24
+    date: 2027-06-30
+    display: June 2027
     status: provisional
     url: https://www.gov.uk/government/statistics/announcements/education-health-and-care-plans-reporting-year-2027
   - key: sen
     title: "Special educational needs in England: academic year 2026/27"
     covers: Pupils with EHC plans and on SEN support in the January 2027 school census
-    date: 2027-06-24
+    date: 2027-06-30
+    display: June 2027
     status: provisional
     url: https://www.gov.uk/government/statistics/announcements/special-educational-needs-in-england-academic-year-202627
   - key: ehe
     title: "Elective home education: Autumn term 2026/27"
     covers: Children electively home educated in each council area, autumn term 2026
-    date: 2027-01-28
+    date: 2027-01-31
+    display: January 2027
     status: provisional
     url: https://www.gov.uk/government/statistics/announcements/elective-home-education-autumn-term-202627
   - key: cme
     title: "Children missing education: Autumn term 2026/27"
     covers: Children missing education in each council area, autumn term 2026
-    date: 2027-01-28
+    date: 2027-01-31
+    display: January 2027
     status: provisional
     url: https://www.gov.uk/government/statistics/announcements/children-missing-education-autumn-term-202627
   - key: capacity
     title: "School capacity in England: academic year 2025 to 2026"
     covers: Special school places and specialist places in mainstream schools in May 2026, and councils' forecasts of pupils needing a specialist place
-    date: 2027-03-25
+    date: 2027-03-31
+    display: March 2027
     status: provisional
     url: https://www.gov.uk/government/statistics/announcements/school-capacity-in-england-academic-year-2025-to-2026
   - key: ks2_revised
     title: "Key stage 2 attainment (revised): 2026"
     covers: Revised results at the end of primary school for 2025/26, replacing the provisional figures
-    date: 2026-12-31
-    display: December 2026
-    status: provisional
+    date: 2026-12-10
+    status: confirmed
     url: https://www.gov.uk/government/statistics/announcements/key-stage-2-attainment-revised-2026
   - key: ks4_revised
     title: Key stage 4 performance 2026 (revised)
@@ -76,3 +80,10 @@ releases:
     display: March to April 2027
     status: provisional
     url: https://www.gov.uk/government/statistics/announcements/outcomes-for-children-in-need-including-children-looked-after-by-local-authorities-in-england-2025-to-2026
+  - key: exclusions
+    title: Suspensions and permanent exclusions in England, 2025 to 2026
+    covers: Suspensions and permanent exclusions for the full 2025/26 school year, including pupils with an EHC plan or on SEN support
+    date: 2027-07-31
+    display: July 2027
+    status: provisional
+    url: https://www.gov.uk/government/statistics/announcements/suspensions-and-permanent-exclusions-in-england-2025-to-2026

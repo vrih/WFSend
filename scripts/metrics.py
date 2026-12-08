@@ -1547,8 +1547,24 @@ def adhd():
 
     def metric(id_, fn, unit, title, explain):
         return {"id": id_, "unit": unit, "title": title, "explain": explain, "series": series(fn), "periods": periods}
+
+    # A falling "year or more" share can mean more new referrals, not shorter
+    # waits. Compare North East London with 6 months earlier, and say so when
+    # the share fell while the list grew and the long-waiting count held.
+    nel = "North East London"
+    def long_waits(m):
+        v = vals[m].get(nel, {})
+        return v["ADHD003c"] + v["ADHD003d"] if None not in (v.get("ADHD003c"), v.get("ADHD003d")) else None
+    shift = None
+    if len(order) > 6:
+        a, b = order[-7], order[-1]
+        la, lb, wa, wb = long_waits(a), long_waits(b), vals[a][nel]["ADHD003"], vals[b][nel]["ADHD003"]
+        sa, sb = share("ADHD003c", "ADHD003d")(vals[a][nel]), share("ADHD003c", "ADHD003d")(vals[b][nel])
+        if None not in (la, lb) and sa - sb >= 5 and wb >= wa * 1.1 and abs(lb - la) <= la * 0.1:
+            shift = {"from": _month(a), "to": _month(b), "long_from": la, "long_to": lb,
+                     "waiting_from": wa, "waiting_to": wb, "share_from": sa, "share_to": sb}
     return {
-        "latest": periods[-1], "periods": periods,
+        "latest": periods[-1], "periods": periods, "shift": shift,
         "waiting": metric("adhd_waiting", lambda v: v.get("ADHD003"), "count", "Children with an open referral",
                           "Children aged 5 to 17 with an open referral that may be for an ADHD assessment, at the end of the month."),
         "over52": metric("adhd_over52", share("ADHD003c", "ADHD003d"), "percent", "Open referrals that have been open for a year or more",

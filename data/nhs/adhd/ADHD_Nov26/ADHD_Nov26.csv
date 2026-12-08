@@ -1,0 +1,1299 @@
+REPORTING_PERIOD_START_DATE,REPORTING_PERIOD_END_DATE,BREAKDOWN,PRIMARY_LEVEL,PRIMARY_LEVEL_DESCRIPTION,INDICATOR_ID,VALUE
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003,4705
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003,149475
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD003,446885
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003,234300
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD003,25
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003a,210
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003a,15355
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD003a,50360
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003a,34840
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD003a,10
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003b,780
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003b,44535
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD003b,144755
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003b,70240
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD003b,10
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003c,1195
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003c,36485
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD003c,116260
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003c,50585
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003d,2525
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003d,53095
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD003d,135510
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003d,78630
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD003d,*
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004,2815
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004,112575
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD004,338875
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004,143550
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD004,20
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004a,180
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004a,13630
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD004a,44225
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004a,32350
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD004a,10
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004b,570
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004b,33185
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD004b,105825
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004b,51100
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD004b,10
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004c,760
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004c,24245
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD004c,77050
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004c,30890
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004d,1300
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004d,41520
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD004d,111775
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004d,29205
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD004d,*
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005,1890
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005,36900
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD005,108010
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005,90750
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005a,565
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005a,15030
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD005a,48125
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005a,33795
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD005a,*
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005b,225
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005b,14120
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD005b,44650
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005b,29245
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD005b,*
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005c,305
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005c,3730
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD005c,6570
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005c,14060
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005d,795
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005d,4015
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD005d,8670
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005d,13650
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006,205
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006,3320
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD006,9580
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006,9510
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006a,70
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006a,1070
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD006a,3040
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006a,3055
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006b,55
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006b,805
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD006b,2555
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006b,2615
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006c,10
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006c,415
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD006c,1305
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006c,1410
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006d,70
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1030
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD006d,2675
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006d,2430
+01/09/2026,30/09/2026,Age Group,0 to 4,People aged 0 to 4,ADHD007,115
+01/09/2026,30/09/2026,Age Group,18 to 24,People aged 18 to 24,ADHD007,5840
+01/09/2026,30/09/2026,Age Group,25+,People aged 25+,ADHD007,17825
+01/09/2026,30/09/2026,Age Group,5 to 17,People aged 5 to 17,ADHD007,14605
+01/09/2026,30/09/2026,Age Group,Unknown,People aged Unknown,ADHD007,*
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003,5485
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003,140685
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD003,423475
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003,225295
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD003,20
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003a,270
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003a,16260
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD003a,55365
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003a,33885
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD003a,10
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003b,1015
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003b,43060
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD003b,140055
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003b,63780
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD003b,5
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003c,1470
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003c,33500
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD003c,106675
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003c,50050
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003d,2735
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003d,47865
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD003d,121380
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003d,77580
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD003d,*
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004,3595
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004,105240
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD004,319370
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004,139165
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD004,20
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004a,240
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004a,14560
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD004a,48885
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004a,31300
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD004a,10
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004b,815
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004b,31470
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD004b,100285
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004b,46905
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD004b,5
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004c,1070
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004c,22145
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD004c,70855
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004c,31260
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004d,1465
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004d,37065
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD004d,99340
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004d,29700
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD004d,*
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005,1895
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005,35450
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD005,104110
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005,86125
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005a,565
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005a,14355
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD005a,45850
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005a,32465
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005b,230
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005b,13795
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD005b,43860
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005b,27180
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD005b,*
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005c,270
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005c,3550
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD005c,6400
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005c,13475
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005d,830
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005d,3745
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD005d,7995
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005d,13010
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006,145
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006,3655
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD006,10440
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006,9510
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006a,65
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006a,1250
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD006a,3740
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006a,2980
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006b,10
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006b,665
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD006b,2175
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006b,3000
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006c,10
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006c,515
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD006c,1330
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006c,1365
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006d,55
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1220
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD006d,3195
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006d,2160
+01/08/2026,31/08/2026,Age Group,0 to 4,People aged 0 to 4,ADHD007,90
+01/08/2026,31/08/2026,Age Group,18 to 24,People aged 18 to 24,ADHD007,5690
+01/08/2026,31/08/2026,Age Group,25+,People aged 25+,ADHD007,19000
+01/08/2026,31/08/2026,Age Group,5 to 17,People aged 5 to 17,ADHD007,9475
+01/08/2026,31/08/2026,Age Group,Unknown,People aged Unknown,ADHD007,*
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003,5510
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003,149870
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD003,444680
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003,225070
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD003,15
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003a,310
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003a,16700
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD003a,55820
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003a,31405
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD003a,5
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003b,1005
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003b,44450
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD003b,144070
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003b,61170
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD003b,*
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003c,1450
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003c,36270
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD003c,112940
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003c,53085
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD003c,*
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003d,2745
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003d,52450
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD003d,131850
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003d,79415
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD003d,*
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004,3705
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004,113710
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD004,340860
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004,138890
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD004,15
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004a,265
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004a,14855
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD004a,48650
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004a,28170
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD004a,5
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004b,795
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004b,32585
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD004b,103660
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004b,45395
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD004b,*
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004c,1085
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004c,25545
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD004c,80160
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004c,33870
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD004c,*
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004d,1555
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004d,40725
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD004d,108390
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004d,31460
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD004d,*
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005,1805
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005,36155
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD005,103815
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005,86180
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005a,590
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005a,14370
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD005a,44885
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005a,33325
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD005a,*
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005b,230
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005b,13955
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD005b,43570
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005b,27150
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD005b,*
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005c,230
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005c,3780
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD005c,6770
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005c,13270
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005d,750
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005d,4050
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD005d,8590
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005d,12435
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006,165
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006,4450
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD006,12225
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006,11085
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006a,95
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006a,1185
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD006a,3545
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006a,4675
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006b,15
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006b,875
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD006b,2460
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006b,2535
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006c,10
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006c,670
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD006c,1890
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006c,1340
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006d,50
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1715
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD006d,4330
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006d,2535
+01/07/2026,31/07/2026,Age Group,0 to 4,People aged 0 to 4,ADHD007,165
+01/07/2026,31/07/2026,Age Group,18 to 24,People aged 18 to 24,ADHD007,6325
+01/07/2026,31/07/2026,Age Group,25+,People aged 25+,ADHD007,20730
+01/07/2026,31/07/2026,Age Group,5 to 17,People aged 5 to 17,ADHD007,12505
+01/07/2026,31/07/2026,Age Group,Unknown,People aged Unknown,ADHD007,5
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003,5510
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003,147155
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD003,432785
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003,216405
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD003,15
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003a,305
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003a,16250
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD003a,53180
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003a,29850
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD003a,10
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003b,1070
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003b,43910
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD003b,142935
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003b,57380
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD003b,*
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003c,1425
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003c,35000
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD003c,106725
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003c,51895
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD003c,*
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003d,2710
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003d,51995
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD003d,129950
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003d,77280
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD003d,*
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004,3790
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004,112085
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD004,333200
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004,132655
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD004,15
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004a,250
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004a,14465
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD004a,46480
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004a,26545
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD004a,10
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004b,845
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004b,31885
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD004b,101665
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004b,42265
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD004b,*
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004c,1075
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004c,25240
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD004c,78030
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004c,33180
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD004c,*
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004d,1620
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004d,40495
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD004d,107025
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004d,30670
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD004d,*
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005,1720
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005,35075
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD005,99590
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005,83745
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005a,595
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005a,13615
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD005a,41390
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005a,32735
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005b,225
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005b,13730
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD005b,43110
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005b,26575
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD005b,*
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005c,220
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005c,3735
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD005c,6750
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005c,12745
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005d,675
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005d,3995
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD005d,8335
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005d,11690
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006,195
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006,4655
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD006,13140
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006,9880
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006a,95
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006a,1035
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD006a,3035
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006a,4090
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006b,10
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006b,905
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD006b,2450
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006b,2375
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006c,20
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006c,795
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD006c,2500
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006c,1075
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006d,75
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1925
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD006d,5150
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006d,2340
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD006d,*
+01/06/2026,30/06/2026,Age Group,0 to 4,People aged 0 to 4,ADHD007,140
+01/06/2026,30/06/2026,Age Group,18 to 24,People aged 18 to 24,ADHD007,6455
+01/06/2026,30/06/2026,Age Group,25+,People aged 25+,ADHD007,21190
+01/06/2026,30/06/2026,Age Group,5 to 17,People aged 5 to 17,ADHD007,11665
+01/06/2026,30/06/2026,Age Group,Unknown,People aged Unknown,ADHD007,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003,5545
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003,131130
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD003,377825
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003,202880
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD003,15
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003a,380
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003a,14160
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD003a,44960
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003a,24050
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD003a,10
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003b,1080
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003b,35835
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD003b,116835
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003b,52860
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD003b,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003c,1410
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003c,29870
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD003c,88375
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003c,50775
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD003c,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003d,2670
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003d,51270
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD003d,127655
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003d,75195
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD003d,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004,3955
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004,97585
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD004,283580
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004,122485
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD004,15
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004a,340
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004a,12290
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD004a,38105
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004a,20725
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD004a,10
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004b,840
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004b,24110
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD004b,76270
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004b,39015
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD004b,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004c,1085
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004c,21070
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD004c,63760
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004c,32690
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD004c,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004d,1690
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004d,40115
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD004d,105450
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004d,30050
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD004d,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005,1590
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005,33550
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD005,94240
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005,80395
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005a,590
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005a,12720
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD005a,37960
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005a,31775
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005b,225
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005b,13375
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD005b,41800
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005b,25550
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD005b,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005c,200
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005c,3585
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD005c,6580
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005c,12120
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005d,575
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005d,3865
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD005d,7900
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005d,10945
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006,180
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006,3990
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD006,10635
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006,9425
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006a,105
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006a,950
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD006a,2535
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006a,3680
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006b,15
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006b,750
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD006b,2375
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006b,2845
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD006b,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006c,20
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006c,525
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD006c,1465
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006c,1020
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006d,45
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1765
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD006d,4260
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006d,1880
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD006d,*
+01/05/2026,31/05/2026,Age Group,0 to 4,People aged 0 to 4,ADHD007,195
+01/05/2026,31/05/2026,Age Group,18 to 24,People aged 18 to 24,ADHD007,5005
+01/05/2026,31/05/2026,Age Group,25+,People aged 25+,ADHD007,15910
+01/05/2026,31/05/2026,Age Group,5 to 17,People aged 5 to 17,ADHD007,9115
+01/05/2026,31/05/2026,Age Group,Unknown,People aged Unknown,ADHD007,10
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003,3350
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003,124105
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD003,353535
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003,178390
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD003,10
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003a,265
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003a,13845
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD003a,42790
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003a,21685
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD003a,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003b,775
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003b,33265
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD003b,107880
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003b,43180
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD003b,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003c,940
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003c,27955
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD003c,81650
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003c,46660
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD003c,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003d,1365
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003d,49040
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD003d,121220
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003d,66870
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD003d,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004,1950
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004,92145
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD004,264870
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004,103675
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD004,10
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004a,225
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004a,11670
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD004a,35170
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004a,18165
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD004a,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004b,535
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004b,22210
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD004b,69455
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004b,30660
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD004b,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004c,645
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004c,20105
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD004c,60475
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004c,29335
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD004c,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004d,540
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004d,38160
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD004d,99770
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004d,25510
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD004d,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005,1400
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005,31960
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD005,88670
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005,74715
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005a,585
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005a,11885
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD005a,34585
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005a,30055
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005b,215
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005b,12920
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD005b,40450
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005b,23975
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD005b,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005c,160
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005c,3375
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD005c,6115
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005c,10970
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005d,440
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005d,3780
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD005d,7520
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005d,9720
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006,165
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006,3820
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD006,10920
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006,7525
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006a,95
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006a,980
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD006a,2690
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006a,3185
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006b,10
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006b,780
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD006b,2545
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006b,1185
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD006b,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006c,15
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006c,500
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD006c,1585
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006c,1000
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD006c,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006d,50
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1560
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD006d,4095
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006d,2160
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD006d,*
+01/04/2026,30/04/2026,Age Group,0 to 4,People aged 0 to 4,ADHD007,130
+01/04/2026,30/04/2026,Age Group,18 to 24,People aged 18 to 24,ADHD007,4490
+01/04/2026,30/04/2026,Age Group,25+,People aged 25+,ADHD007,13580
+01/04/2026,30/04/2026,Age Group,5 to 17,People aged 5 to 17,ADHD007,8230
+01/04/2026,30/04/2026,Age Group,Unknown,People aged Unknown,ADHD007,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003,3310
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003,113875
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD003,324540
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003,181205
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD003,20
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003a,295
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003a,12790
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD003a,39585
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003a,21525
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD003a,15
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003b,800
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003b,29085
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD003b,93615
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003b,43625
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD003b,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003c,870
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003c,26085
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD003c,77190
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003c,47600
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD003c,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003d,1345
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003d,45915
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD003d,114150
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003d,68455
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD003d,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004,1965
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004,82450
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD004,235885
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004,100000
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD004,20
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004a,250
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004a,10720
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD004a,31970
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004a,17860
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD004a,15
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004b,530
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004b,18280
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD004b,56035
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004b,30535
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD004b,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004c,560
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004c,18960
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD004c,57955
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004c,28195
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD004c,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004d,625
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004d,34495
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD004d,89925
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004d,23410
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD004d,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005,1340
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005,31425
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD005,88655
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005,81200
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005a,610
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005a,11030
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD005a,31855
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005a,31785
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005b,230
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005b,13200
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD005b,42220
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005b,27580
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD005b,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005c,190
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005c,3420
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD005c,6840
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005c,11485
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005d,310
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005d,3775
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD005d,7735
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005d,10350
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006,455
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006,3715
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD006,10585
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006,11830
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006a,110
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006a,910
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD006a,2185
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006a,3730
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006b,15
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006b,610
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD006b,1965
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006b,2495
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD006b,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006c,35
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006c,655
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD006c,2080
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006c,1505
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD006c,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006d,295
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1540
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD006d,4360
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006d,4095
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD006d,*
+01/03/2026,31/03/2026,Age Group,0 to 4,People aged 0 to 4,ADHD007,195
+01/03/2026,31/03/2026,Age Group,18 to 24,People aged 18 to 24,ADHD007,5155
+01/03/2026,31/03/2026,Age Group,25+,People aged 25+,ADHD007,15145
+01/03/2026,31/03/2026,Age Group,5 to 17,People aged 5 to 17,ADHD007,11225
+01/03/2026,31/03/2026,Age Group,Unknown,People aged Unknown,ADHD007,15
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003,3340
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003,119420
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD003,336550
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003,177990
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD003,15
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003a,295
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003a,11955
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD003a,35960
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003a,18835
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD003a,*
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003b,830
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003b,29480
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD003b,95345
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003b,44565
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD003b,*
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003c,870
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003c,27940
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD003c,81355
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003c,47085
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD003c,*
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003d,1345
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003d,50050
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD003d,123890
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003d,67500
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD003d,5
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004,2025
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004,86590
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD004,241520
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004,98225
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD004,15
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004a,260
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004a,10195
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD004a,29950
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004a,15465
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD004a,*
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004b,540
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004b,18440
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD004b,56310
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004b,30410
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD004b,*
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004c,590
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004c,19475
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD004c,56390
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004c,28065
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD004c,*
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004d,630
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004d,38475
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD004d,98875
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004d,24285
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD004d,5
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005,1320
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005,32830
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD005,95030
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005,79760
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005a,600
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005a,9920
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD005a,27715
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005a,31780
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005b,220
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005b,14635
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD005b,48245
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005b,27990
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005c,185
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005c,4420
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD005c,11480
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005c,10830
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005d,315
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005d,3860
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD005d,7585
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005d,9165
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006,200
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006,3505
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD006,9010
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006,8290
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006a,110
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006a,750
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD006a,1840
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006a,3150
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006b,10
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006b,580
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD006b,1740
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006b,1515
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD006b,*
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006c,40
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006c,550
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD006c,1340
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006c,1085
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD006c,*
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006d,40
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1625
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD006d,4085
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006d,2540
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD006d,*
+01/02/2026,28/02/2026,Age Group,0 to 4,People aged 0 to 4,ADHD007,190
+01/02/2026,28/02/2026,Age Group,18 to 24,People aged 18 to 24,ADHD007,4695
+01/02/2026,28/02/2026,Age Group,25+,People aged 25+,ADHD007,14075
+01/02/2026,28/02/2026,Age Group,5 to 17,People aged 5 to 17,ADHD007,9470
+01/02/2026,28/02/2026,Age Group,Unknown,People aged Unknown,ADHD007,*
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003,3300
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003,116575
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD003,326100
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003,169265
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD003,20
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003a,310
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003a,11655
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD003a,35730
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003a,17190
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD003a,10
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003b,895
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003b,29850
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD003b,95745
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003b,43530
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD003b,*
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003c,845
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003c,27245
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD003c,78315
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003c,45250
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD003c,*
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD003d,1245
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD003d,47825
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD003d,116310
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD003d,63300
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD003d,5
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004,2030
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004,88590
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD004,249530
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004,92785
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD004,20
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004a,265
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004a,10100
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD004a,30235
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004a,14530
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD004a,10
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004b,610
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004b,18850
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD004b,56965
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004b,29385
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD004b,*
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004c,580
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004c,22360
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD004c,67340
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004c,27065
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD004c,*
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD004d,575
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD004d,37280
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD004d,94995
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD004d,21805
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD004d,5
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005,1270
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005,27985
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD005,76570
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005,76480
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005a,600
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005a,9135
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD005a,24865
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005a,31020
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD005a,*
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005b,215
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005b,11935
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD005b,38035
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005b,26760
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005c,175
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005c,3195
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD005c,6335
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005c,10575
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD005d,280
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD005d,3720
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD005d,7330
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD005d,8125
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006,210
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006,3300
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD006,8615
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006,7085
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD006,5
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006a,85
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006a,735
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD006a,1695
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006a,2945
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD006a,5
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006b,20
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006b,585
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD006b,1920
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006b,1065
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD006b,*
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006c,30
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006c,485
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD006c,1350
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006c,1080
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD006c,*
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD006d,75
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1495
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD006d,3655
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD006d,1995
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD006d,*
+01/01/2026,31/01/2026,Age Group,0 to 4,People aged 0 to 4,ADHD007,175
+01/01/2026,31/01/2026,Age Group,18 to 24,People aged 18 to 24,ADHD007,4320
+01/01/2026,31/01/2026,Age Group,25+,People aged 25+,ADHD007,12845
+01/01/2026,31/01/2026,Age Group,5 to 17,People aged 5 to 17,ADHD007,8515
+01/01/2026,31/01/2026,Age Group,Unknown,People aged Unknown,ADHD007,5
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003,3340
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003,108375
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD003,302385
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003,166025
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD003,15
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003a,325
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003a,11745
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD003a,35855
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003a,16750
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD003a,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003b,930
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003b,27590
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD003b,88640
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003b,43225
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD003b,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003c,825
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003c,26105
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD003c,75285
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003c,44745
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD003c,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003d,1260
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003d,42935
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD003d,102605
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003d,61305
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD003d,5
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004,2045
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004,82495
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD004,233035
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004,91060
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD004,15
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004a,260
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004a,10510
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD004a,31820
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004a,14075
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD004a,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004b,650
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004b,17410
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD004b,52685
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004b,29300
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD004b,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004c,560
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004c,21725
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD004c,66040
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004c,26785
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD004c,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004d,575
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004d,32850
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD004d,82490
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004d,20905
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD004d,5
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005,1295
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005,25885
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD005,69345
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005,74965
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005a,610
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005a,7975
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD005a,20655
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005a,30655
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005b,215
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005b,11310
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD005b,35935
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005b,26340
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005c,185
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005c,3095
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD005c,6075
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005c,10375
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005d,290
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005d,3500
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD005d,6685
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005d,7590
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006,190
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006,2845
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD006,7885
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006,6715
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006a,120
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006a,690
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD006a,1755
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006a,3260
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD006a,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006b,15
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006b,615
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD006b,2165
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006b,1225
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD006b,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006c,15
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006c,505
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD006c,1340
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006c,760
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD006c,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006d,40
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1035
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD006d,2625
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006d,1470
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD006d,*
+01/12/2025,31/12/2025,Age Group,0 to 4,People aged 0 to 4,ADHD007,210
+01/12/2025,31/12/2025,Age Group,18 to 24,People aged 18 to 24,ADHD007,4385
+01/12/2025,31/12/2025,Age Group,25+,People aged 25+,ADHD007,12160
+01/12/2025,31/12/2025,Age Group,5 to 17,People aged 5 to 17,ADHD007,8215
+01/12/2025,31/12/2025,Age Group,Unknown,People aged Unknown,ADHD007,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003,3290
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003,105640
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD003,294400
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003,164205
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD003,15
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003a,310
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003a,11600
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD003a,37025
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003a,17210
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD003a,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003b,940
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003b,26265
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD003b,83610
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003b,43180
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD003b,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003c,825
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003c,26280
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD003c,75375
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003c,44200
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD003c,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003d,1215
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003d,41495
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD003d,98390
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003d,59615
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD003d,5
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004,2020
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004,82010
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD004,233100
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004,90355
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD004,15
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004a,250
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004a,10510
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD004a,33585
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004a,14375
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD004a,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004b,670
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004b,17455
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD004b,53100
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004b,29425
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD004b,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004c,550
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004c,22230
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD004c,67230
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004c,26280
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD004c,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004d,550
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004d,31815
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD004d,79185
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004d,20280
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD004d,5
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005,1275
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005,23630
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD005,61300
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005,73850
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005a,595
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005a,7430
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD005a,18700
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005a,30475
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005b,210
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005b,9920
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD005b,30480
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005b,25895
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005c,180
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005c,2940
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD005c,5680
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005c,10150
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005d,285
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005d,3340
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD005d,6445
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005d,7325
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006,190
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006,3350
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD006,9755
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006,6760
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006a,100
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006a,745
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD006a,1810
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006a,2830
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD006a,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006b,25
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006b,745
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD006b,2575
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006b,1480
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD006b,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006c,20
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006c,480
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD006c,1345
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006c,880
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD006c,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006d,45
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1375
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD006d,4030
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006d,1565
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD006d,*
+01/11/2025,30/11/2025,Age Group,0 to 4,People aged 0 to 4,ADHD007,195
+01/11/2025,30/11/2025,Age Group,18 to 24,People aged 18 to 24,ADHD007,4310
+01/11/2025,30/11/2025,Age Group,25+,People aged 25+,ADHD007,13515
+01/11/2025,30/11/2025,Age Group,5 to 17,People aged 5 to 17,ADHD007,8175
+01/11/2025,30/11/2025,Age Group,Unknown,People aged Unknown,ADHD007,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003,3305
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003,110010
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD003,307810
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003,163405
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD003,10
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003a,335
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003a,12735
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD003a,40825
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003a,15225
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD003a,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003b,950
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003b,30070
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD003b,93850
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003b,45990
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD003b,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003c,810
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003c,26855
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD003c,77795
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003c,44230
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD003c,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003d,1210
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003d,40350
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD003d,95340
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003d,57955
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD003d,5
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004,2055
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004,88230
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD004,253350
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004,90205
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD004,10
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004a,285
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004a,11750
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD004a,37940
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004a,12880
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD004a,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004b,685
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004b,22520
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD004b,69070
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004b,31800
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD004b,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004c,535
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004c,22900
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD004c,69605
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004c,26245
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD004c,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004d,550
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004d,31060
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD004d,76735
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004d,19280
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD004d,5
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005,1255
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005,21780
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD005,54455
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005,73195
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005a,580
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005a,7105
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD005a,17350
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005a,30160
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005b,205
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005b,8790
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD005b,25700
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005b,25785
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005c,185
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005c,2765
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD005c,5395
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005c,10155
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005d,280
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005d,3115
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD005d,6015
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005d,7095
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006,205
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006,4185
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD006,11225
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006,7730
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006a,100
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006a,895
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD006a,2230
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006a,3395
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD006a,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006b,30
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006b,825
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD006b,2810
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006b,1750
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD006b,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006c,25
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006c,735
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD006c,1910
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006c,980
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD006c,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006d,50
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006d,1725
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD006d,4275
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006d,1605
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD006d,*
+01/10/2025,31/10/2025,Age Group,0 to 4,People aged 0 to 4,ADHD007,230
+01/10/2025,31/10/2025,Age Group,18 to 24,People aged 18 to 24,ADHD007,5695
+01/10/2025,31/10/2025,Age Group,25+,People aged 25+,ADHD007,17545
+01/10/2025,31/10/2025,Age Group,5 to 17,People aged 5 to 17,ADHD007,9055
+01/10/2025,31/10/2025,Age Group,Unknown,People aged Unknown,ADHD007,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003,3260
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003,100295
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD003,273660
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003,161040
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD003,10
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003a,325
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003a,10280
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD003a,32850
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003a,16425
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD003a,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003b,930
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003b,24670
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD003b,75010
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003b,44845
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD003b,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003c,790
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003c,25790
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD003c,73260
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003c,43365
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD003c,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD003d,1215
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD003d,39555
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD003d,92540
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD003d,56405
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD003d,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004,2045
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004,77710
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD004,215120
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004,89340
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD004,10
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004a,280
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004a,9530
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD004a,30790
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004a,14020
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD004a,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004b,695
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004b,17995
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD004b,53910
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004b,31145
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD004b,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004c,520
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004c,19790
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD004c,56400
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004c,25630
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD004c,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD004d,550
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD004d,30395
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD004d,74020
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD004d,18545
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD004d,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005,1215
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005,22590
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD005,58540
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005,71700
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD005,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005a,565
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005a,6890
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD005a,16465
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005a,29925
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005b,185
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005b,9005
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD005b,26245
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005b,25120
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005c,175
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005c,3765
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD005c,10090
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005c,9830
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD005d,290
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD005d,2925
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD005d,5745
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD005d,6830
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006,150
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006,4565
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD006,11400
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006,6315
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD006,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006a,65
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006a,785
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD006a,1760
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006a,2795
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006b,25
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006b,960
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD006b,2990
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006b,1165
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD006b,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006c,20
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006c,745
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD006c,1975
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006c,905
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD006c,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD006d,35
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD006d,2070
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD006d,4675
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD006d,1445
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD006d,*
+01/09/2025,30/09/2025,Age Group,0 to 4,People aged 0 to 4,ADHD007,155
+01/09/2025,30/09/2025,Age Group,18 to 24,People aged 18 to 24,ADHD007,4220
+01/09/2025,30/09/2025,Age Group,25+,People aged 25+,ADHD007,12720
+01/09/2025,30/09/2025,Age Group,5 to 17,People aged 5 to 17,ADHD007,8175
+01/09/2025,30/09/2025,Age Group,Unknown,People aged Unknown,ADHD007,*

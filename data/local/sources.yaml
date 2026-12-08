@@ -91,6 +91,14 @@ bpcc_nov2026_pack:
   url: https://democracy.walthamforest.gov.uk/documents/g6421/Public%20reports%20pack%2025th-Nov-2026%2019.00%20Budget%20Performance%20and%20Coordinating%20Committee.pdf?T=10
   notes: A 640-page pack. Page numbers are pages of the PDF, which match the "Page" numbers printed in the pack. The month 6 budget monitoring report is on pages 207 to 234, and its Appendix 1 (service narrative, including the Dedicated Schools Grant) starts at about page 230.
 
+bpcc_nov2026_ehe:
+  title: Elective Home Education (EHE) Overview Report (Appendix 4a)
+  publisher: London Borough of Waltham Forest
+  date: 2026-11-25
+  meeting: Budget, Performance and Coordinating Committee, 25 November 2026
+  url: https://democracy.walthamforest.gov.uk/documents/s112021/Appendix%204a%20EHE%20data%20report%20October%202026.pdf
+  notes: A 2-page report on the council's home education register, using data as of 12 October 2026. It gives no breakdown by SEN. Page numbers are pages of the PDF.
+
 scrutiny_jul2025:
   title: SEND Inspection Findings and SEND Improvement Plan
   publisher: London Borough of Waltham Forest
@@ -355,6 +363,14 @@ cabinet_dec2026_schools_capital:
   meeting: Cabinet, 1 December 2026
   url: https://democracy.walthamforest.gov.uk/documents/s112089/Cabinet%20Paper%20Schools%20Capital%20Programme%202026-30%20Cabinet%20Paper_v16.pdf
   notes: The report asks Cabinet to approve £50.58m of school building spending to 2029/30. The PDF has no printed page numbers, so pages are PDF page numbers. Appendix 1 (a resources summary), Appendix 4 (an equality impact screening) and Appendix 5 (a sustainability matrix) are separate documents on the meeting page. Appendices 2 and 3, which list the committed and proposed projects and their costs, are not published. The council says they contain information about "the financial or business affairs of any particular person".
+
+cabinet_dec2026_htst:
+  title: Home to School Transport (HTST) Taxi Open Framework (Cabinet report)
+  publisher: London Borough of Waltham Forest
+  date: 2026-12-01
+  meeting: Cabinet, 1 December 2026
+  url: https://democracy.walthamforest.gov.uk/documents/s112085/HTST%20Taxis%20Open%20Framework%20-%20Dec%20Cabinet.pdf
+  notes: The final version of the draft published with the Children and Families Scrutiny Committee papers on 4 November 2026 (scrutiny_nov2026_htst_cabinet). The figures and their pages are the same as in the draft. The PDF has no printed page numbers, so pages are PDF page numbers.
 
 # Letters and emails sent to the site's author by named council or NHS
 # officers. They are not published, so they have `kind: correspondence` and

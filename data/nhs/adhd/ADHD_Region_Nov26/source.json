@@ -1,0 +1,13 @@
+{
+  "dataset": "adhd",
+  "original_file": "ADHD_Region_Nov26.csv",
+  "original_sha256": "909013b5336256abaa3b87e88f2f5f096cc0d28041aa86ccd58263383233e9af",
+  "original_bytes": 995773,
+  "extracted": "2026-12-08",
+  "files": [
+    {
+      "file": "ADHD_Region_Nov26.csv",
+      "rows_kept": 1166
+    }
+  ]
+}
