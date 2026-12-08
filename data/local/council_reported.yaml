@@ -390,8 +390,8 @@ finance:
   - id: htst_taxi_2627
     label: Forecast spend on school transport taxis 2026/27
     value: "£2.25m"
-    detail: '"a highly significant overspend against its £1.7m budget". The council spent "approximately £1.7m" in 2025/26. The figures are from a draft Cabinet report, which says the council is "investigating the causes of this increase in demand".'
-    source: scrutiny_nov2026_htst_cabinet
+    detail: '"a highly significant overspend against its £1.7m budget". The council spent "approximately £1.7m" in 2025/26. The report to Cabinet says the council is "investigating the causes of this increase in demand".'
+    source: cabinet_dec2026_htst
     page: "2 and 6"
   - id: hnb_allocation
     label: High Needs Block allocation 2026/27 (gross)
@@ -504,10 +504,11 @@ short_breaks_recommissioning:
   eligibility_page: 6
 
 # Proposed framework for buying home to school transport taxis. Figures are
-# from a draft Cabinet report (Appendix 1 to the scrutiny item). The PDFs
-# have no printed page numbers, so pages are PDF page numbers.
+# from the report to Cabinet on 1 December 2026, which matches the draft
+# published with the scrutiny papers. The PDFs have no printed page numbers,
+# so pages are PDF page numbers.
 htst_taxi_framework:
-  source: scrutiny_nov2026_htst_cabinet
+  source: cabinet_dec2026_htst
   cover_source: scrutiny_nov2026_htst
   cabinet_date: 1 December 2026
   value: "£7.3m"
@@ -569,3 +570,14 @@ schools_capital_2026:
       - { label: "Other councils' special schools", values: [30, "not given", 80, 214] }
       - { label: "Mainstream schools in other boroughs", values: ["not given", 129, "not given", 252] }
     note: 'The forecasts are what the council expects "if no mitigating action is taken". The report gives the 182 as "out-of-borough placements" straight after the independent school figures, so it appears to be the forecast for independent and non-maintained schools. The report does not say on what date in each year the children were counted.'
+
+# The council's own count of children on its home education register.
+# Not the same basis as the DfE census figure, and not broken down by SEN.
+ehe_register:
+  source: bpcc_nov2026_ehe
+  count: 438
+  date: 12 October 2026
+  count_page: 1
+  change: "overall data on numbers will be expected to change"
+  pressure: "Increasing complexity of cases – including Neurodiversity and SEMH needs"
+  pressure_page: 2
