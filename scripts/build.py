@@ -302,7 +302,11 @@ def wait_answers(d, local):
          f"{pc(o52['North East London'][p])} ({one_in(o52['North East London'][p])}) of children aged 5 to 17 "
          f"with an open referral had been waiting a year or more, and {pc(o104['North East London'][p])} two "
          f"years or more. In London the figures were {pc(o52['London'][p])} and {pc(o104['London'][p])}, and in "
-         f"England {pc(o52['England'][p])} and {pc(o104['England'][p])}."),
+         f"England {pc(o52['England'][p])} and {pc(o104['England'][p])}."
+         + (f" The share waiting a year or more has fallen since {long_month(ad['shift']['from'])} because more "
+            f"children have joined the list, not because fewer have waited a long time: about "
+            f"{ad['shift']['long_to']:,.0f} children were waiting a year or more in {long_month(p)}, much the same as "
+            f"the {ad['shift']['long_from']:,.0f} in {long_month(ad['shift']['from'])}." if ad["shift"] else "")),
         autism[2],
     ]
     to, ap = d["tribunal_outcomes"]["latest_year"], d["appeal_rate"]
