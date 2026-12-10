@@ -37,30 +37,33 @@
 <link rel="manifest" href="{{ root }}site.webmanifest">
 <meta name="theme-color" content="#24543a">
 <link rel="stylesheet" href="{{ root }}{{ asset("style.css") }}">
+{# Lets the stylesheet fold the menu behind a button on phones, only when the script that opens it can run #}
+<script>document.documentElement.classList.add("js")</script>
 <script src="{{ root }}{{ asset("site.js") }}" defer></script>
 </head>
 <body>
+{% set current = section_of.get(page) %}
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap">
-    <div class="row"><a class="brand" href="{{ root }}index.html">Waltham Forest <b>SEND</b> data</a><span class="badge-independent">Independent</span></div>
+    <div class="row"><a class="brand" href="{{ root }}index.html">Waltham Forest <b>SEND</b> data</a><span class="badge-independent">Independent</span>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>
     <p class="tagline">How SEND services in Waltham Forest are performing. Every figure links to its public source.</p>
-    <nav aria-label="Sections">
-      <ul>
-      {% for href, label in pages %}
-        <li><a href="{{ root }}{{ href }}"{% if href == page %} aria-current="page"{% elif href == section.get(page) %} aria-current="true"{% endif %}>{{ label }}</a></li>
+    <nav class="menu" aria-label="Sections">
+      <ul id="menu">
+      {% for label, items in menu %}
+        <li><a href="{{ root }}{{ items[0][0] }}"{% if items[0][0] == page %} aria-current="page"{% elif label == current %} aria-current="true"{% endif %}>{{ label }}</a></li>
       {% endfor %}
       </ul>
     </nav>
   </div>
 </header>
 <main id="main" class="wrap">
-{% set parent = section.get(page, page) %}
-{% if parent in subpages %}
+{% set tabs = sections[current] if current else [] %}
+{% if tabs|length > 1 and page in tabs|map(attribute=0) %}
 <nav class="subnav" aria-label="In this section">
   <ul>
-    <li><a href="{{ root }}{{ parent }}"{% if page == parent %} aria-current="page"{% endif %}>{{ (pages|selectattr(0, "equalto", parent)|first)[1] }}</a></li>
-  {% for href, label in subpages[parent] %}
+  {% for href, label in tabs %}
     <li><a href="{{ root }}{{ href }}"{% if href == page %} aria-current="page"{% endif %}>{{ label }}</a></li>
   {% endfor %}
   </ul>

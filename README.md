@@ -107,11 +107,18 @@ libraries or external services are needed. A small script adds hover
 tooltips. Every chart has a "Show the numbers" table. The Resources page
 links to advice services and complaint routes. The About page, under Sources,
 says who the site is for, that it is independent, how figures are chosen and
-kept up to date, and how to reuse them or report a mistake. The deadlines calculator sits
-under it (`SUBPAGES` in `build.py`) and works out statutory deadlines in the
-browser (`site/static/deadlines.js`). "SEND in each school" sits under Places
-and "Where the money goes" under Money in the same way. A menu item with
-subpages shows them as tabs at the top of the item and each subpage. When a page moves,
+kept up to date, and how to reuse them or report a mistake. The deadlines
+calculator works out statutory deadlines in the browser
+(`site/static/deadlines.js`).
+
+The menu has one item for each section of the site (`MENU` in `build.py`),
+grouped by what a family goes through: help for families, EHC plans, schools,
+health, complaints and inspection, and money. Sources sits in the footer. A
+section with more than one page shows its pages as tabs at the top of each one,
+and the guides for families sit under "Help for families". On phones the menu
+folds behind a "Menu" button; without JavaScript it is always shown. Pages with
+4 or more sections get an "On this page" list, built from their `h2` headings
+(`add_contents()` in `build.py`). When a page moves,
 add its old address to `REDIRECTS` in `build.py` so links to it still work.
 
 Each data page opens with a "Key points" box (`key_points` in

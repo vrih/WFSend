@@ -156,6 +156,22 @@ def add_anchors(page):
     return HEADING.sub(heading, page)
 
 
+def add_contents(name, page, at_least=4):
+    """Put an "On this page" list of the page's h2 sections before the first
+    one, on pages long enough to need it. Runs after add_anchors(), so every
+    h2 has an id."""
+    main = re.search(r'<main id="main"[^>]*>', page)
+    sections = [(id_, text_of(re.sub(r'<a class="anchor".*?</a>', "", inner)))
+                for id_, inner in re.findall(r'<h2\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h2>', page[main.end():], re.S)]
+    if name == "index.html" or len(sections) < at_least:
+        return page
+    items = "".join(f'<li><a href="#{id_}">{escape(text)}</a></li>' for id_, text in sections)
+    box = (f'<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">On this page</p>'
+           f"<ol>{items}</ol></nav>\n")
+    first = main.end() + re.search(r"<h2\b", page[main.end():]).start()
+    return page[:first] + box + page[first:]
+
+
 def figure(m, ranked=False, note=None, y_max=None, areas=AREAS, also=None, start=None, ranges=(), range_source=None):
     """A chart (or ranked bars) with legend, data table and source line.
     ranges: low-high figures from another source, added after the last period
@@ -477,7 +493,7 @@ class PlainText(HTMLParser):
     """Turns a page's main content into Markdown for llms-full.txt: headings,
     paragraphs, lists, links and the "Show the numbers" tables. Charts are left
     out because every chart's numbers are in its table."""
-    SKIP = {"svg", "script", "style", "summary", "form", "button"}
+    SKIP = {"svg", "script", "style", "summary", "form", "button", "nav"}  # nav: tabs and contents lists
     BLOCKS = {"p", "h1", "h2", "h3", "h4", "li", "blockquote", "figcaption", "dt", "dd", "div", "ul", "ol", "table", "details"}
 
     def __init__(self, url):
@@ -678,35 +694,23 @@ def write_csv(path, rows):
     path.write_text(buf.getvalue(), encoding="utf-8")
 
 
-PAGES = [
-    ("index.html", "Overview"),
-    ("assessments.html", "Assessments"),
-    ("plans.html", "EHC plans"),
-    ("places.html", "Places"),
-    ("reviews.html", "Annual reviews"),
-    ("outcomes.html", "Outcomes"),
-    ("health.html", "Health"),
-    ("disputes.html", "Complaints & appeals"),
-    ("targets.html", "Inspection & targets"),
-    ("money.html", "Money"),
-    ("resources.html", "Resources"),
-    ("sources.html", "Sources"),
+# The menu. Each item is a section of the site, listed with its pages: the
+# item links to the first page, and a section with more than one page shows
+# them as tabs at the top of each. Sections are grouped by what a family goes
+# through, so the menu stays short as pages are added.
+MENU = [
+    ("Home", [("index.html", "Overview")]),
+    ("Help for families", [("resources.html", "Help and advice"), ("deadlines.html", "Deadlines calculator")]),
+    ("EHC plans", [("assessments.html", "Assessments"), ("plans.html", "EHC plans"), ("reviews.html", "Annual reviews")]),
+    ("Schools", [("places.html", "School places"), ("schools.html", "SEND in each school"), ("outcomes.html", "Outcomes")]),
+    ("Health", [("health.html", "Health")]),
+    ("Complaints & inspection", [("disputes.html", "Complaints & appeals"), ("targets.html", "Inspection & targets"),
+                                 ("reform-plan.html", "SEND Reform Plan")]),
+    ("Money", [("money.html", "Money"), ("spending.html", "Where the money goes")]),
 ]
-
-# Pages that sit under a menu item rather than in the menu, with the item
-# they belong to
-SUBPAGES = [
-    ("deadlines.html", "Deadlines calculator", "resources.html"),
-    ("schools.html", "SEND in each school", "places.html"),
-    ("spending.html", "Where the money goes", "money.html"),
-    ("reform-plan.html", "SEND Reform Plan", "targets.html"),
-    ("about.html", "About this site", "sources.html"),
-]
-SECTION = {name: parent for name, _, parent in SUBPAGES}
-# Subpages of each menu item, shown as tabs on the item and its subpages
-CHILDREN = {}
-for _name, _label, _parent in SUBPAGES:
-    CHILDREN.setdefault(_parent, []).append((_name, _label))
+# Sections linked from the footer rather than the menu
+SECTIONS = MENU + [("Sources", [("sources.html", "Sources and method"), ("about.html", "About this site")])]
+PAGES = [page for _, pages in SECTIONS for page in pages]
 
 # Old addresses, sent on to where their content now lives
 REDIRECTS = {
@@ -725,8 +729,11 @@ GUIDES = [
     ("adhd-assessment-waiting-time.html", "How long is the wait for an ADHD assessment?"),
 ]
 
+# The menu item each page sits under, guides included
+SECTION_OF = {name: label for label, pages in SECTIONS for name, _ in pages} | {name: "Help for families" for name, _ in GUIDES}
+
 # Pages described to search engines as a Dataset
-DATASETS = ({name for name, _ in PAGES} | {name for name, _, parent in SUBPAGES if parent != "resources.html"}) - {"resources.html", "sources.html", "reform-plan.html", "about.html"}
+DATASETS = {name for name, _ in PAGES} - {"resources.html", "deadlines.html", "sources.html", "reform-plan.html", "about.html"}
 
 
 def asset(path):
@@ -748,7 +755,7 @@ def main():
                       autoescape=True, trim_blocks=True, lstrip_blocks=True)
     env.filters["month"] = long_month
     env.globals.update(figure=figure, cite=cite, cite_dfe=cite_dfe, cite_moj=cite_moj, cite_ons=cite_ons, fmt=fmt, rank_text=rank_text, sn_rank_text=sn_rank_text,
-                       ordinal=ordinal, months=months, charts=charts, Markup=Markup, WF=M.WF, AREAS=AREAS, pages=PAGES, section=SECTION, subpages=CHILDREN,
+                       ordinal=ordinal, months=months, charts=charts, Markup=Markup, WF=M.WF, AREAS=AREAS, menu=MENU, sections=dict(SECTIONS), section_of=SECTION_OF,
                        guides=GUIDES, asset=asset, contact_email=CONTACT_EMAIL, domain=DOMAIN, fetched=fetched,
                        JSONLD=JSONLD, UPDATED=UPDATED, root="",
                        SN=M.SN, SN_MIN=M.SN_MIN, NEIGHBOURS=M.NEIGHBOURS)
@@ -774,10 +781,10 @@ def main():
                MANIFEST=MANIFEST, LGO_MANIFEST=LGO_MANIFEST, ONS_MANIFEST=ONS_MANIFEST, PUBS=PUBS, USED=USED, SN_CFG=SN_CFG)
     # sources.html last, so it can list every citation the other pages used
     rendered = {}
-    names = [n for n, _ in PAGES] + [n for n, _, _ in SUBPAGES] + [n for n, _ in GUIDES]
+    names = [n for n, _ in PAGES] + [n for n, _ in GUIDES]
     for name in sorted(names, key=lambda n: n == "sources.html"):
         PAGE_DATES.clear()
-        html = add_anchors(env.get_template(name).render(page=name, **ctx))
+        html = add_contents(name, add_anchors(env.get_template(name).render(page=name, **ctx)))
         rendered[name] = (html, max(PAGE_DATES, default=None))
     info = {}
     for name, (html, updated) in rendered.items():
@@ -839,7 +846,7 @@ def main():
     for name, title in GUIDES:
         lines.append(f"- [{title}]({SITE_URL}{name}.md): {waits[name]['description']}")
     lines += ["", "## Data pages", ""]
-    for name, label in [*PAGES, *((n, l) for n, l, _ in SUBPAGES)]:
+    for name, label in PAGES:
         lines.append(f"- [{label}]({SITE_URL}{name}.md): {info[name]['description']}")
         lines += [f"  - {point}" for point in info[name]["key_points"]]
     lines += ["", "## Data", "",

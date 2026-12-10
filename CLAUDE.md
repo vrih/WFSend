@@ -78,7 +78,7 @@ a good reason; optional extras like `openpyxl` stay optional.
 - Every `h2` and `h3` gets an id and a `#` link to itself at build time
   (`add_anchors()` in `build.py`), and a chart's heading links to its
   `<figure>` id. Give a heading an explicit `id` only when other pages link to it.
-- New pages go in the nav in `base.html`, in `sitemap.xml` (built in
+- New pages go in a section of `MENU` in `build.py` (guides in `GUIDES`), in `sitemap.xml` (built in
   `build.py`), and need a `title` and `description` block.
 - Page titles lead with what the page is about and name Waltham Forest
   ("EHC plans in Waltham Forest"). Descriptions give the headline figure
