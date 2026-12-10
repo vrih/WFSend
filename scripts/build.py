@@ -204,7 +204,7 @@ def add_contents(name, page, at_least=4):
     if name == "index.html" or len(sections) < at_least:
         return page
     items = "".join(f'<li><a href="#{id_}">{escape(text)}</a></li>' for id_, text in sections)
-    box = (f'<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">On this page</p>'
+    box = (f'<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">{icon("contents")}On this page</p>'
            f"<ol>{items}</ol></nav>\n")
     first = main.end() + re.search(r"<h2\b", page[main.end():]).start()
     return page[:first] + box + page[first:]
@@ -746,6 +746,27 @@ MENU = [
     ("Complaints & inspection", [("disputes.html", "Complaints & appeals"), ("targets.html", "Inspection & targets")]),
     ("Money", [("money.html", "Money"), ("spending.html", "Where the money goes")]),
 ]
+# Line icons, drawn on a 24px grid as SVG path data. They are decoration:
+# each sits next to text that says the same thing, and is hidden from screen
+# readers. base.html puts them in the page once, as a sprite.
+ICONS = {
+    "home": "M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6",
+    "reform": "M12 2v20M9 22h6M5 4.5h11l3 2.75-3 2.75H5zM19 12.5H8l-3 2.75 3 2.75h11z",
+    "help": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8zM5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6",
+    "plans": "M6 3h8l4 4v14H6zM14 3v4h4M9 11h6M9 14.5h6M9 18h4",
+    "schools": "M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5M12 5V2l3 1-3 1M12 9.5h.01",
+    "health": "M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20zM7.5 12.5h2.5l1.2-2.3 2 4.3 1.3-2h2",
+    "complaints": "M12 3v17M7.5 20h9M5 6.5h14M5 6.5L2.5 12.5a2.5 2.5 0 0 0 5 0zM19 6.5l-2.5 6a2.5 2.5 0 0 0 5 0z",
+    "money": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM14.5 8.6a2.4 2.4 0 0 0-4.4-.9c-.5.8-.5 1.7-.5 2.6V16M8 16h7.5M8.2 12.4h4.8",
+    "sources": "M2.5 5H8a4 4 0 0 1 4 4v11.5a3 3 0 0 0-3-3H2.5zM21.5 5H16a4 4 0 0 0-4 4v11.5a3 3 0 0 1 3-3h6.5z",
+    "keypoints": "M10 6h10.5M10 12h10.5M10 18h10.5M3.5 6l1.25 1.25L7.25 4.75M3.5 12l1.25 1.25 2.5-2.5M3.5 18l1.25 1.25 2.5-2.5",
+    "alert": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 7.5v6M12 16.75h.01",
+    "contents": "M8.5 6H21M8.5 12H21M8.5 18H21M3.5 6h.01M3.5 12h.01M3.5 18h.01",
+}
+SECTION_ICON = {"Home": "home", "SEND Reform Plan": "reform", "Help for families": "help", "EHC plans": "plans",
+                "Schools": "schools", "Health": "health", "Complaints & inspection": "complaints", "Money": "money",
+                "Sources": "sources"}
+
 # Sections linked from the footer rather than the menu
 SECTIONS = MENU + [("Sources", [("sources.html", "Sources and method"), ("about.html", "About this site")])]
 PAGES = [page for _, pages in SECTIONS for page in pages]
@@ -770,6 +791,27 @@ GUIDES = [
 # The menu item each page sits under, guides included
 SECTION_OF = {name: label for label, pages in SECTIONS for name, _ in pages} | {name: "Help for families" for name, _ in GUIDES}
 
+# The icon beside each page's title and on cards that link to it: its
+# section's, except that a guide shows its topic
+PAGE_ICON = {name: SECTION_ICON[label] for name, label in SECTION_OF.items()} | {
+    "ehcp-assessment-request.html": "plans", "ehcp-waiting-time.html": "plans", "ehcp-refused.html": "complaints",
+    "ehcp-annual-review.html": "plans", "special-school-places.html": "schools",
+    "autism-assessment-waiting-time.html": "health", "adhd-assessment-waiting-time.html": "health"}
+
+
+def icon(name, cls="icon"):
+    """A decorative icon from the sprite in base.html."""
+    return Markup(f'<svg class="{cls}" aria-hidden="true" focusable="false"><use href="#i-{name}"></use></svg>')
+
+
+def add_page_icon(name, page):
+    """Put the page's icon beside its h1, as a badge."""
+    if name not in PAGE_ICON or name == "index.html":
+        return page
+    page = re.sub(r"<h1\b", f'<div class="pagehead">{icon(PAGE_ICON[name], "icon badge")}<h1', page, count=1)
+    return re.sub(r"</h1>", "</h1></div>", page, count=1)
+
+
 # Pages described to search engines as a Dataset
 DATASETS = {name for name, _ in PAGES} - {"resources.html", "deadlines.html", "sources.html", "reform-plan.html", "about.html"}
 
@@ -792,7 +834,7 @@ def main():
     env = Environment(loader=FileSystemLoader(SITE / "templates"), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=True, lstrip_blocks=True)
     env.filters["month"] = long_month
-    env.globals.update(figure=figure, cite=cite, cite_dfe=cite_dfe, table_sources=table_sources, cite_moj=cite_moj, cite_ons=cite_ons, fmt=fmt, rank_text=rank_text, sn_rank_text=sn_rank_text,
+    env.globals.update(figure=figure, cite=cite, cite_dfe=cite_dfe, table_sources=table_sources, icon=icon, icons=ICONS, page_icon=PAGE_ICON, cite_moj=cite_moj, cite_ons=cite_ons, fmt=fmt, rank_text=rank_text, sn_rank_text=sn_rank_text,
                        ordinal=ordinal, months=months, charts=charts, Markup=Markup, WF=M.WF, AREAS=AREAS, menu=MENU, sections=dict(SECTIONS), section_of=SECTION_OF,
                        guides=GUIDES, asset=asset, contact_email=CONTACT_EMAIL, domain=DOMAIN, fetched=fetched,
                        JSONLD=JSONLD, UPDATED=UPDATED, root="",
@@ -823,7 +865,7 @@ def main():
     for name in sorted(names, key=lambda n: n == "sources.html"):
         PAGE_DATES.clear()
         SHORT_CITED.clear()
-        html = add_contents(name, add_anchors(env.get_template(name).render(page=name, **ctx)))
+        html = add_page_icon(name, add_contents(name, add_anchors(env.get_template(name).render(page=name, **ctx))))
         if SHORT_CITED:  # a short citation's document must be named in full somewhere on the page
             sys.exit(f"{name}: short citations with no table_sources() after them: {SHORT_CITED}")
         rendered[name] = (html, max(PAGE_DATES, default=None))

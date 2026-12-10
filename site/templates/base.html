@@ -42,6 +42,9 @@
 <script src="{{ root }}{{ asset("site.js") }}" defer></script>
 </head>
 <body>
+<svg class="sprite" aria-hidden="true" focusable="false"><defs>
+{% for name, d in icons.items() %}<symbol id="i-{{ name }}" viewBox="0 0 24 24"><path d="{{ d }}"/></symbol>{% endfor %}
+</defs></svg>
 {% set current = section_of.get(page) %}
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">

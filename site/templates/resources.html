@@ -8,9 +8,9 @@
 
 <h2>Tools on this site</h2>
 <ul class="cards">
-  <li><a href="deadlines.html">Deadlines calculator</a><br>Work out the legal deadlines for your child's EHC needs assessment, annual review or SEND Tribunal appeal.</li>
+  <li class="with-icon">{{ icon("help", "icon badge") }}<a href="deadlines.html">Deadlines calculator</a><br>Work out the legal deadlines for your child's EHC needs assessment, annual review or SEND Tribunal appeal.</li>
 {% for href, title in guides %}
-  <li><a href="{{ href }}">{{ title }}</a></li>
+  <li class="with-icon">{{ icon(page_icon[href], "icon badge") }}<a href="{{ href }}">{{ title }}</a></li>
 {% endfor %}
 </ul>
 

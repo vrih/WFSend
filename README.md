@@ -119,7 +119,11 @@ section with more than one page shows its pages as tabs at the top of each one,
 and the guides for families sit under "Help for families". On phones the menu
 folds behind a "Menu" button; without JavaScript it is always shown. Pages with
 4 or more sections get an "On this page" list, built from their `h2` headings
-(`add_contents()` in `build.py`). When a page moves,
+(`add_contents()` in `build.py`). Each section has a line icon (`ICONS` and
+`SECTION_ICON` in `build.py`), shown as a badge beside each page's title and
+on the cards that link to it; guides show their topic's icon (`PAGE_ICON`).
+Icons are decoration, hidden from screen readers, and always sit next to text
+that says the same thing. Use `icon(name)` in a template. When a page moves,
 add its old address to `REDIRECTS` in `build.py` so links to it still work.
 
 Each data page opens with a "Key points" box (`key_points` in
