@@ -1142,10 +1142,15 @@ AUTISM_AREAS = {"RAT": "NELFT", "QMF": "North East London", "Y56": "London", "En
 AUTISM_METRICS = ("ASD16b", "ASD16c", "ASD25a")
 # From April 2026 NELFT's children's figures fall by almost 90% in one month
 # (4,305 to 505 children waiting), and North East London's by 80%. NHS England
-# gives no reason. NELFT was about half of London's list, so London's figures
-# change too. The charts still show these months, but don't join the NELFT,
-# North East London and London lines across the break, and the headline
-# figures use the last month before it.
+# gives no reason. NELFT told us in an FOI answer (data/local/foi.yaml,
+# nelft_autism) that it stopped including Kent's autism figures in April 2026,
+# when its Kent contract ended, so its earlier figures include Kent children.
+# That doesn't explain the North East London fall, which counts children by
+# GP practice or where they live. NELFT was about half of London's list, so
+# London's figures change too. The charts still show these months, but don't join the NELFT,
+# North East London and London lines across the break. The headline figures
+# use the latest month: NELFT's figures since the break leave out Kent, so they
+# are closer to the service Waltham Forest children use.
 AUTISM_BREAK = (2026, 4)
 AUTISM_BREAK_AREAS = ("NELFT", "North East London", "London")
 AUTISM_NEL = ("NELFT", "North East London")
@@ -1201,7 +1206,8 @@ def autism():
             if v0 and v1 is not None and abs(v1 / v0 - 1) > AUTISM_SWING:
                 swings.append({"area": a, "from": p0, "to": p1, "v0": v0, "v1": v1})
     return {
-        "latest": label(before[-1]),  # the last month comparable with the trend
+        "latest": periods[-1],
+        "before_break": label(before[-1]) if before else None,  # the last month comparable with earlier ones
         "latest_all": periods[-1],
         "periods": periods,
         "after_periods": [label(m) for m in after],
@@ -1225,6 +1231,27 @@ def autism():
         "sources": sources,
     }
 
+
+
+def nelft_nd_waiters():
+    """NELFT's monthly count of children waiting with one of its teams (FOI answer).
+
+    The monthly table runs to September 2026; NELFT gave October separately,
+    so it is added from foi.yaml.
+    """
+    rows = list(csv.DictReader((ROOT / "data" / "local" / "foi_nelft_nd_waiters.csv").open()))
+    label = lambda ym: f"{list(MONTHS)[int(ym[5:]) - 1][:3]} {ym[:4]}"
+    series = {"Waiting": {}, "Waiting over 52 weeks": {}}
+    for r in rows:
+        series["Waiting"][label(r["month"])] = int(r["waiting"])
+        series["Waiting over 52 weeks"][label(r["month"])] = int(r["waiting_over_52_weeks"])
+    oct_ = {r["id"]: r["value"] for r in yaml.safe_load((ROOT / "data" / "local" / "foi.yaml").read_text())
+            ["responses"]["nelft_autism"]["rows"] if "id" in r}
+    series["Waiting"]["Oct 2026"] = oct_["oct_waiting"]
+    series["Waiting over 52 weeks"]["Oct 2026"] = oct_["oct_over52"]
+    periods = list(series["Waiting"])
+    peak = max(periods, key=series["Waiting"].get)
+    return {"periods": periods, "series": series, "peak": peak, "first": periods[0], "latest": periods[-1]}
 
 # --- School places and children out of school ------------------------------
 

@@ -631,6 +631,7 @@ def compute():
         "attainment_19": M.attainment_19(),
         "community_waits": M.community_waits(),
         "autism": M.autism(),
+        "nelft_nd": M.nelft_nd_waiters(),
         "adhd": M.adhd(),
         "cyp_mental_health": M.cyp_mental_health(),
         "family_survey": M.family_survey(),

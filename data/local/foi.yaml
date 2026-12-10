@@ -1,4 +1,5 @@
-# Figures Waltham Forest Council has given in answer to Freedom of Information
+# Figures Waltham Forest Council, and NELFT (the NHS trust for children's
+# community health services), have given in answer to Freedom of Information
 # (FOI) requests. Each response is a document in sources.yaml, and each row has
 # the page number it is printed on. Values are copied as printed. Where a label
 # or figure is unclear it is kept and explained in `note`.
@@ -103,3 +104,15 @@ responses:
       - { label: "Reviews completed within 12 months of the previous review", values: [121, 3307] }
       - { label: "Reviews that led to the plan being amended", values: [65, 912] }
     note: "The 2025 figures do not add up: 3,307 reviews completed on time is more than the 1,962 plans due. The response does not explain this, so treat these figures with care."
+
+  nelft_autism:
+    source: foi_nelft_autism_dec2026
+    period: January 2025 to October 2026
+    file: foi_nelft_nd_waiters.csv
+    columns: { waiting: "Total Number of Waiters at month end", waiting_over_52_weeks: "Number of waiters  over 52 weeks" }
+    rows:
+      - { id: reason, label: "Why NELFT's autism figures fell from April 2026", value: "The reason the figures reduced from April 2026 is because we stopped including the Autism information for Kent. At this point our contract with the Kent commissioners ceased.", page: "question 1" }
+      - { id: scope, label: "What the waiting figures count", value: "The waiters reported come from a specific team within our EPR system. The waiters are not solely Autism they are ND patients which includes Autism.", page: "question 1" }
+      - { id: oct_waiting, label: "Waiting at the end of October 2026", value: 113, page: "tab 2", note: "Printed as 'Current waiters - End of October 2026', above the monthly table." }
+      - { id: oct_over52, label: "Waiting more than 52 weeks at the end of October 2026", value: 32, page: "tab 2" }
+    note: "The request asked why NELFT's count of children waiting for an autism assessment in NHS England's statistics fell from 4,305 in March 2026 to 505 in April 2026, and for the number of Waltham Forest children waiting each month, with Trust-wide figures if Waltham Forest could not be given separately. The response does not say which team the waiting figures come from, or whether they are for Waltham Forest only. 'ND' means neurodevelopmental, so the figures include children waiting for assessments other than autism. The spreadsheet labels each month by its first day (for example 01/01/2025) but its heading says the figures are at the month end. The monthly table stops at September 2026; October is given separately. The response does not explain the fall from 502 waiting at the end of July 2026 to 274 at the end of August."
