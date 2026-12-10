@@ -22,7 +22,7 @@ London {{ fmt(m.latest["London"], u) }} · England {{ fmt(m.latest["England"], u
   <td>{{ o.period }}</td>
   <td><strong>{{ fmt(o.value, meas.unit) }}</strong>{% if o.n is defined %} <span class="note">({{ "{:,}".format(o.n) }} {{ meas.n_label }})</span>{% endif %}
   {% if o.note is defined %}<br><span class="note">{{ o.note }}</span>{% endif %}</td>
-  <td>{{ cite(o.source, o.page) }}</td>
+  <td>{{ cite(o.source, o.page, short=True) }}</td>
 </tr>
 {% endfor %}
 {% endmacro %}
@@ -35,6 +35,7 @@ London {{ fmt(m.latest["London"], u) }} · England {{ fmt(m.latest["England"], u
 <tbody>
 {{ observation_rows(meas.observations[-1:], meas) }}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 {% if meas.not_updated is defined %}<p class="note">{{ meas.not_updated }}</p>{% endif %}
 {% if meas.observations|length > 1 %}
 <details><summary>Earlier figures</summary>
@@ -44,14 +45,15 @@ London {{ fmt(m.latest["London"], u) }} · England {{ fmt(m.latest["England"], u
 <tbody>
 {{ observation_rows(meas.observations[:-1]|reverse|list, meas) }}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 </details>
 {% endif %}
 <p class="note"><strong>Published target:</strong>
 {% if meas.target is none %}<span class="notarget">none</span>{% else %}{{ meas.target }}{% endif %}.
 {% if meas.target_note is defined %}{{ meas.target_note }}{% endif %}
-{% if meas.target_source is defined %}({{ cite(meas.target_source.source, meas.target_source.page) }}){% endif %}</p>
+{% if meas.target_source is defined %}{{ ref(meas.target_source.source, meas.target_source.page) }}{% endif %}</p>
 {% if meas.statutory is defined %}<p class="note"><strong>Legal requirement:</strong> {{ meas.statutory }}
-{% if meas.statutory_source is defined %}({{ cite(meas.statutory_source.source, meas.statutory_source.page) }}){% endif %}</p>{% endif %}
+{% if meas.statutory_source is defined %}{{ ref(meas.statutory_source.source, meas.statutory_source.page) }}{% endif %}</p>{% endif %}
 {% endmacro %}
 
 {% macro simple_table(block) %}
@@ -100,7 +102,7 @@ London {{ fmt(m.latest["London"], u) }} · England {{ fmt(m.latest["England"], u
 
 {% macro key_points() %}
 <div class="answer keypoints">
-<p><strong>Key points</strong></p>
+{{ icon("keypoints") }}<p><strong>Key points</strong></p>
 <ul>
 {{ caller() }}
 </ul>

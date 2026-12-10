@@ -28,7 +28,7 @@
 <p>In {{ pm }}, {{ fmt(nel.ADHD003d, "count") }} children in North East London had been waiting two years or more, up from {{ fmt(ad.first_counts["North East London"].ADHD003d, "count") }} in {{ ad.periods[0]|month }}. {% set nc = ad.no_contact.series %}{% set nn = nc["North East London"] %}{% if nn[p] < nc["London"][p] and nn[p] < nc["England"][p] %}A smaller share of children in North East London have had no contact at all than in London or England.{% endif %}{% if ad.periods|length > 6 %}{% set q6 = ad.periods[-7] %}{% if nn[p] - nn[q6] >= 5 %} But that share has risen, from {{ fmt(nn[q6]) }} in {{ q6|month }} to {{ fmt(nn[p]) }} in {{ p|month }}: {{ fmt(nel.ADHD004, "count") }} children were waiting with no contact yet.{% elif nn[p] - nn[q6] <= -5 %} That share has fallen, from {{ fmt(nn[q6]) }} in {{ q6|month }} to {{ fmt(nn[p]) }} in {{ p|month }}.{% endif %}{% endif %}{% if ad.shift %}{% set s = ad.shift %} The share waiting a year or more fell from {{ fmt(s.share_from) }} in {{ s.from|month }} to {{ fmt(s.share_to) }} in {{ s.to|month }}. This is because more children joined the list, which grew from {{ fmt(s.waiting_from, "count") }} to {{ fmt(s.waiting_to, "count") }}. It doesn't mean waits got shorter: {{ fmt(s.long_to, "count") }} children had been waiting a year or more, much the same as the {{ fmt(s.long_from, "count") }} in {{ s.from|month }}.{% endif %}</p>
 
 <h2 id="council">What the council reports</h2>
-<p>The council reports the average wait on the CAMHS neurodevelopmental pathway. The report doesn't say which conditions it covers ({{ cite(local.health_waits.source, local.health_waits.page) }}):</p>
+<p>The council reports the average wait on the CAMHS neurodevelopmental pathway. The report doesn't say which conditions it covers{{ ref(local.health_waits.source, local.health_waits.page) }}:</p>
 <div class="tablewrap"><table class="wide">
 <thead><tr><th scope="col"><span class="vh">Measure</span></th>{% for c in local.health_waits.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
 <tbody><tr><th scope="row">{{ hw.camhs_neuro.label }}</th>{% for v in hw.camhs_neuro["values"] %}<td>{{ v }}</td>{% endfor %}</tr></tbody>
@@ -39,15 +39,15 @@
 <ul>
   <li>They show how long children <em>still waiting</em> have waited so far. They will wait longer before they are seen. The NHS doesn't publish how long a finished wait took.</li>
   <li>They count referrals for "neurodevelopmental conditions, excluding autism". That includes ADHD but also conditions such as Tourette syndrome, so it may overstate ADHD referrals.</li>
-  <li>They don't include children waiting on community paediatrics lists (see the <a href="health.html#nhs-waits">NHS community waiting lists</a>). Some areas assess ADHD there, but NELFT's description of its Waltham Forest service doesn't mention ADHD ({{ cite("nelft_wf_community_paeds") }}).</li>
+  <li>They don't include children waiting on community paediatrics lists (see the <a href="health.html#nhs-waits">NHS community waiting lists</a>). Some areas assess ADHD there, but NELFT's description of its Waltham Forest service doesn't mention ADHD{{ ref("nelft_wf_community_paeds") }}.</li>
   <li>They cover all of North East London, not Waltham Forest alone.</li>
 </ul>
 
 <h2 id="choice">{{ w.faq[1][0] }}</h2>
-<p>{{ w.faq[1][1]|trim(".") }} ({{ cite("nhs_choice_framework") }}). Not every provider assesses children, and some have their own waiting lists, so ask how long the wait is before you choose.</p>
+<p>{{ w.faq[1][1]|trim(".") }}{{ ref("nhs_choice_framework") }}. Not every provider assesses children, and some have their own waiting lists, so ask how long the wait is before you choose.</p>
 
 <h2 id="school">Support at school doesn't need a diagnosis</h2>
-<p>You don't need a diagnosis to ask the council for an EHC needs assessment. The legal test is about your child's needs ({{ cite("cfa_2014_s36", "section 36(8)") }}). See <a href="ehcp-waiting-time.html">how long an EHC plan takes</a>.</p>
+<p>You don't need a diagnosis to ask the council for an EHC needs assessment. The legal test is about your child's needs{{ ref("cfa_2014_s36", "section 36(8)") }}. See <a href="ehcp-waiting-time.html">how long an EHC plan takes</a>.</p>
 
 <p>For trend charts and the full figures, see the <a href="health.html#adhd">health page</a>.</p>
 {{ ui.other_guides(page, guides) }}

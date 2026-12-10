@@ -127,11 +127,24 @@ a:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline: 3px 
 .badge-independent { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; border: 1.5px solid currentColor; font-size: 0.8rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
 .badge-independent::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
 .tagline { margin: 4px 0 12px; opacity: .92; }
-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 4px; }
-nav a { display: block; padding: 8px 10px; color: var(--on-forest); opacity: .85; text-decoration: none; border-bottom: 4px solid transparent; font-size: 0.95rem; }
-nav a:hover { opacity: 1; }
-nav a[aria-current] { opacity: 1; border-bottom-color: var(--amber); font-weight: 700; }
-.masthead a:focus-visible { outline-color: var(--on-forest); }
+.menu ul, .subnav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 4px; }
+.menu a, .subnav a { display: block; padding: 8px 10px; color: var(--on-forest); opacity: .85; text-decoration: none; border-bottom: 4px solid transparent; font-size: 0.95rem; }
+.menu a:hover { opacity: 1; }
+.menu a[aria-current], .subnav a[aria-current] { opacity: 1; border-bottom-color: var(--amber); font-weight: 700; }
+.masthead a:focus-visible, .menu-toggle:focus-visible { outline-color: var(--on-forest); }
+/* On phones the menu folds behind a button. Only when JavaScript runs (the "js"
+   class), so without it the menu is always shown */
+.menu-toggle { display: none; margin-left: auto; padding: 6px 14px; border: 1.5px solid var(--on-forest); border-radius: 4px; background: transparent; color: var(--on-forest); font: inherit; font-weight: 700; cursor: pointer; }
+.menu-toggle::after { content: ""; display: inline-block; margin-left: 8px; border: 5px solid transparent; border-top-color: currentColor; border-bottom: 0; vertical-align: middle; }
+.menu-toggle[aria-expanded="true"]::after { border-top: 0; border-bottom: 5px solid currentColor; }
+@media (max-width: 720px) {
+  .js .menu-toggle { display: inline-block; }
+  .js .menu:not(.open) { display: none; }
+  .js .tagline { margin-bottom: 14px; }
+  .menu ul { flex-direction: column; gap: 0; padding-bottom: 8px; }
+  .menu a { border-bottom: 0; border-left: 4px solid transparent; padding: 10px 12px; }
+  .menu a[aria-current] { border-left-color: var(--amber); }
+}
 
 main { padding: 24px 16px 48px; }
 h1 { font-size: 1.9rem; line-height: 1.2; margin: 8px 0 12px; }
@@ -145,7 +158,13 @@ p, li { max-width: 72ch; }
 .subnav a { color: var(--forest-ink); opacity: 1; padding: 8px 12px 6px; }
 .subnav a:hover { text-decoration: underline; }
 .subnav a[aria-current] { color: var(--ink); border-bottom-color: var(--forest-ink); }
-.subnav + h1 { margin-top: 16px; }
+.subnav + h1, .subnav + .pagehead { margin-top: 16px; }
+/* "On this page": the page's sections, built from its h2s */
+.contents { margin: 24px 0 8px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; max-width: 72ch; }
+.contents p { margin: 0 0 4px; font-weight: 700; }
+.contents ol { margin: 0; padding-left: 1.5em; }
+.contents li { margin: 2px 0; break-inside: avoid; }
+@media (min-width: 720px) { .contents ol:has(li:nth-child(6)) { columns: 2; column-gap: 32px; } }
 .lede { font-size: 1.1rem; color: var(--ink-2); }
 
 .callout { background: var(--callout); border-left: 4px solid var(--warning); padding: 12px 16px; margin: 20px 0; border-radius: 4px; }
@@ -172,6 +191,14 @@ figure.metric { background: var(--surface); border: 1px solid var(--border); bor
 .explain { color: var(--ink-2); margin: 0 0 8px; font-size: 0.95rem; }
 .note { font-size: 0.9rem; color: var(--ink-2); }
 .source { font-size: 0.82rem; color: var(--muted); margin: 10px 0 0; }
+/* a source line folded into a disclosure (fold_sources in build.py) */
+details.source summary { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; color: var(--ink-2); cursor: pointer; list-style: none; }
+details.source summary::-webkit-details-marker { display: none; }
+details.source summary::before { content: ""; border: 4px solid transparent; border-left: 5px solid currentColor; border-right: 0; transition: transform .15s; }
+details.source[open] summary::before { transform: rotate(90deg); }
+details.source summary:hover { text-decoration: underline; }
+details.source p { margin: 4px 0 0 12px; max-width: none; line-height: 2; }  /* 2: links one to a line stay 24px apart (WCAG 2.2 target size) */
+.source.download { margin-top: 4px; }
 .cite { color: var(--ink-2); }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.88rem; color: var(--ink-2); margin: 6px 0; }
 .key { display: inline-flex; align-items: center; gap: 6px; }
@@ -261,6 +288,18 @@ blockquote { margin: 12px 0; padding: 8px 16px; border-left: 4px solid var(--axi
 .footer .disclaimer { color: var(--ink); }
 .footer .disclaimer strong { color: var(--heather); }
 
+/* A citation cut down to its page ("Slide 4") in a table; the document pops over (site.js) */
+.cite-short { display: inline-block; min-height: 24px; line-height: 24px; white-space: nowrap; }  /* 24px: WCAG 2.2 target size when two are stacked */
+#tip.hoverable { pointer-events: auto; max-width: 360px; }
+#tip a { color: inherit; }
+/* Footnote markers for citations in running text, and the list they point to */
+.ref { position: relative; top: -0.5em; vertical-align: baseline; line-height: 0; font-size: 0.72rem; }
+.ref a { padding: 1px 4px; margin-left: 2px; border-radius: 4px; background: var(--forest-tint); color: var(--forest-ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.ref a:hover, .ref a:focus-visible { text-decoration: underline; }
+.ref + .ref a { margin-left: 3px; }
+.references ol { padding-left: 2em; font-size: 0.9rem; }
+.references li { margin: 6px 0; padding: 2px 4px; scroll-margin-top: 16px; }
+.references li:target { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
 #tip { position: absolute; z-index: 20; background: var(--ink); color: var(--surface); padding: 4px 8px; border-radius: 4px; font-size: 0.82rem; pointer-events: none; max-width: 260px; }
 
 @media (max-width: 560px) {
@@ -285,3 +324,33 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus, .anchor:hover { opacity: 1; }
 @media (hover: none) { .anchor { opacity: 1; } }
 [id] { scroll-margin-top: 16px; }
 figure.metric:target, h2:target, h3:target { outline: 2px solid var(--link); outline-offset: 6px; }
+
+/* Icons: line drawings from the sprite in base.html, coloured by the text around them */
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.25em; }
+.icon.badge { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--forest-tint); color: var(--forest-ink); stroke-width: 1.6; }
+/* the page's section beside its title */
+.pagehead { display: flex; align-items: center; gap: 14px; margin: 8px 0 12px; }
+.pagehead h1 { margin: 0; }
+.pagehead .icon.badge { width: 52px; height: 52px; padding: 12px; }
+/* cards that lead to a page show its icon */
+.cards li.with-icon { position: relative; padding-left: 70px; min-height: 68px; }
+.cards li.with-icon .badge { position: absolute; left: 14px; top: 12px; }
+/* key points, callouts and contents lists: an icon in the left margin */
+.keypoints, .callout { position: relative; padding-left: 52px; }
+.keypoints > .icon, .callout > .icon { position: absolute; left: 16px; top: 15px; }
+.keypoints > .icon { color: var(--forest-ink); }
+.callout > .icon { color: var(--ink-2); }
+.contents p .icon { margin-right: 8px; color: var(--forest-ink); }
+/* a heavier stub on each section's rule, to mark where a new section starts */
+main h2 { position: relative; }
+main h2::before { content: ""; position: absolute; top: -1px; left: 0; width: 56px; height: 3px; background: var(--forest-ink); }
+@media (max-width: 560px) {
+  .pagehead .icon.badge { width: 44px; height: 44px; padding: 10px; }
+  .cards li.with-icon { padding-left: 64px; }
+  .cards li.with-icon .badge { left: 12px; width: 40px; height: 40px; padding: 9px; }
+}
+@media (forced-colors: active) {
+  .icon.badge { border: 1px solid CanvasText; }
+  main h2::before { background: CanvasText; }
+}

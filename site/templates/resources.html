@@ -8,9 +8,9 @@
 
 <h2>Tools on this site</h2>
 <ul class="cards">
-  <li><a href="deadlines.html">Deadlines calculator</a><br>Work out the legal deadlines for your child's EHC needs assessment, annual review or SEND Tribunal appeal.</li>
+  <li class="with-icon">{{ icon("help", "icon badge") }}<a href="deadlines.html">Deadlines calculator</a><br>Work out the legal deadlines for your child's EHC needs assessment, annual review or SEND Tribunal appeal.</li>
 {% for href, title in guides %}
-  <li><a href="{{ href }}">{{ title }}</a></li>
+  <li class="with-icon">{{ icon(page_icon[href], "icon badge") }}<a href="{{ href }}">{{ title }}</a></li>
 {% endfor %}
 </ul>
 
@@ -37,7 +37,7 @@
 
 <h3>Something has gone wrong with the service</h3>
 <p>For problems such as delays, missed deadlines or support in a plan not being provided, complain to the council using its <a href="https://www.walthamforest.gov.uk/council-and-elections/making-complaint-or-compliment/making-complaint">complaints process</a>. If you are not happy with the answer, you can ask for a second stage review.</p>
-<p>If your case officer at the council does not reply, you can write to their team. In October 2026 the council told headteachers to contact the child's assigned case officer first and, if there is "no response within 5 working days", to escalate to the relevant team ({{ cite("schools_briefing_oct2026", "pages 11 and 12") }}):</p>
+<p>If your case officer at the council does not reply, you can write to their team. In October 2026 the council told headteachers to contact the child's assigned case officer first and, if there is "no response within 5 working days", to escalate to the relevant team{{ ref("schools_briefing_oct2026", "pages 11 and 12") }}:</p>
 <ul>
   <li>Early Years SEND team, for children aged 0 to 5 and those at early years settings: <a href="mailto:SEND.EarlyYears@walthamforest.gov.uk">SEND.EarlyYears@walthamforest.gov.uk</a></li>
   <li>Primary SEND team, for children in Reception to Year 6: <a href="mailto:SEND.PrimaryYears@walthamforest.gov.uk">SEND.PrimaryYears@walthamforest.gov.uk</a></li>

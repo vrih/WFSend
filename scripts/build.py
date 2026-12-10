@@ -56,6 +56,10 @@ USED = {"local": set(), "dfe": set()}
 # was last downloaded with changed figures, or the date of each document quoted.
 # The latest is the page's "figures last updated" date.
 PAGE_DATES = set()
+# Documents cited in short form since the last table_sources(), in order
+SHORT_CITED = []
+# Footnotes on the page being rendered: (source, page) -> (number, full citation)
+PAGE_REFS = {}
 # Placeholders filled in once a page has rendered and its dates are known
 JSONLD = Markup("<!--jsonld-->")
 UPDATED = Markup("<!--updated-->")
@@ -65,38 +69,151 @@ def fmt(v, unit="percent"):
     return charts._fmt(v, unit)
 
 
-def cite(source, page=None):
-    """Inline citation link for a local document."""
+def short_cite(href, where, document, key):
+    """A citation cut down to where in the document ("Slide 4"), for table
+    cells. The document's name pops over on hover or focus (site.js), and is
+    read out by screen readers. table_sources() lists the documents in full
+    under the table, for touch screens and print."""
+    if key not in SHORT_CITED:
+        SHORT_CITED.append(key)
+    return Markup(f'<a class="cite cite-short" href="{escape(href)}" rel="noopener" data-tip="{escape(document)}">'
+                  f'{escape(where[:1].upper() + where[1:])}<span class="vh">, {escape(document)}</span></a>')
+
+
+def cite(source, page=None, short=False):
+    """Inline citation link for a local document. With short=True, only the
+    page shows, with the document in a pop-over (see short_cite)."""
     s = SOURCES[source]
     USED["local"].add(source)
     if "short" not in s:  # legislation is not data, and would date a page to 2014
         PAGE_DATES.add(str(s["date"]))
     # `page_label` in sources.yaml: "slide" for slide packs, where "p." would mislead
-    where = f", {s.get('page_label', 'p.')} {page}" if isinstance(page, int) else (f", {page}" if page else "")
+    if isinstance(page, int):
+        where = f"{s.get('page_label', 'p.')} {page}"
+        if short and where.startswith("p. "):
+            where = f"page {page}"
+    else:
+        where = page or ""
     if "short" in s:  # legislation: "SEND Regulations 2014, regulation 5"; full title on sources.html
-        label = s["short"] + where
-        return Markup(f'<a class="cite" href="{escape(s["url"])}" title="{escape(s["title"])}" rel="noopener">{escape(label)}</a>')
-    if s.get("kind") == "correspondence":  # a letter or email to us: attributed, not linked
+        href, document, attrs = s["url"], s["short"], f' title="{escape(s["title"])}" rel="noopener"'
+    elif s.get("kind") == "correspondence":  # a letter or email to us: attributed, not linked
         day = dt.date.fromisoformat(str(s["date"])).strftime("%-d %B %Y")
-        label = f"{s['publisher']}, {s['title']}, {day}{where}"
-        return Markup(f'<a class="cite" href="sources.html#correspondence">{escape(label)}</a>')
-    label = f"{s['publisher']}, {s['title']} ({dt.date.fromisoformat(str(s['date'])).strftime('%B %Y')}){where}"
-    return Markup(f'<a class="cite" href="{escape(s["url"])}" rel="noopener">{escape(label)}</a>')
+        href, document, attrs = "sources.html#correspondence", f"{s['publisher']}, {s['title']}, {day}", ""
+    else:
+        href, document, attrs = s["url"], f"{s['publisher']}, {s['title']} ({dt.date.fromisoformat(str(s['date'])).strftime('%B %Y')})", ' rel="noopener"'
+    if short:
+        return short_cite(href, where or "source", document, ("local", source))
+    label = document + (f", {where}" if where else "")
+    return Markup(f'<a class="cite" href="{escape(href)}"{attrs}>{escape(label)}</a>')
 
 
-def cite_dfe(keys):
+def ref(source, page=None):
+    """A citation in running text, as a numbered footnote marker. The full
+    citation pops over on hover or focus (site.js), with a link to the
+    document, and add_references() lists it under "Sources for this page".
+    A document and page cited twice share a number."""
+    if (source, page) not in PAGE_REFS:
+        PAGE_REFS[(source, page)] = (len(PAGE_REFS) + 1, cite(source, page))
+    n = PAGE_REFS[(source, page)][0]
+    return Markup(f'<sup class="ref"><a href="#ref-{n}" data-ref="ref-{n}"><span class="vh">Source </span>{n}</a></sup>')
+
+
+def add_references(page):
+    """The footnotes from ref(), as a numbered list at the end of the page."""
+    if not PAGE_REFS:
+        return page
+    items = "".join(f'<li id="ref-{n}">{full}</li>' for n, full in PAGE_REFS.values())
+    box = ('<section class="references" aria-labelledby="sources-for-this-page">'
+           '<h2 id="sources-for-this-page">Sources for this page</h2>'
+           '<p class="note">The numbers in the text point to these documents. Each links to the publisher\'s own copy.</p>'
+           f'<ol>{items}</ol></section>\n')
+    return page.replace("</main>", box + "</main>", 1)
+
+
+def fold_sources(name, page):
+    """Fold each source line under a chart or table into a disclosure whose
+    label names the publishers ("Source: DfE"), so the full citation is one
+    click away rather than in the way. Download links stay visible. Print
+    opens every disclosure (style.css), and the Markdown copies keep the text."""
+    if name == "sources.html":  # the sources are the content there
+        return page
+
+    def fold(m):
+        inner = m.group(1).strip()
+        download = ""
+        at = inner.find('<a href="data/')
+        if at > 0:  # keep "Download the figures (CSV)" out of the fold
+            cut = inner.rfind(". ", 0, at)
+            if cut > 0:
+                inner, download = inner[:cut + 1], inner[cut + 2:]
+        body = re.sub(r"^(Sources?)(?: for [^:]*)?:\s*", "", inner)
+        # each cited document's publisher: the words before a link ("DfE, <a>"),
+        # or the start of the link itself ("London Borough of Waltham Forest, ...")
+        publishers, last = [], 0
+        for a in re.finditer(r'<a class="cite[^"]*"[^>]*>(.*?)</a>', body, re.S):
+            before = text_of(body[last:a.start()])
+            last = a.end()
+            lead = re.search(r"([A-Z][^,;:()]{1,60}),$", before)
+            if lead:
+                publishers.append(lead.group(1).strip())
+            elif before.endswith(":") and publishers and not re.search(r"Sources?(?: for [^:]*)?:$", before):
+                continue  # the data set after its release: "DfE, <a>release</a>: <a>data set</a>"
+            else:
+                publishers.append(text_of(re.sub(r'<span class="vh">.*?</span>', "", a.group(1))).split(",")[0].strip())
+        publishers = unique(publishers)
+        plural = len(publishers) > 1
+        label = "Sources" if plural else "Source"
+        if publishers and len(", ".join(publishers)) <= 80:  # longer labels would be as hard to read as the line
+            label += ": " + ", ".join(publishers)
+        # opened, one document to a line: break at the "; " between citations
+        body = re.sub(r'(</a>|\))\s*;\s*(?=<a class="cite|[A-Z][^<;]{0,60}, <a class="cite)', r"\1<br>", body)
+        out = (f'<details class="source"><summary>{escape(label)}</summary>'
+               f'<p><span class="vh">{"Sources" if plural else "Source"}: </span>{body}</p></details>')
+        if download:
+            out += f'<p class="source download">{download}</p>'
+        return out
+
+    return re.sub(r'<p class="source">(.*?)</p>', fold, page, flags=re.S)
+
+
+def inline_references(main):
+    """Put each footnote's full citation back in brackets where it was cited,
+    and drop the list: for the Markdown copies, read by AI tools without the page."""
+    refs = dict(re.findall(r'<li id="(ref-\d+)">(.*?)</li>', main))
+    main = re.sub(r'<section class="references".*?</section>', "", main, flags=re.S)
+    return re.sub(r'<sup class="ref"><a href="#(ref-\d+)".*?</sup>', lambda m: f" ({refs[m.group(1)]})", main)
+
+
+def dfe_parts(keys, short=False):
     parts = []
     for k in keys:
         USED["dfe"].add(k)
         m = MANIFEST[k]
         PAGE_DATES.add(m["fetched"])
         pub = PUBS[m["publication"]]
+        if short:
+            parts.append(short_cite(m["dataset_url"], "DfE data", f'DfE, {pub["title"]}: {m["title"]}', ("dfe", k)))
+            continue
         parts.append(
             f'DfE, <a class="cite" href="{escape(pub["url"])}" rel="noopener">{escape(pub["title"])}</a>: '
             f'<a class="cite" href="{escape(m["dataset_url"])}" rel="noopener">{escape(m["title"])}</a>'
             f' (downloaded {escape(m["fetched"])})'
         )
-    return Markup("Source: " + "; ".join(parts))
+    return parts
+
+
+def cite_dfe(keys, short=False):
+    if short:
+        return Markup("<br>".join(dfe_parts(keys, short=True)))
+    return Markup("Source: " + "; ".join(dfe_parts(keys)))
+
+
+def table_sources():
+    """The documents cited with short=True since the last call, in full: put
+    under a table whose cells use short citations."""
+    parts = [cite(key) if kind == "local" else Markup(dfe_parts([key])[0]) for kind, key in SHORT_CITED]
+    SHORT_CITED.clear()
+    return Markup(("Sources: " if len(parts) > 1 else "Source: ") + "; ".join(parts))
 
 
 def cite_ons():
@@ -154,6 +271,22 @@ def add_anchors(page):
         return f'<{tag}{attrs}>{inner}<a class="anchor" href="#{target}" aria-label="{label}"></a></{tag}>'
 
     return HEADING.sub(heading, page)
+
+
+def add_contents(name, page, at_least=4):
+    """Put an "On this page" list of the page's h2 sections before the first
+    one, on pages long enough to need it. Runs after add_anchors(), so every
+    h2 has an id."""
+    main = re.search(r'<main id="main"[^>]*>', page)
+    sections = [(id_, text_of(re.sub(r'<a class="anchor".*?</a>', "", inner)))
+                for id_, inner in re.findall(r'<h2\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h2>', page[main.end():], re.S)]
+    if name == "index.html" or len(sections) < at_least:
+        return page
+    items = "".join(f'<li><a href="#{id_}">{escape(text)}</a></li>' for id_, text in sections)
+    box = (f'<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">{icon("contents")}On this page</p>'
+           f"<ol>{items}</ol></nav>\n")
+    first = main.end() + re.search(r"<h2\b", page[main.end():]).start()
+    return page[:first] + box + page[first:]
 
 
 def figure(m, ranked=False, note=None, y_max=None, areas=AREAS, also=None, start=None, ranges=(), range_source=None):
@@ -423,7 +556,7 @@ def page_info(name, html):
     return {"title": text_of(re.search(r"<title>(.*?)(?: \| Waltham Forest SEND data)?</title>", html).group(1)),
             "description": text_of(re.search(r'<meta name="description" content="([^"]*)"', html).group(1)),
             # each written to make sense when quoted on its own, without its "See the figures" link
-            "key_points": [text_of(re.sub(r'<a class="see"[^>]*>.*?</a>', "", li))
+            "key_points": [text_of(re.sub(r'<a class="see"[^>]*>.*?</a>|<sup class="ref">.*?</sup>', "", li))
                            for li in re.findall(r"<li>(.*?)</li>", box.group(1), re.S)] if box else [],
             "main": re.search(r'<main id="main"[^>]*>(.*)</main>', html, re.S).group(1)}
 
@@ -477,7 +610,7 @@ class PlainText(HTMLParser):
     """Turns a page's main content into Markdown for llms-full.txt: headings,
     paragraphs, lists, links and the "Show the numbers" tables. Charts are left
     out because every chart's numbers are in its table."""
-    SKIP = {"svg", "script", "style", "summary", "form", "button"}
+    SKIP = {"svg", "script", "style", "summary", "form", "button", "nav"}  # nav: tabs and contents lists
     BLOCKS = {"p", "h1", "h2", "h3", "h4", "li", "blockquote", "figcaption", "dt", "dd", "div", "ul", "ol", "table", "details"}
 
     def __init__(self, url):
@@ -574,7 +707,7 @@ class PlainText(HTMLParser):
 
 def plain_text(name, main):
     parser = PlainText(page_url(name))
-    parser.feed(main)
+    parser.feed(inline_references(main))
     return parser.text()
 
 
@@ -678,35 +811,44 @@ def write_csv(path, rows):
     path.write_text(buf.getvalue(), encoding="utf-8")
 
 
-PAGES = [
-    ("index.html", "Overview"),
-    ("assessments.html", "Assessments"),
-    ("plans.html", "EHC plans"),
-    ("places.html", "Places"),
-    ("reviews.html", "Annual reviews"),
-    ("outcomes.html", "Outcomes"),
-    ("health.html", "Health"),
-    ("disputes.html", "Complaints & appeals"),
-    ("targets.html", "Inspection & targets"),
-    ("money.html", "Money"),
-    ("resources.html", "Resources"),
-    ("sources.html", "Sources"),
+# The menu. Each item is a section of the site, listed with its pages: the
+# item links to the first page, and a section with more than one page shows
+# them as tabs at the top of each. Sections are grouped by what a family goes
+# through, so the menu stays short as pages are added.
+MENU = [
+    ("Home", [("index.html", "Overview")]),
+    ("SEND Reform Plan", [("reform-plan.html", "SEND Reform Plan")]),
+    ("Help for families", [("resources.html", "Help and advice"), ("deadlines.html", "Deadlines calculator")]),
+    ("EHC plans", [("assessments.html", "Assessments"), ("plans.html", "EHC plans"), ("reviews.html", "Annual reviews")]),
+    ("Schools", [("places.html", "School places"), ("schools.html", "SEND in each school"), ("outcomes.html", "Outcomes")]),
+    ("Health", [("health.html", "Health")]),
+    ("Complaints & inspection", [("disputes.html", "Complaints & appeals"), ("targets.html", "Inspection & targets")]),
+    ("Money", [("money.html", "Money"), ("spending.html", "Where the money goes")]),
 ]
+# Line icons, drawn on a 24px grid as SVG path data. They are decoration:
+# each sits next to text that says the same thing, and is hidden from screen
+# readers. base.html puts them in the page once, as a sprite.
+ICONS = {
+    "home": "M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6",
+    "reform": "M12 2v20M9 22h6M5 4.5h11l3 2.75-3 2.75H5zM19 12.5H8l-3 2.75 3 2.75h11z",
+    "help": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8zM5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6",
+    "plans": "M6 3h8l4 4v14H6zM14 3v4h4M9 11h6M9 14.5h6M9 18h4",
+    "schools": "M3 21h18M5 21V10l7-5 7 5v11M10 21v-5h4v5M12 5V2l3 1-3 1M12 9.5h.01",
+    "health": "M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20zM7.5 12.5h2.5l1.2-2.3 2 4.3 1.3-2h2",
+    "complaints": "M12 3v17M7.5 20h9M5 6.5h14M5 6.5L2.5 12.5a2.5 2.5 0 0 0 5 0zM19 6.5l-2.5 6a2.5 2.5 0 0 0 5 0z",
+    "money": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM14.5 8.6a2.4 2.4 0 0 0-4.4-.9c-.5.8-.5 1.7-.5 2.6V16M8 16h7.5M8.2 12.4h4.8",
+    "sources": "M2.5 5H8a4 4 0 0 1 4 4v11.5a3 3 0 0 0-3-3H2.5zM21.5 5H16a4 4 0 0 0-4 4v11.5a3 3 0 0 1 3-3h6.5z",
+    "keypoints": "M10 6h10.5M10 12h10.5M10 18h10.5M3.5 6l1.25 1.25L7.25 4.75M3.5 12l1.25 1.25 2.5-2.5M3.5 18l1.25 1.25 2.5-2.5",
+    "alert": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 7.5v6M12 16.75h.01",
+    "contents": "M8.5 6H21M8.5 12H21M8.5 18H21M3.5 6h.01M3.5 12h.01M3.5 18h.01",
+}
+SECTION_ICON = {"Home": "home", "SEND Reform Plan": "reform", "Help for families": "help", "EHC plans": "plans",
+                "Schools": "schools", "Health": "health", "Complaints & inspection": "complaints", "Money": "money",
+                "Sources": "sources"}
 
-# Pages that sit under a menu item rather than in the menu, with the item
-# they belong to
-SUBPAGES = [
-    ("deadlines.html", "Deadlines calculator", "resources.html"),
-    ("schools.html", "SEND in each school", "places.html"),
-    ("spending.html", "Where the money goes", "money.html"),
-    ("reform-plan.html", "SEND Reform Plan", "targets.html"),
-    ("about.html", "About this site", "sources.html"),
-]
-SECTION = {name: parent for name, _, parent in SUBPAGES}
-# Subpages of each menu item, shown as tabs on the item and its subpages
-CHILDREN = {}
-for _name, _label, _parent in SUBPAGES:
-    CHILDREN.setdefault(_parent, []).append((_name, _label))
+# Sections linked from the footer rather than the menu
+SECTIONS = MENU + [("Sources", [("sources.html", "Sources and method"), ("about.html", "About this site")])]
+PAGES = [page for _, pages in SECTIONS for page in pages]
 
 # Old addresses, sent on to where their content now lives
 REDIRECTS = {
@@ -725,8 +867,32 @@ GUIDES = [
     ("adhd-assessment-waiting-time.html", "How long is the wait for an ADHD assessment?"),
 ]
 
+# The menu item each page sits under, guides included
+SECTION_OF = {name: label for label, pages in SECTIONS for name, _ in pages} | {name: "Help for families" for name, _ in GUIDES}
+
+# The icon beside each page's title and on cards that link to it: its
+# section's, except that a guide shows its topic
+PAGE_ICON = {name: SECTION_ICON[label] for name, label in SECTION_OF.items()} | {
+    "ehcp-assessment-request.html": "plans", "ehcp-waiting-time.html": "plans", "ehcp-refused.html": "complaints",
+    "ehcp-annual-review.html": "plans", "special-school-places.html": "schools",
+    "autism-assessment-waiting-time.html": "health", "adhd-assessment-waiting-time.html": "health"}
+
+
+def icon(name, cls="icon"):
+    """A decorative icon from the sprite in base.html."""
+    return Markup(f'<svg class="{cls}" aria-hidden="true" focusable="false"><use href="#i-{name}"></use></svg>')
+
+
+def add_page_icon(name, page):
+    """Put the page's icon beside its h1, as a badge."""
+    if name not in PAGE_ICON or name == "index.html":
+        return page
+    page = re.sub(r"<h1\b", f'<div class="pagehead">{icon(PAGE_ICON[name], "icon badge")}<h1', page, count=1)
+    return re.sub(r"</h1>", "</h1></div>", page, count=1)
+
+
 # Pages described to search engines as a Dataset
-DATASETS = ({name for name, _ in PAGES} | {name for name, _, parent in SUBPAGES if parent != "resources.html"}) - {"resources.html", "sources.html", "reform-plan.html", "about.html"}
+DATASETS = {name for name, _ in PAGES} - {"resources.html", "deadlines.html", "sources.html", "reform-plan.html", "about.html"}
 
 
 def asset(path):
@@ -747,8 +913,8 @@ def main():
     env = Environment(loader=FileSystemLoader(SITE / "templates"), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=True, lstrip_blocks=True)
     env.filters["month"] = long_month
-    env.globals.update(figure=figure, cite=cite, cite_dfe=cite_dfe, cite_moj=cite_moj, cite_ons=cite_ons, fmt=fmt, rank_text=rank_text, sn_rank_text=sn_rank_text,
-                       ordinal=ordinal, months=months, charts=charts, Markup=Markup, WF=M.WF, AREAS=AREAS, pages=PAGES, section=SECTION, subpages=CHILDREN,
+    env.globals.update(figure=figure, cite=cite, cite_dfe=cite_dfe, table_sources=table_sources, ref=ref, icon=icon, icons=ICONS, page_icon=PAGE_ICON, cite_moj=cite_moj, cite_ons=cite_ons, fmt=fmt, rank_text=rank_text, sn_rank_text=sn_rank_text,
+                       ordinal=ordinal, months=months, charts=charts, Markup=Markup, WF=M.WF, AREAS=AREAS, menu=MENU, sections=dict(SECTIONS), section_of=SECTION_OF,
                        guides=GUIDES, asset=asset, contact_email=CONTACT_EMAIL, domain=DOMAIN, fetched=fetched,
                        JSONLD=JSONLD, UPDATED=UPDATED, root="",
                        SN=M.SN, SN_MIN=M.SN_MIN, NEIGHBOURS=M.NEIGHBOURS)
@@ -774,10 +940,14 @@ def main():
                MANIFEST=MANIFEST, LGO_MANIFEST=LGO_MANIFEST, ONS_MANIFEST=ONS_MANIFEST, PUBS=PUBS, USED=USED, SN_CFG=SN_CFG)
     # sources.html last, so it can list every citation the other pages used
     rendered = {}
-    names = [n for n, _ in PAGES] + [n for n, _, _ in SUBPAGES] + [n for n, _ in GUIDES]
+    names = [n for n, _ in PAGES] + [n for n, _ in GUIDES]
     for name in sorted(names, key=lambda n: n == "sources.html"):
         PAGE_DATES.clear()
-        html = add_anchors(env.get_template(name).render(page=name, **ctx))
+        SHORT_CITED.clear()
+        PAGE_REFS.clear()
+        html = add_page_icon(name, add_contents(name, add_anchors(fold_sources(name, add_references(env.get_template(name).render(page=name, **ctx))))))
+        if SHORT_CITED:  # a short citation's document must be named in full somewhere on the page
+            sys.exit(f"{name}: short citations with no table_sources() after them: {SHORT_CITED}")
         rendered[name] = (html, max(PAGE_DATES, default=None))
     info = {}
     for name, (html, updated) in rendered.items():
@@ -839,7 +1009,7 @@ def main():
     for name, title in GUIDES:
         lines.append(f"- [{title}]({SITE_URL}{name}.md): {waits[name]['description']}")
     lines += ["", "## Data pages", ""]
-    for name, label in [*PAGES, *((n, l) for n, l, _ in SUBPAGES)]:
+    for name, label in PAGES:
         lines.append(f"- [{label}]({SITE_URL}{name}.md): {info[name]['description']}")
         lines += [f"  - {point}" for point in info[name]["key_points"]]
     lines += ["", "## Data", "",

@@ -10,7 +10,10 @@ before changing anything.
 - **Every figure links to a public source.** DfE figures cite the release
   (`cite_dfe`). Every other figure cites a document in
   `data/local/sources.yaml` by id, with a page number (`cite(source, page)`).
-  Add the document to `sources.yaml` before using it anywhere.
+  Add the document to `sources.yaml` before using it anywhere. In running
+  text, use `ref(source, page)`: a numbered footnote that links to
+  "Sources for this page" at the end. In a table, use `short=True` (see the
+  README). Keep `cite()` for source lines under charts and tables.
 - **Copy values exactly as published.** Don't edit or round the extracted
   rows. If a label or figure is unclear, keep it and explain in `note`. Treat
   suppressed values (`x`, `c`, `z`, `u`, `low`, ...) as missing; see
@@ -78,7 +81,7 @@ a good reason; optional extras like `openpyxl` stay optional.
 - Every `h2` and `h3` gets an id and a `#` link to itself at build time
   (`add_anchors()` in `build.py`), and a chart's heading links to its
   `<figure>` id. Give a heading an explicit `id` only when other pages link to it.
-- New pages go in the nav in `base.html`, in `sitemap.xml` (built in
+- New pages go in a section of `MENU` in `build.py` (guides in `GUIDES`), in `sitemap.xml` (built in
   `build.py`), and need a `title` and `description` block.
 - Page titles lead with what the page is about and name Waltham Forest
   ("EHC plans in Waltham Forest"). Descriptions give the headline figure

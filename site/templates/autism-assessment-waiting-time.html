@@ -25,11 +25,11 @@
 </tbody></table></div>
 {% for src in d.autism.sources %}{% set _ = fetched(src, "extracted") %}{% endfor %}
 <p class="source">Source: NHS England, <a class="cite" href="https://digital.nhs.uk/data-and-information/publications/statistical/autism-statistics">Autism waiting time statistics</a> (experimental statistics). Children aged 0 to 17.</p>
-<p>NICE guidance says an autism assessment should start within 3 months (13 weeks) of referral ({{ cite("nice_cg128", "recommendation 1.5.1") }}).</p>
+<p>NICE guidance says an autism assessment should start within 3 months (13 weeks) of referral{{ ref("nice_cg128", "recommendation 1.5.1") }}.</p>
 <p>"NELFT" is North East London NHS Foundation Trust, the NHS trust that runs children's community and mental health services in Waltham Forest. It also works in other boroughs. "North East London" counts children living in or registered with a GP in the NHS North East London area, whoever they were referred to. Neither is for Waltham Forest alone.</p>
 
 <h2 id="council">What the council reports</h2>
-<p>The council's own reports track two NHS routes in Waltham Forest ({{ cite(local.health_waits.source, local.health_waits.page) }}):</p>
+<p>The council's own reports track two NHS routes in Waltham Forest{{ ref(local.health_waits.source, local.health_waits.page) }}:</p>
 <div class="tablewrap"><table class="wide">
 <thead><tr><th scope="col"><span class="vh">Measure</span></th>{% for c in local.health_waits.columns %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
 <tbody>
@@ -55,14 +55,14 @@
 <ul>
   <li>The wait is to the <em>first</em> assessment appointment. Getting a diagnosis can take longer.</li>
   <li>The median is the middle wait. Half of children waited longer.</li>
-  <li>In April 2026 the number of children NELFT reports as waiting fell by about 90% in a single month. NELFT says this is because it stopped including autism figures for Kent, when its contract with Kent's commissioners ended ({{ cite(fn.source, "question 1") }}). So NELFT's figures up to March 2026 include children in Kent, and later ones don't, and the two can't be compared. The North East London count fell in the same month, by about 80%. It counts children by their GP or where they live, so leaving out Kent doesn't explain that fall, and NELFT's answer doesn't cover it. NELFT had about half of London's list, so London's figures changed too. This page uses {{ pm }}, because NELFT's figures since April leave out Kent and so are closer to the service Waltham Forest children use. Some counts, including North East London's, have changed by more than a fifth in a single month since April without explanation, so treat them with care. The <a href="health.html#autism">health page</a> charts every month so you can see the break.</li>
+  <li>In April 2026 the number of children NELFT reports as waiting fell by about 90% in a single month. NELFT says this is because it stopped including autism figures for Kent, when its contract with Kent's commissioners ended{{ ref(fn.source, "question 1") }}. So NELFT's figures up to March 2026 include children in Kent, and later ones don't, and the two can't be compared. The North East London count fell in the same month, by about 80%. It counts children by their GP or where they live, so leaving out Kent doesn't explain that fall, and NELFT's answer doesn't cover it. NELFT had about half of London's list, so London's figures changed too. This page uses {{ pm }}, because NELFT's figures since April leave out Kent and so are closer to the service Waltham Forest children use. Some counts, including North East London's, have changed by more than a fifth in a single month since April without explanation, so treat them with care. The <a href="health.html#autism">health page</a> charts every month so you can see the break.</li>
 </ul>
 
 <h2 id="choice">{{ w.faq[2][0] }}</h2>
-<p>{{ w.faq[2][1]|trim(".") }} ({{ cite("nhs_choice_framework") }}). Not every provider assesses children, and some have their own waiting lists, so ask how long the wait is before you choose.</p>
+<p>{{ w.faq[2][1]|trim(".") }}{{ ref("nhs_choice_framework") }}. Not every provider assesses children, and some have their own waiting lists, so ask how long the wait is before you choose.</p>
 
 <h2 id="school">Support at school doesn't need a diagnosis</h2>
-<p>You don't need a diagnosis to ask the council for an EHC needs assessment. The legal test is about your child's needs ({{ cite("cfa_2014_s36", "section 36(8)") }}). See <a href="ehcp-waiting-time.html">how long an EHC plan takes</a>.</p>
+<p>You don't need a diagnosis to ask the council for an EHC needs assessment. The legal test is about your child's needs{{ ref("cfa_2014_s36", "section 36(8)") }}. See <a href="ehcp-waiting-time.html">how long an EHC plan takes</a>.</p>
 
 <p>For trend charts and the full figures, see the <a href="health.html#autism">health page</a>.</p>
 {{ ui.other_guides(page, guides) }}

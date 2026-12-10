@@ -107,11 +107,23 @@ libraries or external services are needed. A small script adds hover
 tooltips. Every chart has a "Show the numbers" table. The Resources page
 links to advice services and complaint routes. The About page, under Sources,
 says who the site is for, that it is independent, how figures are chosen and
-kept up to date, and how to reuse them or report a mistake. The deadlines calculator sits
-under it (`SUBPAGES` in `build.py`) and works out statutory deadlines in the
-browser (`site/static/deadlines.js`). "SEND in each school" sits under Places
-and "Where the money goes" under Money in the same way. A menu item with
-subpages shows them as tabs at the top of the item and each subpage. When a page moves,
+kept up to date, and how to reuse them or report a mistake. The deadlines
+calculator works out statutory deadlines in the browser
+(`site/static/deadlines.js`).
+
+The menu has one item for each section of the site (`MENU` in `build.py`),
+grouped by what a family goes through: help for families, EHC plans, schools,
+health, complaints and inspection, and money. The SEND Reform Plan has its own
+item after Home, because it sets the council's targets for the next few years. Sources sits in the footer. A
+section with more than one page shows its pages as tabs at the top of each one,
+and the guides for families sit under "Help for families". On phones the menu
+folds behind a "Menu" button; without JavaScript it is always shown. Pages with
+4 or more sections get an "On this page" list, built from their `h2` headings
+(`add_contents()` in `build.py`). Each section has a line icon (`ICONS` and
+`SECTION_ICON` in `build.py`), shown as a badge beside each page's title and
+on the cards that link to it; guides show their topic's icon (`PAGE_ICON`).
+Icons are decoration, hidden from screen readers, and always sit next to text
+that says the same thing. Use `icon(name)` in a template. When a page moves,
 add its old address to `REDIRECTS` in `build.py` so links to it still work.
 
 Each data page opens with a "Key points" box (`key_points` in
@@ -238,6 +250,29 @@ release and needs updating by hand too.
    number. Copy values as printed. If a label is unclear, keep it and
    explain in `note`.
 3. Run `python scripts/build.py` and check the page.
+
+In running text, cite with `{{ ref(source, page) }}`, straight after the
+word it supports with no space, not with `({{ cite(source, page) }})`. It
+shows a small number. Hovering over or focusing on it pops up the full
+citation with its link, and the number links to "Sources for this page",
+a numbered list the build adds at the end of the page. The same document
+and page share a number. The Markdown copies put the full citation back in
+brackets, so AI tools still see it.
+
+Source lines under charts and tables (`<p class="source">`) are folded by
+the build (`fold_sources()` in `build.py`) into a box labelled with the
+publishers, such as "Source: DfE", that opens to show the full citation.
+Links to download data stay outside the box. Write them as usual, ending
+the citation with a full stop before the download link.
+
+In a table with a Source column, use `cite(source, page, short=True)` (and
+`cite_dfe(keys, short=True)`). The cell shows only the page, such as
+"Slide 4", and the document's name pops over on hover or keyboard focus.
+Screen readers and the Markdown copies get the full citation. Put
+`<p class="source">{{ table_sources() }}</p>` under the table: it lists
+each document cited in short form in full, for touch screens and print.
+Keep long explanations out of table cells. Put them in a note under the
+table and link to it from the cell.
 
 ## Hosting
 

@@ -4,7 +4,7 @@
 {% block description %}In {{ d.timeliness.latest_period }}, {{ fmt(d.timeliness.latest[WF]) }} of new EHC plans in Waltham Forest were issued within the legal 20 weeks (London {{ fmt(d.timeliness.latest["London"]) }}, England {{ fmt(d.timeliness.latest["England"]) }}). Requests, decisions and how long assessments take.{% endblock %}
 {% block content %}
 <h1>EHC needs assessments and timeliness</h1>
-<p class="lede">Parents, schools and professionals can ask the council for an education, health and care (EHC) needs assessment. The law sets two deadlines. The council must say within <strong>6 weeks</strong> whether it will assess. It must issue the final plan within <strong>20 weeks</strong> of the request ({{ cite("send_regs_2014", "regulations 5 and 13") }}).</p>
+<p class="lede">Parents, schools and professionals can ask the council for an education, health and care (EHC) needs assessment. The law sets two deadlines. The council must say within <strong>6 weeks</strong> whether it will assess. It must issue the final plan within <strong>20 weeks</strong> of the request{{ ref("send_regs_2014", "regulations 5 and 13") }}.</p>
 {% set t = d.timeliness %}{% set lt = local.measures.timeliness_20_weeks.observations[-1] %}
 {% call ui.key_points() %}
 <li>In {{ t.latest_period }}, Waltham Forest Council issued {{ fmt(t.latest[WF]) }} of new EHC plans within the legal 20 weeks, against {{ fmt(t.latest["England"]) }} in England, ranking {{ rank_text(t) }}.{{ ui.see("timeliness") }}</li>
@@ -18,7 +18,7 @@
 <h2>Plans issued within 20 weeks</h2>
 {% set council_2026 = [{"period": "2026", "low": 12, "high": 15.6, "label": "Council, single months", "short": "Council"}] %}
 {{ figure(d.timeliness, ranked=True, y_max=100, ranges=council_2026,
-   note="The 2026 bar is not a DfE figure. It shows the 2 figures the council gave in 2026 papers: 12% and 15.6%. The council says they are for single months, and has not said which (" ~ cite("crouch_nov2026", "EHC plans issued within 20 weeks") ~ "). They come from the council's own records, and the council has not said whether they count plans where a legal exception applies. The DfE's figures are for whole calendar years and leave those plans out. So the bar shows roughly where the council puts itself in 2026. It is not directly comparable with the line.",
+   note="The 2026 bar is not a DfE figure. It shows the 2 figures the council gave in 2026 papers: 12% and 15.6%. The council says they are for single months, and has not said which" ~ ref("crouch_nov2026", "EHC plans issued within 20 weeks") ~ ". They come from the council's own records, and the council has not said whether they count plans where a legal exception applies. The DfE's figures are for whole calendar years and leave those plans out. So the bar shows roughly where the council puts itself in 2026. It is not directly comparable with the line.",
    range_source="Source for 2026: " ~ cite("sf_jul2026", 178) ~ "; " ~ cite("scrutiny_nov2026_summary", "slides 4 and 6")) }}
 
 <h3 id="council-timeliness">What the council reports to its own boards</h3>
@@ -31,9 +31,10 @@
 <thead><tr><th scope="col">{{ local.assessments_2025_capita.period }}</th><th scope="col">Figure</th><th scope="col">Source</th></tr></thead>
 <tbody>
 {% for r in local.assessments_2025_capita.rows %}
-<tr><td>{{ r.label }}{% if r.note is defined %}<br><span class="note">{{ r.note }}</span>{% endif %}</td><td><strong>{{ r.value }}</strong></td><td>{{ cite(local.assessments_2025_capita.source, r.page) }}</td></tr>
+<tr><td>{{ r.label }}{% if r.note is defined %}<br><span class="note">{{ r.note }}</span>{% endif %}</td><td><strong>{{ r.value }}</strong></td><td>{{ cite(local.assessments_2025_capita.source, r.page, short=True) }}</td></tr>
 {% endfor %}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 <p class="note">For the whole of 2025, the DfE figures count {{ fmt(d.requests.series[WF]["2025"], "count") }} requests and {{ fmt(d.plans_issued.series[WF]["2025"], "count") }} new plans. The council's 375 plans by about September fits with the DfE's count for the year. Its 349 requests is about half the DfE's, which would mean as many requests again in the last 3 or 4 months of the year. The plan doesn't say whether "reviewed" counts the same thing as the requests the DfE counts. The council hasn't explained the difference.</p>
 
 {% set fw = foi.send_waits_nov2025 %}{% set fa = foi.ehc_assessments_mar2024 %}
@@ -43,7 +44,7 @@
 <figcaption><h3>Waits and backlog, November 2025</h3>
 <p class="explain">The council's own definitions are in the notes. Both averages count the days since the request for cases that were still open, not how long finished cases took.</p></figcaption>
 {{ ui.foi_table(fw, fw.rows[:3]) }}
-<p>Earlier, in answer to a different request, the council said that on 30 March 2024 there were {{ fa.rows[0].value }} requests for new plans waiting for a decision on whether to assess, and {{ fa.rows[1].value }} assessments in progress ({{ cite(fa.source, "questions 3 and 4") }}). {% for b in local.backlogs if b.label == "EHC needs assessments outstanding" %}In October 2025 it told the Health and Wellbeing Board there had been {{ b.value }} assessments outstanding in {{ b.period }} ({{ cite(b.source, b.page) }}).{% endfor %}</p>
+<p>Earlier, in answer to a different request, the council said that on 30 March 2024 there were {{ fa.rows[0].value }} requests for new plans waiting for a decision on whether to assess, and {{ fa.rows[1].value }} assessments in progress{{ ref(fa.source, "questions 3 and 4") }}. {% for b in local.backlogs if b.label == "EHC needs assessments outstanding" %}In October 2025 it told the Health and Wellbeing Board there had been {{ b.value }} assessments outstanding in {{ b.period }}{{ ref(b.source, b.page) }}.{% endfor %}</p>
 <p class="note">These figures use different definitions, so they show the rough size of the backlog, not an exact trend. In October 2025 the council said its "historic backlog for EHCPs has been cleared" (see <a href="targets.html#commitments">targets</a>). Its FOI answer a month later counted {{ fw.rows[2].value }} requests that were still open with no plan yet started.</p>
 </figure>
 
@@ -84,16 +85,16 @@
 
 <h2 id="not-issued">Assessments that end without a plan</h2>
 {% set ni = d.not_issued.series %}{% set no_dec = local.assessments_2025_capita.rows|selectattr("label", "equalto", "Assessments with no decision recorded")|first %}
-{{ figure(d.not_issued, note="Waltham Forest reported that " ~ fmt(ni[WF]["2024"]) ~ " of assessments in 2024 and " ~ fmt(ni[WF]["2025"]) ~ " in 2025 ended without a plan, down from " ~ fmt(ni[WF]["2021"]) ~ " in 2021. England was " ~ fmt(ni["England"]["2025"]) ~ " in 2025. In the same years the council reported no refusals to assess, and recorded no decision for many requests (see above). The council's own records for 2025 show no decision recorded for " ~ no_dec.value ~ " of assessments (" ~ cite(local.assessments_2025_capita.source, no_dec.page) ~ "). So some decisions not to issue a plan may be missing from the figures sent to the DfE, rather than there being fewer of them.") }}
+{{ figure(d.not_issued, note="Waltham Forest reported that " ~ fmt(ni[WF]["2024"]) ~ " of assessments in 2024 and " ~ fmt(ni[WF]["2025"]) ~ " in 2025 ended without a plan, down from " ~ fmt(ni[WF]["2021"]) ~ " in 2021. England was " ~ fmt(ni["England"]["2025"]) ~ " in 2025. In the same years the council reported no refusals to assess, and recorded no decision for many requests (see above). The council's own records for 2025 show no decision recorded for " ~ no_dec.value ~ " of assessments" ~ ref(local.assessments_2025_capita.source, no_dec.page) ~ ". So some decisions not to issue a plan may be missing from the figures sent to the DfE, rather than there being fewer of them.") }}
 
 <h2 id="issued">New plans issued</h2>
 {{ figure(d.plans_issued) }}
 
 <h2 id="policy">Changes that could affect who gets assessed</h2>
-<p>Families keep the legal right to ask for an EHC needs assessment, whatever the council's funding arrangements ({{ cite("cfa_2014_s36", "section 36(1)") }}). These council plans are aimed at reducing the number of EHC plans:</p>
+<p>Families keep the legal right to ask for an EHC needs assessment, whatever the council's funding arrangements{{ ref("cfa_2014_s36", "section 36(1)") }}. These council plans are aimed at reducing the number of EHC plans:</p>
 <ul>
-  <li><strong>SEND Reform Plan (June 2026, accepted by the DfE in October 2026).</strong> It aims to reduce projected annual growth in EHC plans from 11.3% to 9.8% from 2027/28, and raise the share of children on SEN support from 12.5% to 14%. This is to be done through an "Experts at Hand" offer to schools ({{ cite("scrutiny_nov2026_summary", 5) }}). The council lists "reduced reliance and demand for EHCP's" as a key element of the plan, and expects "a reduction in EHCP requests" ({{ cite("scrutiny_nov2026_summary", "slides 3 and 9") }}). See <a href="reform-plan.html">the SEND Reform Plan</a>.</li>
-  <li><strong>Early years funding in Reception (proposed October 2026).</strong> The council proposes to keep children on early years inclusion funding (SENIF) until the end of Reception instead of 1 January. It says an EHC plan "is often required solely for the purpose of additional support which can be better, and more quickly provided via the SENIF route". 106 Reception children currently get SENIF. The council says 87% of children on SENIF in Reception have an EHC plan by the end of the year ({{ cite("sf_oct2026", "pages 55 and 56") }}).</li>
-  <li><strong>Deficit management plan (February 2026).</strong> It relies partly on "reducing the number of requests to assess children whose needs can be met outside the statutory framework" ({{ cite("budget_feb2026", 34) }}).</li>
+  <li><strong>SEND Reform Plan (June 2026, accepted by the DfE in October 2026).</strong> It aims to reduce projected annual growth in EHC plans from 11.3% to 9.8% from 2027/28, and raise the share of children on SEN support from 12.5% to 14%. This is to be done through an "Experts at Hand" offer to schools{{ ref("scrutiny_nov2026_summary", 5) }}. The council lists "reduced reliance and demand for EHCP's" as a key element of the plan, and expects "a reduction in EHCP requests"{{ ref("scrutiny_nov2026_summary", "slides 3 and 9") }}. See <a href="reform-plan.html">the SEND Reform Plan</a>.</li>
+  <li><strong>Early years funding in Reception (proposed October 2026).</strong> The council proposes to keep children on early years inclusion funding (SENIF) until the end of Reception instead of 1 January. It says an EHC plan "is often required solely for the purpose of additional support which can be better, and more quickly provided via the SENIF route". 106 Reception children currently get SENIF. The council says 87% of children on SENIF in Reception have an EHC plan by the end of the year{{ ref("sf_oct2026", "pages 55 and 56") }}.</li>
+  <li><strong>Deficit management plan (February 2026).</strong> It relies partly on "reducing the number of requests to assess children whose needs can be met outside the statutory framework"{{ ref("budget_feb2026", 34) }}.</li>
 </ul>
 {% endblock %}
