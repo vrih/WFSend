@@ -48,7 +48,7 @@
 
 <h2>What has changed</h2>
 <ul>
-  <li><strong>EHC plans are much slower.</strong> For four years, Waltham Forest issued about nine in ten new EHC plans within the 20-week legal limit. That fell to {{ fmt(t.series[WF]["2024"]) }} in 2024 and {{ fmt(t.series[WF]["2025"]) }} in {{ t.latest_period }}, {{ rank_text(t) }}. The council's latest figure is {{ fmt(lt.value) }} ({{ cite(lt.source, lt.page) }}). It puts the fall down to delays in educational psychologist advice ({{ cite("hwb_oct2025_report", 4) }}).</li>
+  <li><strong>EHC plans are much slower.</strong> For four years, Waltham Forest issued about nine in ten new EHC plans within the 20-week legal limit. That fell to {{ fmt(t.series[WF]["2024"]) }} in 2024 and {{ fmt(t.series[WF]["2025"]) }} in {{ t.latest_period }}, {{ rank_text(t) }}. The council's latest figure is {{ fmt(lt.value) }}{{ ref(lt.source, lt.page) }}. It puts the fall down to delays in educational psychologist advice{{ ref("hwb_oct2025_report", 4) }}.</li>
   {% if cw and cw.periods|length > 12 %}{% set cp = cw.services|selectattr("name", "equalto", "Community paediatrics")|first %}{% set q = cw.periods[-13] %}
   <li><strong>Longer waits for community paediatrics.</strong> The share of children on NELFT's list who had waited over 18 weeks went from {{ fmt(cp.pct18.series.NELFT[q]) }} in {{ q }} to {{ fmt(cp.pct18.series.NELFT[cw.latest]) }} in {{ cw.latest }}. See <a href="health.html#nhs-waits">Health</a>.</li>{% endif %}
   <li><strong>Children with a plan and no school.</strong> In {{ sa.latest_period }} the council recorded {{ fmt(sa.counts[sa.latest_period], "count") }} children of school age with an EHC plan as not in education ({{ fmt(sa.counts[sa.periods[-2]], "count") }} in {{ sa.periods[-2] }}). In May 2026 it said {{ foi.no_placement_may2026.rows[0].value }} children and young people with a plan had no school or college named. See <a href="places.html#no-school-named">Places</a>.</li>
@@ -71,7 +71,7 @@
 </ul>
 
 <h2>About the figures</h2>
-<p>National statistics come from the Department for Education's <a href="https://explore-education-statistics.service.gov.uk/">Explore Education Statistics</a> and are refreshed automatically. Local figures come from council and NHS papers, cited to the page. They are copied as printed, including the council's own warning that its case management data may be inaccurate ({{ cite(local.data_quality_warning.source, local.data_quality_warning.page) }}). See <a href="sources.html">sources and method</a>.</p>
+<p>National statistics come from the Department for Education's <a href="https://explore-education-statistics.service.gov.uk/">Explore Education Statistics</a> and are refreshed automatically. Local figures come from council and NHS papers, cited to the page. They are copied as printed, including the council's own warning that its case management data may be inaccurate{{ ref(local.data_quality_warning.source, local.data_quality_warning.page) }}. See <a href="sources.html">sources and method</a>.</p>
 {% set next = releases.releases|selectattr("key", "equalto", "ehcp")|first %}
 <p>The next DfE figures for EHC plans, covering 2026, are due on {{ next.date.strftime("%-d %B %Y") }} (provisional). See <a href="sources.html#upcoming">when new figures are due</a>.</p>
 <p>Spotted a mistake or know of a newer document? Email <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>.</p>

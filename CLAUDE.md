@@ -10,7 +10,10 @@ before changing anything.
 - **Every figure links to a public source.** DfE figures cite the release
   (`cite_dfe`). Every other figure cites a document in
   `data/local/sources.yaml` by id, with a page number (`cite(source, page)`).
-  Add the document to `sources.yaml` before using it anywhere.
+  Add the document to `sources.yaml` before using it anywhere. In running
+  text, use `ref(source, page)`: a numbered footnote that links to
+  "Sources for this page" at the end. In a table, use `short=True` (see the
+  README). Keep `cite()` for source lines under charts and tables.
 - **Copy values exactly as published.** Don't edit or round the extracted
   rows. If a label or figure is unclear, keep it and explain in `note`. Treat
   suppressed values (`x`, `c`, `z`, `u`, `low`, ...) as missing; see

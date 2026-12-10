@@ -58,6 +58,8 @@ USED = {"local": set(), "dfe": set()}
 PAGE_DATES = set()
 # Documents cited in short form since the last table_sources(), in order
 SHORT_CITED = []
+# Footnotes on the page being rendered: (source, page) -> (number, full citation)
+PAGE_REFS = {}
 # Placeholders filled in once a page has rendered and its dates are known
 JSONLD = Markup("<!--jsonld-->")
 UPDATED = Markup("<!--updated-->")
@@ -103,6 +105,37 @@ def cite(source, page=None, short=False):
         return short_cite(href, where or "source", document, ("local", source))
     label = document + (f", {where}" if where else "")
     return Markup(f'<a class="cite" href="{escape(href)}"{attrs}>{escape(label)}</a>')
+
+
+def ref(source, page=None):
+    """A citation in running text, as a numbered footnote marker. The full
+    citation pops over on hover or focus (site.js), with a link to the
+    document, and add_references() lists it under "Sources for this page".
+    A document and page cited twice share a number."""
+    if (source, page) not in PAGE_REFS:
+        PAGE_REFS[(source, page)] = (len(PAGE_REFS) + 1, cite(source, page))
+    n = PAGE_REFS[(source, page)][0]
+    return Markup(f'<sup class="ref"><a href="#ref-{n}" data-ref="ref-{n}"><span class="vh">Source </span>{n}</a></sup>')
+
+
+def add_references(page):
+    """The footnotes from ref(), as a numbered list at the end of the page."""
+    if not PAGE_REFS:
+        return page
+    items = "".join(f'<li id="ref-{n}">{full}</li>' for n, full in PAGE_REFS.values())
+    box = ('<section class="references" aria-labelledby="sources-for-this-page">'
+           '<h2 id="sources-for-this-page">Sources for this page</h2>'
+           '<p class="note">The numbers in the text point to these documents. Each links to the publisher\'s own copy.</p>'
+           f'<ol>{items}</ol></section>\n')
+    return page.replace("</main>", box + "</main>", 1)
+
+
+def inline_references(main):
+    """Put each footnote's full citation back in brackets where it was cited,
+    and drop the list: for the Markdown copies, read by AI tools without the page."""
+    refs = dict(re.findall(r'<li id="(ref-\d+)">(.*?)</li>', main))
+    main = re.sub(r'<section class="references".*?</section>', "", main, flags=re.S)
+    return re.sub(r'<sup class="ref"><a href="#(ref-\d+)".*?</sup>', lambda m: f" ({refs[m.group(1)]})", main)
 
 
 def dfe_parts(keys, short=False):
@@ -477,7 +510,7 @@ def page_info(name, html):
     return {"title": text_of(re.search(r"<title>(.*?)(?: \| Waltham Forest SEND data)?</title>", html).group(1)),
             "description": text_of(re.search(r'<meta name="description" content="([^"]*)"', html).group(1)),
             # each written to make sense when quoted on its own, without its "See the figures" link
-            "key_points": [text_of(re.sub(r'<a class="see"[^>]*>.*?</a>', "", li))
+            "key_points": [text_of(re.sub(r'<a class="see"[^>]*>.*?</a>|<sup class="ref">.*?</sup>', "", li))
                            for li in re.findall(r"<li>(.*?)</li>", box.group(1), re.S)] if box else [],
             "main": re.search(r'<main id="main"[^>]*>(.*)</main>', html, re.S).group(1)}
 
@@ -628,7 +661,7 @@ class PlainText(HTMLParser):
 
 def plain_text(name, main):
     parser = PlainText(page_url(name))
-    parser.feed(main)
+    parser.feed(inline_references(main))
     return parser.text()
 
 
@@ -834,7 +867,7 @@ def main():
     env = Environment(loader=FileSystemLoader(SITE / "templates"), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=True, lstrip_blocks=True)
     env.filters["month"] = long_month
-    env.globals.update(figure=figure, cite=cite, cite_dfe=cite_dfe, table_sources=table_sources, icon=icon, icons=ICONS, page_icon=PAGE_ICON, cite_moj=cite_moj, cite_ons=cite_ons, fmt=fmt, rank_text=rank_text, sn_rank_text=sn_rank_text,
+    env.globals.update(figure=figure, cite=cite, cite_dfe=cite_dfe, table_sources=table_sources, ref=ref, icon=icon, icons=ICONS, page_icon=PAGE_ICON, cite_moj=cite_moj, cite_ons=cite_ons, fmt=fmt, rank_text=rank_text, sn_rank_text=sn_rank_text,
                        ordinal=ordinal, months=months, charts=charts, Markup=Markup, WF=M.WF, AREAS=AREAS, menu=MENU, sections=dict(SECTIONS), section_of=SECTION_OF,
                        guides=GUIDES, asset=asset, contact_email=CONTACT_EMAIL, domain=DOMAIN, fetched=fetched,
                        JSONLD=JSONLD, UPDATED=UPDATED, root="",
@@ -865,7 +898,8 @@ def main():
     for name in sorted(names, key=lambda n: n == "sources.html"):
         PAGE_DATES.clear()
         SHORT_CITED.clear()
-        html = add_page_icon(name, add_contents(name, add_anchors(env.get_template(name).render(page=name, **ctx))))
+        PAGE_REFS.clear()
+        html = add_page_icon(name, add_contents(name, add_anchors(add_references(env.get_template(name).render(page=name, **ctx)))))
         if SHORT_CITED:  # a short citation's document must be named in full somewhere on the page
             sys.exit(f"{name}: short citations with no table_sources() after them: {SHORT_CITED}")
         rendered[name] = (html, max(PAGE_DATES, default=None))

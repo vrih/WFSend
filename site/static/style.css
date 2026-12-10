@@ -283,6 +283,15 @@ blockquote { margin: 12px 0; padding: 8px 16px; border-left: 4px solid var(--axi
 /* A citation cut down to its page ("Slide 4") in a table; the document pops over (site.js) */
 .cite-short { display: inline-block; min-height: 24px; line-height: 24px; white-space: nowrap; }  /* 24px: WCAG 2.2 target size when two are stacked */
 #tip.hoverable { pointer-events: auto; max-width: 360px; }
+#tip a { color: inherit; }
+/* Footnote markers for citations in running text, and the list they point to */
+.ref { position: relative; top: -0.5em; vertical-align: baseline; line-height: 0; font-size: 0.72rem; }
+.ref a { padding: 1px 4px; margin-left: 2px; border-radius: 4px; background: var(--forest-tint); color: var(--forest-ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.ref a:hover, .ref a:focus-visible { text-decoration: underline; }
+.ref + .ref a { margin-left: 3px; }
+.references ol { padding-left: 2em; font-size: 0.9rem; }
+.references li { margin: 6px 0; padding: 2px 4px; scroll-margin-top: 16px; }
+.references li:target { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px; }
 #tip { position: absolute; z-index: 20; background: var(--ink); color: var(--surface); padding: 4px 8px; border-radius: 4px; font-size: 0.82rem; pointer-events: none; max-width: 260px; }
 
 @media (max-width: 560px) {

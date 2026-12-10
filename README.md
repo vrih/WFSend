@@ -251,6 +251,14 @@ release and needs updating by hand too.
    explain in `note`.
 3. Run `python scripts/build.py` and check the page.
 
+In running text, cite with `{{ ref(source, page) }}`, straight after the
+word it supports with no space, not with `({{ cite(source, page) }})`. It
+shows a small number. Hovering over or focusing on it pops up the full
+citation with its link, and the number links to "Sources for this page",
+a numbered list the build adds at the end of the page. The same document
+and page share a number. The Markdown copies put the full citation back in
+brackets, so AI tools still see it.
+
 In a table with a Source column, use `cite(source, page, short=True)` (and
 `cite_dfe(keys, short=True)`). The cell shows only the page, such as
 "Slide 4", and the document's name pops over on hover or keyboard focus.

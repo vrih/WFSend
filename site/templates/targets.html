@@ -100,7 +100,7 @@
 </figure>
 
 {% set imp = fs.improvement %}
-<p>Asked "{{ imp.label }}", {% for a in imp.answers %}{{ a.value }}% said "{{ a.label|lower }}"{{ ", " if loop.revindex > 2 else (" and " if not loop.last else "") }}{% endfor %} ({{ cite(fs.source, imp.page) }}). {{ imp.note }}</p>
+<p>Asked "{{ imp.label }}", {% for a in imp.answers %}{{ a.value }}% said "{{ a.label|lower }}"{{ ", " if loop.revindex > 2 else (" and " if not loop.last else "") }}{% endfor %}{{ ref(fs.source, imp.page) }}. {{ imp.note }}</p>
 
 {% set pr = fs.priorities %}
 <h3>What parents most wanted improved</h3>
@@ -172,8 +172,8 @@
 </tbody></table></div>
 <p class="source">{{ table_sources() }}</p>
 <p class="note">The council hasn't published any of these measures since its September 2025 highlight report.</p>
-<p>The SEND Reform Plan, accepted by the DfE in October 2026, now sets a target for the 20-week measure: 30% by 2027, the England average by 2028 and above it by 2029 ({{ cite("scrutiny_nov2026_summary", 6) }}). It is listed under commitments below. See <a href="reform-plan.html">what we know about the SEND Reform Plan</a>.</p>
-<p>The SEND Strategy 2025–2028 says the partnership will "develop a local area plan with clear targets that measure if we are realising our vision" ({{ cite("send_strategy_2025", 4) }}). If you know where those targets are published, please get in touch.</p>
+<p>The SEND Reform Plan, accepted by the DfE in October 2026, now sets a target for the 20-week measure: 30% by 2027, the England average by 2028 and above it by 2029{{ ref("scrutiny_nov2026_summary", 6) }}. It is listed under commitments below. See <a href="reform-plan.html">what we know about the SEND Reform Plan</a>.</p>
+<p>The SEND Strategy 2025–2028 says the partnership will "develop a local area plan with clear targets that measure if we are realising our vision"{{ ref("send_strategy_2025", 4) }}. If you know where those targets are published, please get in touch.</p>
 
 <h2 id="commitments">Commitments with a number and a date</h2>
 <p>These are the commitments in the improvement plan and the SEND Reform Plan that do include a number, and in most cases a deadline. The status column is our reading of the latest published figure, not the council's own RAG rating.</p>
@@ -193,7 +193,7 @@
 <h2>Progress on the improvement plan</h2>
 {% set s = local.improvement_plan_status %}
 <p>In {{ s.period }}, the council reported the {{ s.total }} actions in the plan as:
-{% for c in s.counts %}{{ c.value }} {{ c.label|lower }}{{ ", " if not loop.last else "" }}{% endfor %} ({{ cite(s.source, s.page) }}). These ratings describe whether actions are happening, not whether outcomes for children have improved.</p>
+{% for c in s.counts %}{{ c.value }} {{ c.label|lower }}{{ ", " if not loop.last else "" }}{% endfor %}{{ ref(s.source, s.page) }}. These ratings describe whether actions are happening, not whether outcomes for children have improved.</p>
 <h3>What the council has done since the inspection</h3>
 <div class="tablewrap"><table class="wide">
 <thead><tr><th scope="col">When</th><th scope="col">What happened</th><th scope="col">Source</th></tr></thead>

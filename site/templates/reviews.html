@@ -7,7 +7,7 @@
 {% set w = ar.detail[WF] %}
 {% set e = ar.detail["England"] %}
 <h1>Annual reviews</h1>
-<p class="lede">Every EHC plan must be reviewed at least once every 12 months ({{ cite("cfa_2014_s44", "section 44(1)") }}). After the review meeting, the council has <strong>4 weeks</strong> to decide whether to keep, amend or end the plan ({{ cite("send_regs_2014", "regulation 20") }}). The DfE's latest annual review figures for each council cover the {{ ar.period }} calendar year. See <a href="ehcp-annual-review.html">what should happen at a review</a>.</p>
+<p class="lede">Every EHC plan must be reviewed at least once every 12 months{{ ref("cfa_2014_s44", "section 44(1)") }}. After the review meeting, the council has <strong>4 weeks</strong> to decide whether to keep, amend or end the plan{{ ref("send_regs_2014", "regulation 20") }}. The DfE's latest annual review figures for each council cover the {{ ar.period }} calendar year. See <a href="ehcp-annual-review.html">what should happen at a review</a>.</p>
 {% call ui.key_points() %}
 <li>In {{ ar.period }}, Waltham Forest Council completed {{ fmt(w.completed_pct) }} of the EHC plan annual reviews that were due, against {{ fmt(e.completed_pct) }} in England.{{ ui.see("ar_completed") }}</li>
 <li>In {{ ar.period }}, Waltham Forest Council made its decision within the legal 4 weeks after {{ fmt(ar.decision.latest[WF]) }} of EHC plan annual reviews, against {{ fmt(ar.decision.latest["England"]) }} in England.{{ ui.see("ar_decision") }}</li>
@@ -27,13 +27,13 @@
 {{ ui.observations_table(local.measures.annual_reviews_on_time) }}
 
 <h2 id="year9">Year 9 reviews (preparing for adulthood)</h2>
-<p>Ofsted asked the partnership to make sure annual reviews from Year 9 "represent children's and young people's aspirations and ambitions" ({{ cite("ofsted_2025", 6) }}).</p>
+<p>Ofsted asked the partnership to make sure annual reviews from Year 9 "represent children's and young people's aspirations and ambitions"{{ ref("ofsted_2025", 6) }}.</p>
 {{ ui.observations_table(local.measures.year9_reviews) }}
 
 <h2 id="backlog">Reviews that are overdue</h2>
 {% set fw = foi.send_waits_nov2025 %}{% set od = fw.rows[3] %}
 {% set ns = namespace(prev=none) %}{% for b in local.backlogs if b.label == "Annual reviews outstanding" %}{% set ns.prev = b %}{% endfor %}
-<p>In November 2025, in answer to a Freedom of Information (FOI) request, the council said {{ od.value }} plans that had been open for at least a year had not been reviewed in the last 12 months ({{ cite(fw.source, od.page) }}). It had told the Health and Wellbeing Board there were {{ "{:,}".format(ns.prev.value) }} annual reviews outstanding in {{ ns.prev.period }} ({{ cite(ns.prev.source, ns.prev.page) }}). The DfE figures above record {{ "{:,.0f}".format(w.not_completed) }} reviews due in {{ ar.period }} as not completed. The three figures are counted in different ways, but all show well over a thousand plans without an up-to-date review.</p>
+<p>In November 2025, in answer to a Freedom of Information (FOI) request, the council said {{ od.value }} plans that had been open for at least a year had not been reviewed in the last 12 months{{ ref(fw.source, od.page) }}. It had told the Health and Wellbeing Board there were {{ "{:,}".format(ns.prev.value) }} annual reviews outstanding in {{ ns.prev.period }}{{ ref(ns.prev.source, ns.prev.page) }}. The DfE figures above record {{ "{:,.0f}".format(w.not_completed) }} reviews due in {{ ar.period }} as not completed. The three figures are counted in different ways, but all show well over a thousand plans without an up-to-date review.</p>
 <h3>Annual reviews by calendar year, from an FOI answer</h3>
 <p>In June 2026 the council gave these figures in answer to another FOI request. For 2024, it said {{ foi.annual_reviews_by_year.rows[1]["values"][0] }} of {{ "{:,}".format(foi.annual_reviews_by_year.rows[0]["values"][0]) }} plans due a review were reviewed within 12 months of the previous review. That is {{ fmt(100 * foi.annual_reviews_by_year.rows[1]["values"][0] / foi.annual_reviews_by_year.rows[0]["values"][0]) }}, lower than any figure the council has reported to its own boards, though those are measured differently (see <a href="#council-reviews">above</a>).</p>
 {{ ui.simple_table(foi.annual_reviews_by_year) }}
@@ -43,5 +43,5 @@
 {% set lb = local.backlogs[0] %}
 <h2 id="ceased">Plans ended at a review</h2>
 <p>Of the {{ "{:,.0f}".format(w.completed) }} reviews completed in {{ ar.period }}, {{ "{:,.0f}".format(w.ceased) }} ({{ fmt(w.ceased_pct) }}) ended the plan (London {{ fmt(ar.detail["London"].ceased_pct) }}, England {{ fmt(e.ceased_pct) }}).</p>
-<p>The council expects more plans to end once overdue reviews are done. It says "a significant number of EHC plans are likely to be ceased", and estimates {{ "{:,}".format(lb.value) }} active plans, against {{ fmt(d.caseload.series[WF]["Jan 2025"], "count") }} reported to the DfE for January 2025 ({{ cite(lb.source, lb.page) }}). So far the reviews completed have ended very few plans. This figure only counts plans ended at a review. The council can also end a plan at other times. See <a href="plans.html">how many plans the council maintains</a>.</p>
+<p>The council expects more plans to end once overdue reviews are done. It says "a significant number of EHC plans are likely to be ceased", and estimates {{ "{:,}".format(lb.value) }} active plans, against {{ fmt(d.caseload.series[WF]["Jan 2025"], "count") }} reported to the DfE for January 2025{{ ref(lb.source, lb.page) }}. So far the reviews completed have ended very few plans. This figure only counts plans ended at a review. The council can also end a plan at other times. See <a href="plans.html">how many plans the council maintains</a>.</p>
 {% endblock %}
