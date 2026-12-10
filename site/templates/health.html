@@ -78,18 +78,17 @@
 <div class="tablewrap"><table>
 <thead><tr><th scope="col">Area</th><th scope="col">Children with an open referral</th><th scope="col">Open 13 weeks or more</th><th scope="col">Median wait for a first appointment</th></tr></thead>
 <tbody>
-{% set p = au.latest %}
-{% for a in au.waiting.series %}
+{% for a in au.waiting.series %}{% set p = au.latest %}
 <tr><th scope="row">{{ a }}</th>
 <td>{{ fmt(au.waiting.series[a][p], "count") if au.waiting.series[a][p] is not none else "–" }}</td>
 <td>{{ fmt(au.over13.series[a][p]) if au.over13.series[a][p] is not none else "–" }}</td>
 <td>{{ fmt(au.median.series[a][p], "count") ~ " days" if au.median.series[a][p] is not none else "–" }}</td></tr>
 {% endfor %}
 </tbody></table></div>
-{% if au.break_at %}
+{% if au.break_at %}{% set p = au.before_break %}
 <h4 class="sub">From {{ au.break_at }}: a break in the figures</h4>
 <p>In {{ au.break_at }} the number of children NELFT reports as waiting fell from {{ fmt(au.waiting.series.NELFT[p], "count") }} to {{ fmt(au.waiting.series.NELFT[au.break_at], "count") }} in a single month. The North East London count fell too, from {{ fmt(au.waiting.series["North East London"][p], "count") }} to {{ fmt(au.waiting.series["North East London"][au.break_at], "count") }}. In {{ p }}, NELFT's children made up {{ fmt(au.nelft_share_london) }} of London's list, so London's figures changed as well. London's count fell from {{ fmt(au.waiting.series.London[p], "count") }} to {{ fmt(au.waiting.series.London[au.break_at], "count") }}, and its median wait for a first appointment went from {{ fmt(au.median.series.London[p], "count") }} days in {{ p }} to {{ fmt(au.median.series.London[au.latest_all], "count") }} days in {{ au.latest_all }}. England shows no such fall. NHS England's release gives no explanation. NELFT says it stopped including autism figures for Kent in April 2026, when its contract with Kent's commissioners ended ({{ cite(foi.nelft_autism.source, "question 1") }}). So NELFT's figures up to {{ p }} include children in Kent and later ones don't. North East London counts children by their GP or where they live, so leaving out Kent doesn't explain its fall, and NELFT's answer doesn't cover it.</p>
-<p>The figures have stayed at the new level for {{ au.after_periods|length }} months, to {{ au.latest_all }}. The charts below show them, but the NELFT, North East London and London lines are not joined across the break, and the table above uses {{ p }}, the last month that can be compared with earlier ones.</p>
+<p>NELFT's figures have stayed at the new level for {{ au.after_periods|length }} months, to {{ au.latest_all }}. The charts below show them, but the NELFT, North East London and London lines are not joined across the break. The table above uses {{ au.latest }}, because NELFT's figures since the break leave out Kent and so are closer to the service Waltham Forest children use. Don't compare it with figures from before {{ au.break_at }}.</p>
 {% endif %}
 {% for m in (au.waiting_nel, au.over13, au.median) %}
 <h4 class="sub">{{ m.title }}</h4>

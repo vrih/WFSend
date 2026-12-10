@@ -1148,8 +1148,9 @@ AUTISM_METRICS = ("ASD16b", "ASD16c", "ASD25a")
 # That doesn't explain the North East London fall, which counts children by
 # GP practice or where they live. NELFT was about half of London's list, so
 # London's figures change too. The charts still show these months, but don't join the NELFT,
-# North East London and London lines across the break, and the headline
-# figures use the last month before it.
+# North East London and London lines across the break. The headline figures
+# use the latest month: NELFT's figures since the break leave out Kent, so they
+# are closer to the service Waltham Forest children use.
 AUTISM_BREAK = (2026, 4)
 AUTISM_BREAK_AREAS = ("NELFT", "North East London", "London")
 AUTISM_NEL = ("NELFT", "North East London")
@@ -1205,7 +1206,8 @@ def autism():
             if v0 and v1 is not None and abs(v1 / v0 - 1) > AUTISM_SWING:
                 swings.append({"area": a, "from": p0, "to": p1, "v0": v0, "v1": v1})
     return {
-        "latest": label(before[-1]),  # the last month comparable with the trend
+        "latest": periods[-1],
+        "before_break": label(before[-1]) if before else None,  # the last month comparable with earlier ones
         "latest_all": periods[-1],
         "periods": periods,
         "after_periods": [label(m) for m in after],
