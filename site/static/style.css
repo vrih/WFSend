@@ -126,7 +126,7 @@ a:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline: 3px 
 .brand b { border-bottom: 3px solid var(--amber); }
 .badge-independent { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; border: 1.5px solid currentColor; font-size: 0.8rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
 .badge-independent::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
-.tagline { margin: 4px 0 12px; opacity: .92; }
+.masthead .row { margin-bottom: 10px; }
 .menu ul, .subnav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 4px; }
 .menu a, .subnav a { display: block; padding: 8px 10px; color: var(--on-forest); opacity: .85; text-decoration: none; border-bottom: 4px solid transparent; font-size: 0.95rem; }
 .menu a:hover { opacity: 1; }
@@ -140,8 +140,10 @@ a:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline: 3px 
 @media (max-width: 720px) {
   .js .menu-toggle { display: inline-block; }
   .js .menu:not(.open) { display: none; }
-  .js .tagline { margin-bottom: 14px; }
-  .menu ul { flex-direction: column; gap: 0; padding-bottom: 8px; }
+  .js .masthead { padding-bottom: 18px; }
+  .js .masthead .row { margin-bottom: 0; }
+  .js .menu.open { margin-top: 10px; }
+  .menu ul { flex-direction: column; gap: 0; }
   .menu a { border-bottom: 0; border-left: 4px solid transparent; padding: 10px 12px; }
   .menu a[aria-current] { border-left-color: var(--amber); }
 }
