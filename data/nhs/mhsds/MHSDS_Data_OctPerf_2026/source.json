@@ -1,0 +1,13 @@
+{
+  "dataset": "mhsds",
+  "original_file": "MHSDS Data_OctPerf_2026.zip",
+  "original_sha256": "3500749e7f3d0eb072d3e54e353112f9aa582e9804607be19acdb498714a45f5",
+  "original_bytes": 4383598,
+  "extracted": "2026-12-10",
+  "files": [
+    {
+      "file": "MHSDS Data_OctPerf_2026/MHSDS Data_OctPerf_2026.csv",
+      "rows_kept": 40
+    }
+  ]
+}
