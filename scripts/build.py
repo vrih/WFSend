@@ -130,6 +130,52 @@ def add_references(page):
     return page.replace("</main>", box + "</main>", 1)
 
 
+def fold_sources(name, page):
+    """Fold each source line under a chart or table into a disclosure whose
+    label names the publishers ("Source: DfE"), so the full citation is one
+    click away rather than in the way. Download links stay visible. Print
+    opens every disclosure (style.css), and the Markdown copies keep the text."""
+    if name == "sources.html":  # the sources are the content there
+        return page
+
+    def fold(m):
+        inner = m.group(1).strip()
+        download = ""
+        at = inner.find('<a href="data/')
+        if at > 0:  # keep "Download the figures (CSV)" out of the fold
+            cut = inner.rfind(". ", 0, at)
+            if cut > 0:
+                inner, download = inner[:cut + 1], inner[cut + 2:]
+        body = re.sub(r"^(Sources?)(?: for [^:]*)?:\s*", "", inner)
+        # each cited document's publisher: the words before a link ("DfE, <a>"),
+        # or the start of the link itself ("London Borough of Waltham Forest, ...")
+        publishers, last = [], 0
+        for a in re.finditer(r'<a class="cite[^"]*"[^>]*>(.*?)</a>', body, re.S):
+            before = text_of(body[last:a.start()])
+            last = a.end()
+            lead = re.search(r"([A-Z][^,;:()]{1,60}),$", before)
+            if lead:
+                publishers.append(lead.group(1).strip())
+            elif before.endswith(":") and publishers and not re.search(r"Sources?(?: for [^:]*)?:$", before):
+                continue  # the data set after its release: "DfE, <a>release</a>: <a>data set</a>"
+            else:
+                publishers.append(text_of(re.sub(r'<span class="vh">.*?</span>', "", a.group(1))).split(",")[0].strip())
+        publishers = unique(publishers)
+        plural = len(publishers) > 1
+        label = "Sources" if plural else "Source"
+        if publishers and len(", ".join(publishers)) <= 80:  # longer labels would be as hard to read as the line
+            label += ": " + ", ".join(publishers)
+        # opened, one document to a line: break at the "; " between citations
+        body = re.sub(r'(</a>|\))\s*;\s*(?=<a class="cite|[A-Z][^<;]{0,60}, <a class="cite)', r"\1<br>", body)
+        out = (f'<details class="source"><summary>{escape(label)}</summary>'
+               f'<p><span class="vh">{"Sources" if plural else "Source"}: </span>{body}</p></details>')
+        if download:
+            out += f'<p class="source download">{download}</p>'
+        return out
+
+    return re.sub(r'<p class="source">(.*?)</p>', fold, page, flags=re.S)
+
+
 def inline_references(main):
     """Put each footnote's full citation back in brackets where it was cited,
     and drop the list: for the Markdown copies, read by AI tools without the page."""
@@ -899,7 +945,7 @@ def main():
         PAGE_DATES.clear()
         SHORT_CITED.clear()
         PAGE_REFS.clear()
-        html = add_page_icon(name, add_contents(name, add_anchors(add_references(env.get_template(name).render(page=name, **ctx)))))
+        html = add_page_icon(name, add_contents(name, add_anchors(fold_sources(name, add_references(env.get_template(name).render(page=name, **ctx))))))
         if SHORT_CITED:  # a short citation's document must be named in full somewhere on the page
             sys.exit(f"{name}: short citations with no table_sources() after them: {SHORT_CITED}")
         rendered[name] = (html, max(PAGE_DATES, default=None))
