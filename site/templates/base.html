@@ -18,8 +18,14 @@
 <link rel="canonical" href="https://{{ domain }}/{{ "" if page == "index.html" else page }}">
 <meta property="og:url" content="https://{{ domain }}/{{ "" if page == "index.html" else page }}">
 <link rel="alternate" type="text/markdown" href="{{ page }}.md">
+<link rel="alternate" type="application/rss+xml" title="Waltham Forest SEND data: news" href="https://{{ domain }}/news.xml">
 {% endif %}
+{% if entry is defined %}
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="{{ entry.date }}">
+{% else %}
 <meta property="og:type" content="website">
+{% endif %}
 <meta property="og:site_name" content="Waltham Forest SEND data">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="{{ page_title }}">
@@ -77,7 +83,7 @@
   <p class="disclaimer"><strong>Independent site.</strong> Built from public sources. It is not run by or affiliated with the London Borough of Waltham Forest.</p>
   <p>DfE statistics are Crown copyright, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.</p>
   <p>Contact, corrections and new documents: <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>
-  <p>{{ UPDATED }}Built {{ built }}. <a href="{{ root }}about.html">About this site</a> · <a href="{{ root }}sources.html">Sources and method</a> · <a href="{{ root }}data/headlines.csv">Download the headline figures (CSV)</a></p>
+  <p>{{ UPDATED }}Built {{ built }}. <a href="{{ root }}about.html">About this site</a> · <a href="{{ root }}sources.html">Sources and method</a> · <a href="{{ root }}news.xml">News feed (RSS)</a> · <a href="{{ root }}data/headlines.csv">Download the headline figures (CSV)</a></p>
 </footer>
 <div id="tip" role="tooltip" hidden></div>
 </body>

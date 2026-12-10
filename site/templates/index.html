@@ -55,6 +55,16 @@
 </ul>
 {{ figure(t) }}
 
+{% if news %}
+<h2 id="news">Latest news</h2>
+<ul class="newslist">
+{% for e in news[:3] %}
+  <li><a href="{{ news_page(e) }}">{{ e.title }}</a> <span class="meta"><time datetime="{{ e.date }}">{{ long_date(e.date) }}</time></span><br>{{ e.summary }}</li>
+{% endfor %}
+</ul>
+<p><a href="news.html">All news</a> · <a href="news.xml">Follow updates with RSS</a></p>
+{% endif %}
+
 <h2>Sections</h2>
 <ul class="cards">
   <li class="with-icon">{{ icon(page_icon["reform-plan.html"], "icon badge") }}<a href="reform-plan.html">SEND Reform Plan</a><br>The council's plan for the national SEND reforms: its targets, and what it has not yet published.</li>
