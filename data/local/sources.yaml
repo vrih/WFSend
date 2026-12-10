@@ -566,6 +566,16 @@ foi_ehc_assessments_may2024:
   url: https://www.whatdotheyknow.com/request/ehc_plans_foi_request_31
   notes: Response attached as a Word document, with answers written under each question.
 
+# FOI response from NELFT, the NHS trust that runs children's community health
+# services in Waltham Forest. NELFT replied by email, then sent the same
+# response to WhatDoTheyKnow, where it is published with the request.
+foi_nelft_autism_dec2026:
+  title: "FOI response: fall in children's autism referrals and children waiting, January 2025 to October 2026 (NELFT ref. FOI4086)"
+  publisher: NELFT NHS Foundation Trust
+  date: 2026-12-08
+  url: https://www.whatdotheyknow.com/request/fall_in_childrens_autism_referra
+  notes: A spreadsheet with 2 tabs. "FOI Request" answers question 1; "Tab 2 - Question 2" has the monthly figures, which are in data/local/foi_nelft_nd_waiters.csv. The date is when NELFT first sent the response.
+
 # What families say: surveys by the Waltham Forest Parent Forum (the borough's
 # parent carer forum) and figures from the SENDIASS service. All its reports are
 # listed at https://www.walthamforestparentforum.com/surveys-and-reports
