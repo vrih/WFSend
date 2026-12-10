@@ -1655,6 +1655,9 @@ def cyp_mental_health():
                         "waiting": (nelft(before[-1], "MHS133"), nelft(after[0], "MHS133")),
                         "median": (nelft(before[-1], "MHS134"), nelft(after[0], "MHS134"))} if before and after else None,
         "latest_values": {a: vals[order[-1]].get(a, {}) for a in areas},
+        # the same 3 months a year earlier, for the key point
+        "year_ago": (_month(ya) if (ya := (order[-1][0] - 1, order[-1][1])) in have else None),
+        "year_ago_values": {a: vals.get((order[-1][0] - 1, order[-1][1]), {}).get(a, {}) for a in areas},
         # the headline table: NELFT's last comparable period next to its latest one
         "table_rows": ([(f"NELFT, 3 months to {_month(before[-1])} (last comparable)", vals[before[-1]].get("NELFT", {})),
                         (f"NELFT, 3 months to {_month(order[-1])} (after the break)", vals[order[-1]].get("NELFT", {}))]
