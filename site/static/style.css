@@ -356,3 +356,15 @@ main h2::before { content: ""; position: absolute; top: -1px; left: 0; width: 56
   .icon.badge { border: 1px solid CanvasText; }
   main h2::before { background: CanvasText; }
 }
+
+/* News: the list on news.html and the home page, and each entry's date */
+.meta { font-size: 0.9rem; color: var(--ink-2); }
+.news-item { border-top: 1px solid var(--border); padding: 4px 0 8px; max-width: 72ch; }
+.news-item h2 { font-size: 1.25rem; border: 0; margin: 12px 0 2px; }
+.news-item h2::before { display: none; }
+.news-item .meta { margin: 0; }
+.newslist { list-style: none; padding: 0; max-width: 72ch; }
+.newslist li { margin: 0 0 14px; }
+.newslist a { font-weight: 600; }
+.feed .icon { margin-right: 6px; color: var(--forest-ink); }
+.feed code { overflow-wrap: anywhere; }

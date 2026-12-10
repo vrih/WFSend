@@ -1,0 +1,71 @@
+# News: what changed on the site, and what it means. One entry for each
+# change to the figures (a data refresh, a new NHS file, an FOI answer, a
+# council report), newest first. The build turns each into a page
+# (news-<id>.html), lists them on news.html and the home page, and publishes
+# them in the RSS feed (news.xml). It warns when a page's figures are newer
+# than the newest entry.
+#
+#   id       the page's address: news-<id>.html. Never change it once published.
+#   date     the day the change went live on the site
+#   title    a sentence-case headline, saying what happened
+#   summary  one or two plain sentences with the headline figure. Used as the
+#            page description, in the list of news and in the RSS feed.
+#   pages    the site pages the change updated, with a #section if it was one part
+#   body     HTML, rendered with Jinja. Cite every figure: ref(source, page)
+#            for a document in data/local/sources.yaml, nhs_ref(dataset,
+#            folder) for an NHS England file in data/nhs/, dfe_ref(key) for a
+#            DfE data set in data/dfe/manifest.json.
+#
+# Write the figures out in full rather than reading them from metrics.py: an
+# entry records what the figures were when it was written, so it doesn't
+# change when they are next refreshed. Follow the site's style (CLAUDE.md):
+# say what the data can and can't show, and don't guess at causes.
+
+entries:
+
+  - id: camhs-waits-october-2026
+    date: 2026-12-10
+    title: "Shorter mental health waits for children in North East London, October 2026"
+    summary: "Children in North East London still waiting for a first contact with mental health services in the 3 months to October 2026 had waited a median of 123 days, down from 200 a year earlier. Fewer were waiting: 5,540 referrals, against 6,800."
+    pages: [health.html#camhs]
+    body: |
+      <h2>What's new</h2>
+      <p>NHS England's mental health statistics for the 3 months to October 2026 are now on the health page. They show how long children and young people under 18 wait for a first contact with NHS-funded mental health services, often called CAMHS.</p>
+
+      <h2>What the figures show</h2>
+      <ul>
+        <li>In North East London, which includes Waltham Forest, 5,540 referrals of children were still waiting for a first contact at the end of October 2026. They had waited a median of 123 days so far{{ nhs_ref("mhsds", "MHSDS_Data_OctPerf_2026") }}. A year earlier, at the end of October 2025, 6,800 were waiting, with a median of 200 days{{ nhs_ref("mhsds", "MHSDS_Data_OctPerf_2025") }}.</li>
+        <li>The longest waits were shorter too: 1 in 10 of the children still waiting had waited at least 543 days, against 662 days a year earlier.</li>
+        <li>More children had a first contact: 5,120 in the 3 months to October 2026, against 4,745 a year earlier. Those seen had waited a median of 13 days (14 days a year earlier).</li>
+        <li>Across London, the median wait so far was 139 days (165 a year earlier). In England it was 271 days (319), but the number still waiting in England rose, from 377,971 to 443,643.</li>
+      </ul>
+
+      <h2>What the figures can't show</h2>
+      <ul>
+        <li>North East London covers several boroughs, so these figures are not for Waltham Forest alone. They count children by where they live or their GP practice.</li>
+        <li>The median wait so far is for children still on the list. It can fall because children are seen sooner, or because many have joined the list recently. It isn't a forecast of how long a new referral will wait.</li>
+        <li>NELFT, the NHS trust that runs CAMHS in Waltham Forest, reports much lower figures since April 2026, when its published figures changed suddenly. So NELFT's own figures can't be compared with a year earlier. The North East London figures are not affected in the same way.</li>
+      </ul>
+
+  - id: nelft-autism-figures-kent
+    date: 2026-12-10
+    title: "NELFT explains the April 2026 fall in its autism waiting figures"
+    summary: "NELFT says the number of children it reported waiting for an autism assessment fell by about 90% in April 2026 because it stopped counting children in Kent. That doesn't explain a similar fall across North East London."
+    pages: [autism-assessment-waiting-time.html, health.html#autism]
+    body: |
+      <h2>What's new</h2>
+      <p>NHS England's autism statistics showed the number of children waiting for an autism assessment at NELFT, the NHS trust that assesses children in Waltham Forest, falling from 4,305 in March 2026{{ nhs_ref("autism", "AutismStats_Apr2025_Mar2026_England_v1") }} to 505 in April 2026{{ nhs_ref("autism", "AutismStats_Apr2026_Sep2026_England_v1") }}. NHS England gave no reason, so this site called the fall unexplained.</p>
+      <p>NELFT has now answered a Freedom of Information (FOI) request about it, published on WhatDoTheyKnow. It said:</p>
+      <blockquote>"The reason the figures reduced from April 2026 is because we stopped including the Autism information for Kent. At this point our contract with the Kent commissioners ceased."{{ ref("foi_nelft_autism_dec2026", "question 1") }}</blockquote>
+
+      <h2>What it means</h2>
+      <ul>
+        <li>NELFT's figures up to March 2026 include children in Kent. Its figures from April 2026 don't. The two can't be compared, so the fall doesn't mean thousands of children were assessed.</li>
+        <li>The figures from April 2026 are closer to the service Waltham Forest children use, so the site now uses the latest month for its headline. Children seen by NELFT who had a first autism assessment appointment in the 3 months to September 2026 had waited a median of 160 days, about 5 months, since referral{{ nhs_ref("autism", "AutismStats_Apr2026_Sep2026_England_v1") }}. The figure for March 2026 was 431 days, but it included Kent.</li>
+        <li>The North East London count, which counts children by their GP practice or where they live, fell in the same month, from 2,885 to 565. Leaving out Kent doesn't explain that fall, and NELFT's answer doesn't cover it. The count has since moved sharply again: from 615 in August 2026 to 1,170 in September, with no explanation.</li>
+        <li>NELFT's mental health figures also fell suddenly in April 2026. Its answer was only about autism, so it doesn't say whether the same reason applies.</li>
+      </ul>
+
+      <h2>NELFT's own waiting list figures</h2>
+      <p>NELFT also gave the number of patients waiting with "a specific team" at the end of each month{{ ref("foi_nelft_autism_dec2026", "tab 2") }}. It rose from 308 in January 2025 to 586 in March 2026, then fell to 211 in September 2026. NELFT gave 113 for the end of October 2026. The number who had waited more than 52 weeks rose from 9 in January 2025 to 141 in July 2026, and was 32 in October 2026.</p>
+      <p class="note">NELFT says these are "not solely Autism they are ND patients which includes Autism". ND means neurodevelopmental, so the count isn't only children waiting for an autism assessment. NELFT doesn't say which team the figures come from, or whether they are for Waltham Forest only. It doesn't explain the fall from 502 at the end of July 2026 to 274 at the end of August.</p>

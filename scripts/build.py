@@ -8,9 +8,11 @@ No network access is needed: it reads the committed DfE and ONS extracts
 """
 import csv
 import datetime as dt
+import email.utils
 import hashlib
 import io
 import json
+import os
 import re
 import shutil
 import sys
@@ -107,15 +109,54 @@ def cite(source, page=None, short=False):
     return Markup(f'<a class="cite" href="{escape(href)}"{attrs}>{escape(label)}</a>')
 
 
+def footnote(key, full):
+    """A numbered footnote marker for a citation; full() makes the citation
+    the first time the key is seen. A key cited twice shares a number."""
+    if key not in PAGE_REFS:
+        PAGE_REFS[key] = (len(PAGE_REFS) + 1, full())
+    n = PAGE_REFS[key][0]
+    return Markup(f'<sup class="ref"><a href="#ref-{n}" data-ref="ref-{n}"><span class="vh">Source </span>{n}</a></sup>')
+
+
 def ref(source, page=None):
     """A citation in running text, as a numbered footnote marker. The full
     citation pops over on hover or focus (site.js), with a link to the
     document, and add_references() lists it under "Sources for this page".
     A document and page cited twice share a number."""
-    if (source, page) not in PAGE_REFS:
-        PAGE_REFS[(source, page)] = (len(PAGE_REFS) + 1, cite(source, page))
-    n = PAGE_REFS[(source, page)][0]
-    return Markup(f'<sup class="ref"><a href="#ref-{n}" data-ref="ref-{n}"><span class="vh">Source </span>{n}</a></sup>')
+    return footnote((source, page), lambda: cite(source, page))
+
+
+# NHS England publications whose files are extracted into data/nhs/<dataset>/
+NHS_PUBS = {
+    "autism": ("Autism waiting time statistics",
+               "https://digital.nhs.uk/data-and-information/publications/statistical/autism-statistics"),
+    "adhd": ("ADHD management information",
+             "https://digital.nhs.uk/data-and-information/publications/statistical/mi-adhd"),
+    "community_waits": ("Community health services waiting lists",
+                        "https://digital.nhs.uk/data-and-information/publications/statistical/mi-nhse-community-health-service-waiting-lists"),
+    "mhsds": ("Mental Health Services Monthly Statistics",
+              "https://digital.nhs.uk/data-and-information/publications/statistical/mental-health-services-monthly-statistics"),
+}
+
+
+def cite_nhs(dataset, folder):
+    """An NHS England publication and the file a figure was taken from: the
+    folder of data/nhs/<dataset>/ the file was extracted into."""
+    src = json.loads((ROOT / "data" / "nhs" / dataset / folder / "source.json").read_text())
+    PAGE_DATES.add(src["extracted"])
+    title, url = NHS_PUBS[dataset]
+    return Markup(f'NHS England, <a class="cite" href="{escape(url)}" rel="noopener">{escape(title)}</a>: '
+                  f'{escape(src["original_file"])}')
+
+
+def nhs_ref(dataset, folder):
+    """cite_nhs() as a footnote in running text, like ref()."""
+    return footnote(("nhs", dataset, folder), lambda: cite_nhs(dataset, folder))
+
+
+def dfe_ref(key):
+    """A DfE data set as a footnote in running text, like ref()."""
+    return footnote(("dfe", key), lambda: Markup(dfe_parts([key])[0]))
 
 
 def add_references(page):
@@ -280,7 +321,7 @@ def add_contents(name, page, at_least=4):
     main = re.search(r'<main id="main"[^>]*>', page)
     sections = [(id_, text_of(re.sub(r'<a class="anchor".*?</a>', "", inner)))
                 for id_, inner in re.findall(r'<h2\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h2>', page[main.end():], re.S)]
-    if name == "index.html" or len(sections) < at_least:
+    if name in ("index.html", "news.html") or name in NEWS_PAGES or len(sections) < at_least:
         return page
     items = "".join(f'<li><a href="#{id_}">{escape(text)}</a></li>' for id_, text in sections)
     box = (f'<nav class="contents" aria-labelledby="contents-title"><p id="contents-title">{icon("contents")}On this page</p>'
@@ -582,7 +623,17 @@ def structured_data(name, info, updated, waits):
                                                           "services in Waltham Forest, London"}})
     base = {"name": info["title"], "description": info["description"], "url": url, "inLanguage": "en-GB",
             "publisher": {"@id": ORG_ID}, "dateModified": updated, "abstract": " ".join(info["key_points"])}
-    if name in waits:
+    if name in NEWS_PAGES:
+        e = NEWS_PAGES[name]
+        graph.append({"@type": "NewsArticle", **base, "headline": e["title"], "datePublished": e["date"],
+                      "author": {"@id": ORG_ID}, "image": SITE_URL + "share.png", "mainEntityOfPage": url,
+                      "isBasedOn": unique(unescape(u) for u in re.findall(r'<a class="cite" href="([^"]+)"', main)),
+                      "about": [{"@type": "WebPage", "url": page_url(p)} for p in e["pages"]]})
+    elif name == "news.html":
+        graph.append({"@type": "CollectionPage", **base, "hasPart": [
+            {"@type": "NewsArticle", "headline": e["title"], "url": page_url(news_page(e)), "datePublished": e["date"]}
+            for e in NEWS]})
+    elif name in waits:
         graph.append({"@type": "FAQPage", **base, "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
             for q, a in waits[name]["faq"]]})
@@ -715,6 +766,52 @@ def long_date(iso):
     return dt.date.fromisoformat(iso).strftime("%-d %B %Y")
 
 
+def feed_html(name, main):
+    """A news entry's text for the RSS feed: its body and the pages it updated,
+    with the footnotes put back in brackets and every link made absolute, since
+    feed readers show it away from the site."""
+    main = inline_references(main[main.index('<div class="news-body">'):])
+    main = re.sub(r'<a class="anchor"[^>]*></a>|<svg\b.*?</svg>|<span class="vh">.*?</span>', "", main, flags=re.S)
+    main = re.sub(r'\s(?:data-tip|data-ref|id)="[^"]*"', "", main)
+    main = re.sub(r'href="#', f'href="{page_url(name)}#', main)
+    return re.sub(r'href="(?![a-z]+:)([^"]*)"', lambda m: f'href="{SITE_URL}{m.group(1)}"', main).strip()
+
+
+def rss_feed(info):
+    """news.xml: every news entry, newest first, as RSS 2.0 with the full text."""
+    def when(iso):  # midday, so the day doesn't change in any time zone a reader is likely to be in
+        return email.utils.format_datetime(dt.datetime.fromisoformat(iso + "T12:00:00+00:00"))
+    x = lambda v: escape(v, quote=False)
+    items = "".join(
+        f"<item>\n<title>{x(e['title'])}</title>\n<link>{page_url(news_page(e))}</link>\n"
+        f'<guid isPermaLink="true">{page_url(news_page(e))}</guid>\n<pubDate>{when(e["date"])}</pubDate>\n'
+        f"<description>{x(e['summary'])}</description>\n"
+        f"<content:encoded>{x(feed_html(news_page(e), info[news_page(e)]['main']))}</content:encoded>\n</item>\n"
+        for e in NEWS)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n'
+            "<channel>\n<title>Waltham Forest SEND data: news</title>\n"
+            f"<link>{SITE_URL}news.html</link>\n"
+            f'<atom:link href="{SITE_URL}news.xml" rel="self" type="application/rss+xml"/>\n'
+            "<description>What changed in the figures on SEND services in Waltham Forest, and what it means. "
+            "A new entry each time the site's figures change.</description>\n<language>en-gb</language>\n"
+            + (f"<lastBuildDate>{when(NEWS[0]['date'])}</lastBuildDate>\n" if NEWS else "")
+            + items + "</channel>\n</rss>\n")
+
+
+def check_news(rendered):
+    """Warn when a page's figures are newer than the newest news entry, so a
+    change to the data isn't published without saying what changed."""
+    newest = NEWS[0]["date"] if NEWS else ""
+    later = sorted((updated, name) for name, (_, updated) in rendered.items()
+                   if name not in NEWS_PAGES and name != "news.html" and updated and updated > newest)
+    if later:
+        prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") else "Warning: "
+        pages = ", ".join(f"{name} ({updated})" for updated, name in later)
+        print(f"{prefix}figures changed after the newest news entry ({newest or 'none'}): {pages}. "
+              "Add an entry to site/news.yaml saying what changed and what it means.")
+
+
 def compute():
     req_out = M.request_outcomes()
     ar = M.annual_reviews()
@@ -824,6 +921,7 @@ MENU = [
     ("Health", [("health.html", "Health")]),
     ("Complaints & inspection", [("disputes.html", "Complaints & appeals"), ("targets.html", "Inspection & targets")]),
     ("Money", [("money.html", "Money"), ("spending.html", "Where the money goes")]),
+    ("News", [("news.html", "News")]),
 ]
 # Line icons, drawn on a 24px grid as SVG path data. They are decoration:
 # each sits next to text that says the same thing, and is hidden from screen
@@ -841,10 +939,11 @@ ICONS = {
     "keypoints": "M10 6h10.5M10 12h10.5M10 18h10.5M3.5 6l1.25 1.25L7.25 4.75M3.5 12l1.25 1.25 2.5-2.5M3.5 18l1.25 1.25 2.5-2.5",
     "alert": "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 7.5v6M12 16.75h.01",
     "contents": "M8.5 6H21M8.5 12H21M8.5 18H21M3.5 6h.01M3.5 12h.01M3.5 18h.01",
+    "news": "M4 4.5h13V19a1.5 1.5 0 0 0 1.5 1.5H5.5A1.5 1.5 0 0 1 4 19zM17 8.5h3V19a1.5 1.5 0 0 1-1.5 1.5M7 8h7M7 11.5h7M7 15h4.5",
 }
 SECTION_ICON = {"Home": "home", "SEND Reform Plan": "reform", "Help for families": "help", "EHC plans": "plans",
                 "Schools": "schools", "Health": "health", "Complaints & inspection": "complaints", "Money": "money",
-                "Sources": "sources"}
+                "News": "news", "Sources": "sources"}
 
 # Sections linked from the footer rather than the menu
 SECTIONS = MENU + [("Sources", [("sources.html", "Sources and method"), ("about.html", "About this site")])]
@@ -867,8 +966,28 @@ GUIDES = [
     ("adhd-assessment-waiting-time.html", "How long is the wait for an ADHD assessment?"),
 ]
 
-# The menu item each page sits under, guides included
-SECTION_OF = {name: label for label, pages in SECTIONS for name, _ in pages} | {name: "Help for families" for name, _ in GUIDES}
+# News: what changed on the site and what it means, newest first. Each entry
+# is a page of its own (news-<id>.html), linked from news.html, the home page
+# and the RSS feed (news.xml) rather than the menu.
+NEWS = yaml.safe_load((SITE / "news.yaml").read_text())["entries"]
+for e in NEWS:
+    e["date"] = e["date"].isoformat()
+NEWS.sort(key=lambda e: e["date"], reverse=True)  # stable: same-day entries keep the file's order
+
+
+def news_page(entry):
+    return f"news-{entry['id']}.html"
+
+
+NEWS_PAGES = {news_page(e): e for e in NEWS}
+if len(NEWS_PAGES) != len(NEWS):
+    sys.exit("site/news.yaml: two entries share an id")
+
+# The menu item each page sits under, guides and news included
+SECTION_OF = ({name: label for label, pages in SECTIONS for name, _ in pages} | {name: "Help for families" for name, _ in GUIDES}
+              | {name: "News" for name in NEWS_PAGES})
+# Each page's name, for links to it
+PAGE_TITLES = dict(PAGES) | dict(GUIDES)
 
 # The icon beside each page's title and on cards that link to it: its
 # section's, except that a guide shows its topic
@@ -892,7 +1011,7 @@ def add_page_icon(name, page):
 
 
 # Pages described to search engines as a Dataset
-DATASETS = {name for name, _ in PAGES} - {"resources.html", "deadlines.html", "sources.html", "reform-plan.html", "about.html"}
+DATASETS = {name for name, _ in PAGES} - {"resources.html", "deadlines.html", "sources.html", "reform-plan.html", "about.html", "news.html"}
 
 
 def asset(path):
@@ -916,7 +1035,8 @@ def main():
     env.globals.update(figure=figure, cite=cite, cite_dfe=cite_dfe, table_sources=table_sources, ref=ref, icon=icon, icons=ICONS, page_icon=PAGE_ICON, cite_moj=cite_moj, cite_ons=cite_ons, fmt=fmt, rank_text=rank_text, sn_rank_text=sn_rank_text,
                        ordinal=ordinal, months=months, charts=charts, Markup=Markup, WF=M.WF, AREAS=AREAS, menu=MENU, sections=dict(SECTIONS), section_of=SECTION_OF,
                        guides=GUIDES, asset=asset, contact_email=CONTACT_EMAIL, domain=DOMAIN, fetched=fetched,
-                       JSONLD=JSONLD, UPDATED=UPDATED, root="",
+                       JSONLD=JSONLD, UPDATED=UPDATED, root="", nhs_ref=nhs_ref, dfe_ref=dfe_ref,
+                       news=NEWS, news_page=news_page, page_titles=PAGE_TITLES, long_date=long_date,
                        SN=M.SN, SN_MIN=M.SN_MIN, NEIGHBOURS=M.NEIGHBOURS)
 
     if OUT.exists():
@@ -938,14 +1058,25 @@ def main():
     waits = wait_answers(d, local)
     ctx = dict(d=d, waits=waits, local=local, foi=foi, inspection=inspection, releases=releases, family=family, built=built, SOURCES=SOURCES,
                MANIFEST=MANIFEST, LGO_MANIFEST=LGO_MANIFEST, ONS_MANIFEST=ONS_MANIFEST, PUBS=PUBS, USED=USED, SN_CFG=SN_CFG)
+    # a news entry's body is a Jinja template, so it can cite with ref()
+    env.globals["news_body"] = lambda e: Markup(env.from_string(e["body"]).render(**ctx))
     # sources.html last, so it can list every citation the other pages used
     rendered = {}
-    names = [n for n, _ in PAGES] + [n for n, _ in GUIDES]
+    names = [n for n, _ in PAGES] + [n for n, _ in GUIDES] + list(NEWS_PAGES)
+    for e in NEWS:
+        if missing := [p for p in e["pages"] if p.split("#")[0] not in PAGE_TITLES]:
+            sys.exit(f"site/news.yaml, {e['id']}: no such page {missing}")
     for name in sorted(names, key=lambda n: n == "sources.html"):
         PAGE_DATES.clear()
         SHORT_CITED.clear()
         PAGE_REFS.clear()
-        html = add_page_icon(name, add_contents(name, add_anchors(fold_sources(name, add_references(env.get_template(name).render(page=name, **ctx))))))
+        entry = NEWS_PAGES.get(name)
+        if entry:  # a news entry dates from when it was published
+            PAGE_DATES.add(entry["date"])
+        elif name == "news.html" and NEWS:
+            PAGE_DATES.add(NEWS[0]["date"])
+        html = env.get_template("news-entry.html" if entry else name).render(page=name, **ctx, **({"entry": entry} if entry else {}))
+        html = add_page_icon(name, add_contents(name, add_anchors(fold_sources(name, add_references(html)))))
         if SHORT_CITED:  # a short citation's document must be named in full somewhere on the page
             sys.exit(f"{name}: short citations with no table_sources() after them: {SHORT_CITED}")
         rendered[name] = (html, max(PAGE_DATES, default=None))
@@ -998,6 +1129,8 @@ def main():
         encoding="utf-8")
     # Content-Signal (https://contentsignals.org): the figures are public and meant to be reused,
     # so search, AI answers and AI training are all allowed. /cdn-cgi/ is Cloudflare's, not the site's
+    (OUT / "news.xml").write_text(rss_feed(info), encoding="utf-8")
+    check_news(rendered)
     (OUT / "robots.txt").write_text("User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n"
                                     f"Allow: /\nDisallow: /cdn-cgi/\n\nSitemap: https://{DOMAIN}/sitemap.xml\n")
     # a plain-text map of the site for AI tools (https://llmstxt.org)
@@ -1012,6 +1145,9 @@ def main():
     for name, label in PAGES:
         lines.append(f"- [{label}]({SITE_URL}{name}.md): {info[name]['description']}")
         lines += [f"  - {point}" for point in info[name]["key_points"]]
+    lines += ["", "## News", "", f"What changed on the site and what it means, newest first. RSS feed: {SITE_URL}news.xml", ""]
+    for e in NEWS:
+        lines.append(f"- [{e['title']}]({SITE_URL}{news_page(e)}.md) ({long_date(e['date'])}): {e['summary']}")
     lines += ["", "## Data", "",
               f"- [Every page as plain text]({SITE_URL}llms-full.txt): all the figures, tables and sources in one file",
               f"- [Headline figures (CSV)]({SITE_URL}data/headlines.csv)", ""]

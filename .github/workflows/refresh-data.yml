@@ -48,3 +48,6 @@ jobs:
             Automated monthly download from Explore Education Statistics.
             Check the diff of `data/dfe/*.csv` and the built pages before merging.
             If a new release has replaced a `file_id` data set in `data/dfe_sources.yaml`, update the id by hand.
+
+            Before merging, add an entry to `site/news.yaml` saying what the new figures show and what they can't show
+            (see "News and the RSS feed" in the README). The build's warnings list the pages whose figures changed.

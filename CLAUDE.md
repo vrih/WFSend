@@ -37,6 +37,19 @@ before changing anything.
   chart `note` or `p.note`, as the existing pages do. Don't speculate about
   causes.
 
+## News: every change to the figures gets an entry
+
+When a change adds or updates figures (a data refresh, a new NHS file, an
+FOI answer, a council report, a letter from an officer), add an entry at
+the top of `site/news.yaml` in the same pull request. Say what's new, what
+it means for families, and what the figures can't show, in the site's usual
+style. Write the figures out in full and cite each with `ref()`,
+`nhs_ref()` or `dfe_ref()`: an entry is a record of what the figures were,
+so it must not change at the next refresh. The build makes it a page
+(`news-<id>.html`), lists it on `news.html` and the home page, and adds it
+to the RSS feed (`news.xml`). It warns if a page's figures are newer than
+the newest entry. Changes to wording or design alone don't need an entry.
+
 ## How the code is laid out
 
 ```
@@ -47,6 +60,7 @@ data/local/*.yaml       figures copied by hand from documents, with page refs
 scripts/metrics.py      one function per metric, returning a dict built by build()
 scripts/charts.py       inline SVG charts
 scripts/build.py        renders site/templates/*.html -> _site/
+site/news.yaml          news entries -> news.html, news-<id>.html, news.xml (RSS)
 ```
 
 Adding a new downloaded source usually means:
@@ -66,6 +80,7 @@ Adding a new downloaded source usually means:
    chart needs a "Show the numbers" table, which `figure()` provides.
 5. Add the fetch step to `.github/workflows/refresh-data.yml` if it can run
    unattended. Update the README's source list and "How it works".
+6. Add a news entry to `site/news.yaml` saying what the new figures show.
 
 Runtime dependencies are only `jinja2` and `pyyaml`. Don't add more without
 a good reason; optional extras like `openpyxl` stay optional.

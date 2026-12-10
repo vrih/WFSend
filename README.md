@@ -70,6 +70,7 @@ scripts/extract_nhs.py    cuts hand-downloaded NHS files down to NEL rows -> dat
 data/local/*.yaml         figures copied from council/NHS/Ofsted documents, with page refs
 scripts/metrics.py        calculates the metrics shown on the site
 scripts/build.py          renders site/templates/*.html -> _site/
+site/news.yaml            news entries: what changed and what it means -> news.html, news-<id>.html, news.xml
 scripts/make_icons.py     draws the favicon, home screen icons and share image -> site/icons/ (needs Pillow)
 ```
 
@@ -113,7 +114,7 @@ calculator works out statutory deadlines in the browser
 
 The menu has one item for each section of the site (`MENU` in `build.py`),
 grouped by what a family goes through: help for families, EHC plans, schools,
-health, complaints and inspection, and money. The SEND Reform Plan has its own
+health, complaints and inspection, and money, then News. The SEND Reform Plan has its own
 item after Home, because it sets the council's targets for the next few years. Sources sits in the footer. A
 section with more than one page shows its pages as tabs at the top of each one,
 and the guides for families sit under "Help for families". On phones the menu
@@ -125,6 +126,31 @@ on the cards that link to it; guides show their topic's icon (`PAGE_ICON`).
 Icons are decoration, hidden from screen readers, and always sit next to text
 that says the same thing. Use `icon(name)` in a template. When a page moves,
 add its old address to `REDIRECTS` in `build.py` so links to it still work.
+
+### News and the RSS feed
+
+Each time the figures change, `site/news.yaml` gets an entry saying what
+changed, what it means and what the figures can't show. The build turns
+each entry into a page of its own (`news-<id>.html`, described to search
+engines as a `NewsArticle`), lists them on `news.html` with the newest three
+on the home page, and writes `news.xml`, an RSS 2.0 feed with each entry's
+full text. Pages link to the feed from their `<head>` and footer, and
+`llms.txt` lists the entries.
+
+An entry's `body` is HTML rendered with Jinja, so it can cite like a
+template: `ref(source, page)` for a document in `sources.yaml`,
+`nhs_ref(dataset, folder)` for an NHS England file in `data/nhs/`, and
+`dfe_ref(key)` for a DfE data set. Write the figures out in full rather than
+reading them from `metrics.py`, so an entry keeps saying what the figures
+were when it was written. The comment at the top of the file lists the
+fields. Never change an entry's `id` once it is published: it is the page's
+address and the feed item's id.
+
+The build warns ("figures changed after the newest news entry") when any
+page's "Figures last updated" date is later than the newest entry, listing
+the pages. In GitHub Actions the warning shows on the workflow run. The
+monthly refresh can't write the analysis, so its pull request asks for an
+entry before merging.
 
 Each data page opens with a "Key points" box (`key_points` in
 `_macros.html`), written from the latest figures on that page. Each point
@@ -197,7 +223,8 @@ it: their results are copied by hand into `further_education` in
 `data/local/inspection.yaml`.
 
 The `Refresh DfE and Ombudsman data` workflow runs all eight on the 3rd of each
-month and opens a pull request if anything changed. Upcoming release dates
+month and opens a pull request if anything changed. Add a news entry to that
+pull request before merging, saying what the new figures show. Upcoming release dates
 are kept by hand in `data/local/release_calendar.yaml`.
 
 Data sets with an `api_id` follow new DfE releases automatically. Data sets

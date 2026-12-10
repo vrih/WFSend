@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}News: what's changed in Waltham Forest's SEND figures{% endblock %}
+{% block description %}{% if news %}Latest: {{ news[0].title }} ({{ long_date(news[0].date) }}). {% endif %}What changed in the figures on SEND services in Waltham Forest, and what it means, each time the site is updated.{% endblock %}
+{% block content %}
+<h1>News</h1>
+<p class="lede">Each time new figures are added to the site, we say here what changed and what it means. Every figure in an update links to its source.</p>
+<p class="feed">{{ icon("news") }}<a href="news.xml">Follow updates with RSS</a>. Paste this address into a feed reader app to be told about new updates: <code>https://{{ domain }}/news.xml</code></p>
+{% for e in news %}
+<article class="news-item">
+<h2><a href="{{ news_page(e) }}">{{ e.title }}</a></h2>
+<p class="meta"><time datetime="{{ e.date }}">{{ long_date(e.date) }}</time></p>
+<p>{{ e.summary }}</p>
+<p class="note">Pages updated: {% for p in e.pages %}<a href="{{ p }}">{{ page_titles[p.split('#')[0]] }}</a>{{ ", " if not loop.last else "" }}{% endfor %}</p>
+</article>
+{% else %}
+<p>No updates yet.</p>
+{% endfor %}
+<p class="note">Updates start in December 2026. For earlier changes, see <a href="https://github.com/vrih/WFSend/commits/main">the site's history on GitHub</a>.</p>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{# One news entry from site/news.yaml: build.py renders this once for each, as news-<id>.html #}
+{% block title %}{{ entry.title }}{% endblock %}
+{% block description %}{{ entry.summary }}{% endblock %}
+{% block content %}
+<h1>{{ entry.title }}</h1>
+<p class="meta">Published <time datetime="{{ entry.date }}">{{ long_date(entry.date) }}</time> · <a href="news.html">All news</a></p>
+<p class="lede">{{ entry.summary }}</p>
+<div class="news-body">
+{{ news_body(entry) }}
+</div>
+<h2>Pages updated</h2>
+<ul>
+{% for p in entry.pages %}
+  <li><a href="{{ p }}">{{ page_titles[p.split('#')[0]] }}</a></li>
+{% endfor %}
+</ul>
+<p class="note">This update describes the figures when it was published. The pages above always show the latest figures.</p>
+{% endblock %}
