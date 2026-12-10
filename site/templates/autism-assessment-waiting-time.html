@@ -2,6 +2,7 @@
 {% import "_macros.html" as ui %}
 {% set w = waits[page] %}
 {% set au = d.autism %}
+{% set fn = foi.nelft_autism %}{% set nd = d.nelft_nd %}
 {% set p = au.latest %}{% set pm = p|month %}
 {% set hw = {} %}{% for r in local.health_waits.rows if r.id is defined %}{% set _ = hw.update({r.id: r}) %}{% endfor %}
 {% block title %}How long is the wait for an autism assessment in Waltham Forest?{% endblock %}
@@ -38,11 +39,23 @@
 </tbody></table></div>
 <p class="note">"Once on pathway" suggests the CAMHS figure doesn't include time on the waiting list before that. The council doesn't say.</p>
 
+<h2 id="nelft-count">NELFT's own waiting list figures</h2>
+<p>In answer to an FOI request, NELFT gave the number of patients waiting with one of its teams at the end of each month. The request asked about Waltham Forest children waiting for an autism assessment, but the answer covers neurodevelopmental patients more widely (see the note under the chart). The number rose from {{ fmt(nd.series.Waiting[nd.first], "count") }} in {{ nd.first|month }} to {{ fmt(nd.series.Waiting[nd.peak], "count") }} in {{ nd.peak|month }}, then fell to {{ fmt(nd.series.Waiting[nd.latest], "count") }} in {{ nd.latest|month }}. Patients waiting more than a year rose from {{ fmt(nd.series["Waiting over 52 weeks"][nd.first], "count") }} to {{ fmt(nd.series["Waiting over 52 weeks"].values()|max, "count") }} in July 2026, and were {{ fmt(nd.series["Waiting over 52 weeks"][nd.latest], "count") }} in {{ nd.latest|month }}.</p>
+<figure class="metric" id="nelft-count-chart">
+<figcaption><h3>Neurodevelopmental patients waiting with one NELFT team, from NELFT's records</h3>
+<p class="explain">Patients waiting at the end of each month, and how many of them had waited more than 52 weeks.</p></figcaption>
+{{ charts.legend(nd.series.keys())|safe }}
+{{ charts.line_chart(nd.series, nd.periods, unit="count", title="Neurodevelopmental patients waiting with one NELFT team, from NELFT's records")|safe }}
+<details><summary>Show the numbers</summary>{{ charts.table(nd.series, nd.periods, unit="count")|safe }}</details>
+<p class="note">NELFT says these patients are "not solely Autism they are ND patients which includes Autism". ND means neurodevelopmental, so the count isn't only patients waiting for an autism assessment. NELFT says the figures come from "a specific team" in its records, but not which team, or whether they are for Waltham Forest children only. The response doesn't give ages. They are much lower than NELFT's figures in NHS England's statistics, so they are not the same count. NELFT gave the October figure separately from its monthly table. It doesn't explain the fall from {{ fmt(nd.series.Waiting["Jul 2026"], "count") }} in July 2026 to {{ fmt(nd.series.Waiting["Aug 2026"], "count") }} in August.</p>
+<p class="source">Source: {{ cite(fn.source, "tab 2") }}. <a href="data/{{ fn.file }}">Download the monthly figures (CSV)</a></p>
+</figure>
+
 <h2 id="caveats">What these figures don't tell you</h2>
 <ul>
   <li>The wait is to the <em>first</em> assessment appointment. Getting a diagnosis can take longer.</li>
   <li>The median is the middle wait. Half of children waited longer.</li>
-  <li>In April 2026 the number of children NELFT reports as waiting fell by about 90% in a single month, with no explanation from NHS England. A change in how NELFT records data is more likely than a real fall. The figures have stayed at the new level since, to {{ au.latest_all|month }}. NELFT had about half of London's list, so London's figures changed too. Until the change is explained, this page uses figures up to {{ pm }}. The <a href="health.html#autism">health page</a> charts the later months so you can see the break.</li>
+  <li>In April 2026 the number of children NELFT reports as waiting fell by about 90% in a single month. NELFT says this is because it stopped including autism figures for Kent, when its contract with Kent's commissioners ended ({{ cite(fn.source, "question 1") }}). So NELFT's figures up to March 2026 include children in Kent, and later ones don't, and the two can't be compared. The North East London count fell in the same month, by about 80%. It counts children by their GP or where they live, so leaving out Kent doesn't explain that fall, and NELFT's answer doesn't cover it. NELFT had about half of London's list, so London's figures changed too. Some counts have also changed by more than a fifth in a month since then. This page uses figures up to {{ pm }}. The <a href="health.html#autism">health page</a> charts the later months, to {{ au.latest_all|month }}, so you can see the break.</li>
 </ul>
 
 <h2 id="choice">{{ w.faq[2][0] }}</h2>

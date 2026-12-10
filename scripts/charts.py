@@ -9,7 +9,9 @@ from html import escape
 # Series identity is fixed per area so a colour always means the same place.
 AREA_CLASS = {"Waltham Forest": "s1", "NELFT": "s1", "London": "s2", "England": "s3", "Similar areas": "s5",
               # Waltham Forest series from the council's own figures
-              "Requests": "s1", "Plan starts": "s4"}
+              "Requests": "s1", "Plan starts": "s4",
+              # NELFT's own count of children waiting (FOI answer)
+              "Waiting": "s1", "Waiting over 52 weeks": "s2"}
 
 
 def _fmt(v, unit):
