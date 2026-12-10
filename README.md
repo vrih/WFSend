@@ -113,7 +113,8 @@ calculator works out statutory deadlines in the browser
 
 The menu has one item for each section of the site (`MENU` in `build.py`),
 grouped by what a family goes through: help for families, EHC plans, schools,
-health, complaints and inspection, and money. Sources sits in the footer. A
+health, complaints and inspection, and money. The SEND Reform Plan has its own
+item after Home, because it sets the council's targets for the next few years. Sources sits in the footer. A
 section with more than one page shows its pages as tabs at the top of each one,
 and the guides for families sit under "Help for families". On phones the menu
 folds behind a "Menu" button; without JavaScript it is always shown. Pages with

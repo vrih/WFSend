@@ -700,12 +700,12 @@ def write_csv(path, rows):
 # through, so the menu stays short as pages are added.
 MENU = [
     ("Home", [("index.html", "Overview")]),
+    ("SEND Reform Plan", [("reform-plan.html", "SEND Reform Plan")]),
     ("Help for families", [("resources.html", "Help and advice"), ("deadlines.html", "Deadlines calculator")]),
     ("EHC plans", [("assessments.html", "Assessments"), ("plans.html", "EHC plans"), ("reviews.html", "Annual reviews")]),
     ("Schools", [("places.html", "School places"), ("schools.html", "SEND in each school"), ("outcomes.html", "Outcomes")]),
     ("Health", [("health.html", "Health")]),
-    ("Complaints & inspection", [("disputes.html", "Complaints & appeals"), ("targets.html", "Inspection & targets"),
-                                 ("reform-plan.html", "SEND Reform Plan")]),
+    ("Complaints & inspection", [("disputes.html", "Complaints & appeals"), ("targets.html", "Inspection & targets")]),
     ("Money", [("money.html", "Money"), ("spending.html", "Where the money goes")]),
 ]
 # Sections linked from the footer rather than the menu
