@@ -33,14 +33,16 @@
 <div class="tablewrap"><table class="wide">
 <thead><tr><th scope="col">What the plan says</th><th scope="col">Figure</th><th scope="col">Source</th></tr></thead>
 <tbody>
-<tr><td>Pupils with an EHC plan who attend mainstream schools</td><td><strong>56.7%</strong></td><td>{{ cite("scrutiny_nov2026_summary", 4) }}</td></tr>
-<tr><td>Children reaching a good level of development in the early years</td><td><strong>75.4%</strong><br><span class="note">The plan says this is above London and England.</span></td><td>{{ cite("scrutiny_nov2026_summary", 4) }}</td></tr>
-<tr><td>EHC plans</td><td><strong>2,584 in 2022, 3,703 in 2025</strong><br><span class="note">A 41.8% rise.</span></td><td>{{ cite("scrutiny_nov2026_summary", 4) }}</td></tr>
-<tr><td>School-age children with an EHC plan</td><td><strong>4.9% rising to 6.5%</strong><br><span class="note">Against 5.3% in England in 2025. Neither summary gives the starting year.</span></td><td>{{ cite("scrutiny_nov2026_summary", 4) }}</td></tr>
-<tr><td>Children on SEN support (2025)</td><td><strong>12.5%</strong><br><span class="note">Against 14% in England, the plan says. The DfE's figure for Waltham Forest in January 2025 was {{ fmt(sup.series[WF]["Jan 2025"]) }}, so the council may be counting a different group of pupils. It was {{ fmt(sup.latest[WF]) }} in {{ sup.latest_period|month }}.</span></td><td>{{ cite("scrutiny_nov2026_summary", 4) }}<br>{{ cite_dfe(sup.sources) }}</td></tr>
-<tr><td>New EHC plans issued within 20 weeks</td><td><strong>15.6%</strong> (slide 4) or <strong>12%</strong> (slide 6)<br><span class="note">The November summary gives both figures and does not say what period either covers. The council's Director of Children's Services has since said that "the figures of 15.6% and 12% in the presentation relate to individual monthly reporting periods, rather than the annual measure", and that "the published SEN2 figure for Waltham Forest for 2025 is 27%" ({{ cite("crouch_nov2026", "EHC plans issued within 20 weeks") }}). The council has not said which months. Slide 4 compares 15.6% with 45.5% in England and 60.3% in London. These match the DfE's figures for 2025 when plans with a legal exception are counted in. On that basis Waltham Forest's figure was 27.0%. Leaving those plans out, as the rest of this site does, it was {{ fmt(t.latest[WF]) }} in {{ t.latest_period }}. See <a href="ehcp-waiting-time.html">how long an EHC plan takes</a>.</span></td><td>{{ cite("scrutiny_nov2026_summary", "slides 4 and 6") }}<br>{{ cite_dfe(t.sources) }}</td></tr>
-<tr><td>Attendance of pupils with SEND</td><td><strong>Better than national averages</strong><br><span class="note">The summary gives no figure. See <a href="outcomes.html">outcomes</a>.</span></td><td>{{ cite("scrutiny_nov2026_summary", 4) }}</td></tr>
+<tr><td>Pupils with an EHC plan who attend mainstream schools</td><td><strong>56.7%</strong></td><td>{{ cite("scrutiny_nov2026_summary", 4, short=True) }}</td></tr>
+<tr><td>Children reaching a good level of development in the early years</td><td><strong>75.4%</strong><br><span class="note">The plan says this is above London and England.</span></td><td>{{ cite("scrutiny_nov2026_summary", 4, short=True) }}</td></tr>
+<tr><td>EHC plans</td><td><strong>2,584 in 2022, 3,703 in 2025</strong><br><span class="note">A 41.8% rise.</span></td><td>{{ cite("scrutiny_nov2026_summary", 4, short=True) }}</td></tr>
+<tr><td>School-age children with an EHC plan</td><td><strong>4.9% rising to 6.5%</strong><br><span class="note">Against 5.3% in England in 2025. Neither summary gives the starting year.</span></td><td>{{ cite("scrutiny_nov2026_summary", 4, short=True) }}</td></tr>
+<tr><td>Children on SEN support (2025)</td><td><strong>12.5%</strong><br><span class="note">Against 14% in England, the plan says. The DfE's figure for Waltham Forest in January 2025 was {{ fmt(sup.series[WF]["Jan 2025"]) }}, so the council may be counting a different group of pupils. It was {{ fmt(sup.latest[WF]) }} in {{ sup.latest_period|month }}.</span></td><td>{{ cite("scrutiny_nov2026_summary", 4, short=True) }}<br>{{ cite_dfe(sup.sources, short=True) }}</td></tr>
+<tr><td>New EHC plans issued within 20 weeks</td><td><strong>15.6%</strong> (slide 4) or <strong>12%</strong> (slide 6)<br><span class="note">The council says these are figures for single months. <a href="#monthly-20-weeks">More about these figures</a>.</span></td><td>{{ cite("scrutiny_nov2026_summary", "slides 4 and 6", short=True) }}<br>{{ cite_dfe(t.sources, short=True) }}</td></tr>
+<tr><td>Attendance of pupils with SEND</td><td><strong>Better than national averages</strong><br><span class="note">The summary gives no figure. See <a href="outcomes.html">outcomes</a>.</span></td><td>{{ cite("scrutiny_nov2026_summary", 4, short=True) }}</td></tr>
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
+<p class="note" id="monthly-20-weeks"><strong>New EHC plans issued within 20 weeks.</strong> The November summary gives both figures and does not say what period either covers. The council's Director of Children's Services has since said that "the figures of 15.6% and 12% in the presentation relate to individual monthly reporting periods, rather than the annual measure", and that "the published SEN2 figure for Waltham Forest for 2025 is 27%" ({{ cite("crouch_nov2026", "EHC plans issued within 20 weeks") }}). The council has not said which months. Slide 4 compares 15.6% with 45.5% in England and 60.3% in London. These match the DfE's figures for 2025 when plans with a legal exception are counted in. On that basis Waltham Forest's figure was 27.0%. Leaving those plans out, as the rest of this site does, it was {{ fmt(t.latest[WF]) }} in {{ t.latest_period }}. See <a href="ehcp-waiting-time.html">how long an EHC plan takes</a>.</p>
 <p>The council says its "universal and targeted offer is under-developed", more complex needs are putting pressure on specialist places, and it has "no developed PfA pathway" (preparing for adulthood). It names supported internships as a gap ({{ cite("scrutiny_nov2026_summary", 4) }}).</p>
 <p>The council's report says Waltham Forest has more children with EHC plans than other areas, but fewer on SEN support in schools. It says "this may indicate that in our Authority there is a perception that children may only receive effective SEND support when they have an EHCP" ({{ cite("scrutiny_nov2026_report", 2) }}). The plan's diagram puts it more strongly: "Our system incentivises application for EHCP and does not intervene early enough" ({{ cite("scrutiny_nov2026_summary", 9) }}).</p>
 
@@ -127,21 +129,22 @@
 <div class="tablewrap"><table class="wide">
 <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Source</th></tr></thead>
 <tbody>
-<tr><td>June 2026</td><td>Plan sent to the DfE.</td><td>{{ cite("sf_jul2026", 177) }}</td></tr>
-<tr><td>8 July 2026</td><td>Summary of the plan given to the Schools Forum. The full plan and its slide pack (Annex A) were not included.</td><td>{{ cite("sf_jul2026", 178) }}</td></tr>
-<tr><td>September 2026</td><td>54 new specialist places open. (The council told headteachers in October that 60 opened.)</td><td>{{ cite("scrutiny_nov2026_summary", 17) }}<br>{{ cite("schools_briefing_oct2026", 37) }}</td></tr>
-<tr><td>2 October 2026</td><td>DfE accepts the plan. (The summary's timeline puts this in September.)</td><td>{{ cite("scrutiny_nov2026_report", 1) }}</td></tr>
-<tr><td>21 October 2026</td><td>The council had promised the Schools Forum a detailed breakdown of the plan's spending and of Experts at Hand. It was not on the agenda.</td><td>{{ cite("sf_oct2026", 2) }}</td></tr>
-<tr><td>29 October 2026</td><td>DfE confirms the High Needs Stability Grant of £12,888,664. It did not approve 12 councils' plans at first submission, including those of 2 similar areas, Lewisham and Redbridge. Their grants are deferred until they send new plans.</td><td>{{ cite("dfe_hnsg_2026", "allocations spreadsheet") }}</td></tr>
-<tr><td>End of October 2026</td><td>The council's second quarterly progress report to the DfE is due. These reports are not published.</td><td>{{ cite("sf_oct2026", 30) }}</td></tr>
-<tr><td>4 November 2026</td><td>Summary of the plan given to the Children and Families Scrutiny Committee.</td><td>{{ cite("scrutiny_nov2026_report", 1) }}</td></tr>
-<tr><td>18 November 2026</td><td>Report of the review of primary alternative provision due at the council's Education Strategic Board.</td><td>{{ cite("schools_briefing_oct2026", 42) }}</td></tr>
-<tr><td>October to December 2026</td><td>Sessions for schools on inclusion bases and core inclusion standards.</td><td>{{ cite("scrutiny_nov2026_summary", 11) }}</td></tr>
-<tr><td>January and February 2027</td><td>Newly recruited Experts at Hand staff start working in schools.</td><td>{{ cite("scrutiny_nov2026_summary", 11) }}</td></tr>
-<tr><td>April 2027</td><td>Year 2 of the programme starts.</td><td>{{ cite("scrutiny_nov2026_summary", 11) }}</td></tr>
-<tr><td>September 2027</td><td>50 more specialist places due.</td><td>{{ cite("scrutiny_nov2026_summary", 17) }}</td></tr>
-<tr><td>September 2029</td><td>The council expects new legal duties to take effect.</td><td>{{ cite("scrutiny_nov2026_summary", 11) }}</td></tr>
+<tr><td>June 2026</td><td>Plan sent to the DfE.</td><td>{{ cite("sf_jul2026", 177, short=True) }}</td></tr>
+<tr><td>8 July 2026</td><td>Summary of the plan given to the Schools Forum. The full plan and its slide pack (Annex A) were not included.</td><td>{{ cite("sf_jul2026", 178, short=True) }}</td></tr>
+<tr><td>September 2026</td><td>54 new specialist places open. (The council told headteachers in October that 60 opened.)</td><td>{{ cite("scrutiny_nov2026_summary", 17, short=True) }}<br>{{ cite("schools_briefing_oct2026", 37, short=True) }}</td></tr>
+<tr><td>2 October 2026</td><td>DfE accepts the plan. (The summary's timeline puts this in September.)</td><td>{{ cite("scrutiny_nov2026_report", 1, short=True) }}</td></tr>
+<tr><td>21 October 2026</td><td>The council had promised the Schools Forum a detailed breakdown of the plan's spending and of Experts at Hand. It was not on the agenda.</td><td>{{ cite("sf_oct2026", 2, short=True) }}</td></tr>
+<tr><td>29 October 2026</td><td>DfE confirms the High Needs Stability Grant of £12,888,664. It did not approve 12 councils' plans at first submission, including those of 2 similar areas, Lewisham and Redbridge. Their grants are deferred until they send new plans.</td><td>{{ cite("dfe_hnsg_2026", "allocations spreadsheet", short=True) }}</td></tr>
+<tr><td>End of October 2026</td><td>The council's second quarterly progress report to the DfE is due. These reports are not published.</td><td>{{ cite("sf_oct2026", 30, short=True) }}</td></tr>
+<tr><td>4 November 2026</td><td>Summary of the plan given to the Children and Families Scrutiny Committee.</td><td>{{ cite("scrutiny_nov2026_report", 1, short=True) }}</td></tr>
+<tr><td>18 November 2026</td><td>Report of the review of primary alternative provision due at the council's Education Strategic Board.</td><td>{{ cite("schools_briefing_oct2026", 42, short=True) }}</td></tr>
+<tr><td>October to December 2026</td><td>Sessions for schools on inclusion bases and core inclusion standards.</td><td>{{ cite("scrutiny_nov2026_summary", 11, short=True) }}</td></tr>
+<tr><td>January and February 2027</td><td>Newly recruited Experts at Hand staff start working in schools.</td><td>{{ cite("scrutiny_nov2026_summary", 11, short=True) }}</td></tr>
+<tr><td>April 2027</td><td>Year 2 of the programme starts.</td><td>{{ cite("scrutiny_nov2026_summary", 11, short=True) }}</td></tr>
+<tr><td>September 2027</td><td>50 more specialist places due.</td><td>{{ cite("scrutiny_nov2026_summary", 17, short=True) }}</td></tr>
+<tr><td>September 2029</td><td>The council expects new legal duties to take effect.</td><td>{{ cite("scrutiny_nov2026_summary", 11, short=True) }}</td></tr>
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 
 <h2>What we are waiting for</h2>
 <ul>

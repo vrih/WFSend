@@ -247,6 +247,15 @@ release and needs updating by hand too.
    explain in `note`.
 3. Run `python scripts/build.py` and check the page.
 
+In a table with a Source column, use `cite(source, page, short=True)` (and
+`cite_dfe(keys, short=True)`). The cell shows only the page, such as
+"Slide 4", and the document's name pops over on hover or keyboard focus.
+Screen readers and the Markdown copies get the full citation. Put
+`<p class="source">{{ table_sources() }}</p>` under the table: it lists
+each document cited in short form in full, for touch screens and print.
+Keep long explanations out of table cells. Put them in a note under the
+table and link to it from the cell.
+
 ## Hosting
 
 **GitHub Pages:** in the repository settings, go to Pages and set the source

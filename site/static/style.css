@@ -280,6 +280,9 @@ blockquote { margin: 12px 0; padding: 8px 16px; border-left: 4px solid var(--axi
 .footer .disclaimer { color: var(--ink); }
 .footer .disclaimer strong { color: var(--heather); }
 
+/* A citation cut down to its page ("Slide 4") in a table; the document pops over (site.js) */
+.cite-short { display: inline-block; min-height: 24px; line-height: 24px; white-space: nowrap; }  /* 24px: WCAG 2.2 target size when two are stacked */
+#tip.hoverable { pointer-events: auto; max-width: 360px; }
 #tip { position: absolute; z-index: 20; background: var(--ink); color: var(--surface); padding: 4px 8px; border-radius: 4px; font-size: 0.82rem; pointer-events: none; max-width: 260px; }
 
 @media (max-width: 560px) {

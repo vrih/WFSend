@@ -56,6 +56,8 @@ USED = {"local": set(), "dfe": set()}
 # was last downloaded with changed figures, or the date of each document quoted.
 # The latest is the page's "figures last updated" date.
 PAGE_DATES = set()
+# Documents cited in short form since the last table_sources(), in order
+SHORT_CITED = []
 # Placeholders filled in once a page has rendered and its dates are known
 JSONLD = Markup("<!--jsonld-->")
 UPDATED = Markup("<!--updated-->")
@@ -65,38 +67,74 @@ def fmt(v, unit="percent"):
     return charts._fmt(v, unit)
 
 
-def cite(source, page=None):
-    """Inline citation link for a local document."""
+def short_cite(href, where, document, key):
+    """A citation cut down to where in the document ("Slide 4"), for table
+    cells. The document's name pops over on hover or focus (site.js), and is
+    read out by screen readers. table_sources() lists the documents in full
+    under the table, for touch screens and print."""
+    if key not in SHORT_CITED:
+        SHORT_CITED.append(key)
+    return Markup(f'<a class="cite cite-short" href="{escape(href)}" rel="noopener" data-tip="{escape(document)}">'
+                  f'{escape(where[:1].upper() + where[1:])}<span class="vh">, {escape(document)}</span></a>')
+
+
+def cite(source, page=None, short=False):
+    """Inline citation link for a local document. With short=True, only the
+    page shows, with the document in a pop-over (see short_cite)."""
     s = SOURCES[source]
     USED["local"].add(source)
     if "short" not in s:  # legislation is not data, and would date a page to 2014
         PAGE_DATES.add(str(s["date"]))
     # `page_label` in sources.yaml: "slide" for slide packs, where "p." would mislead
-    where = f", {s.get('page_label', 'p.')} {page}" if isinstance(page, int) else (f", {page}" if page else "")
+    if isinstance(page, int):
+        where = f"{s.get('page_label', 'p.')} {page}"
+        if short and where.startswith("p. "):
+            where = f"page {page}"
+    else:
+        where = page or ""
     if "short" in s:  # legislation: "SEND Regulations 2014, regulation 5"; full title on sources.html
-        label = s["short"] + where
-        return Markup(f'<a class="cite" href="{escape(s["url"])}" title="{escape(s["title"])}" rel="noopener">{escape(label)}</a>')
-    if s.get("kind") == "correspondence":  # a letter or email to us: attributed, not linked
+        href, document, attrs = s["url"], s["short"], f' title="{escape(s["title"])}" rel="noopener"'
+    elif s.get("kind") == "correspondence":  # a letter or email to us: attributed, not linked
         day = dt.date.fromisoformat(str(s["date"])).strftime("%-d %B %Y")
-        label = f"{s['publisher']}, {s['title']}, {day}{where}"
-        return Markup(f'<a class="cite" href="sources.html#correspondence">{escape(label)}</a>')
-    label = f"{s['publisher']}, {s['title']} ({dt.date.fromisoformat(str(s['date'])).strftime('%B %Y')}){where}"
-    return Markup(f'<a class="cite" href="{escape(s["url"])}" rel="noopener">{escape(label)}</a>')
+        href, document, attrs = "sources.html#correspondence", f"{s['publisher']}, {s['title']}, {day}", ""
+    else:
+        href, document, attrs = s["url"], f"{s['publisher']}, {s['title']} ({dt.date.fromisoformat(str(s['date'])).strftime('%B %Y')})", ' rel="noopener"'
+    if short:
+        return short_cite(href, where or "source", document, ("local", source))
+    label = document + (f", {where}" if where else "")
+    return Markup(f'<a class="cite" href="{escape(href)}"{attrs}>{escape(label)}</a>')
 
 
-def cite_dfe(keys):
+def dfe_parts(keys, short=False):
     parts = []
     for k in keys:
         USED["dfe"].add(k)
         m = MANIFEST[k]
         PAGE_DATES.add(m["fetched"])
         pub = PUBS[m["publication"]]
+        if short:
+            parts.append(short_cite(m["dataset_url"], "DfE data", f'DfE, {pub["title"]}: {m["title"]}', ("dfe", k)))
+            continue
         parts.append(
             f'DfE, <a class="cite" href="{escape(pub["url"])}" rel="noopener">{escape(pub["title"])}</a>: '
             f'<a class="cite" href="{escape(m["dataset_url"])}" rel="noopener">{escape(m["title"])}</a>'
             f' (downloaded {escape(m["fetched"])})'
         )
-    return Markup("Source: " + "; ".join(parts))
+    return parts
+
+
+def cite_dfe(keys, short=False):
+    if short:
+        return Markup("<br>".join(dfe_parts(keys, short=True)))
+    return Markup("Source: " + "; ".join(dfe_parts(keys)))
+
+
+def table_sources():
+    """The documents cited with short=True since the last call, in full: put
+    under a table whose cells use short citations."""
+    parts = [cite(key) if kind == "local" else Markup(dfe_parts([key])[0]) for kind, key in SHORT_CITED]
+    SHORT_CITED.clear()
+    return Markup(("Sources: " if len(parts) > 1 else "Source: ") + "; ".join(parts))
 
 
 def cite_ons():
@@ -754,7 +792,7 @@ def main():
     env = Environment(loader=FileSystemLoader(SITE / "templates"), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=True, lstrip_blocks=True)
     env.filters["month"] = long_month
-    env.globals.update(figure=figure, cite=cite, cite_dfe=cite_dfe, cite_moj=cite_moj, cite_ons=cite_ons, fmt=fmt, rank_text=rank_text, sn_rank_text=sn_rank_text,
+    env.globals.update(figure=figure, cite=cite, cite_dfe=cite_dfe, table_sources=table_sources, cite_moj=cite_moj, cite_ons=cite_ons, fmt=fmt, rank_text=rank_text, sn_rank_text=sn_rank_text,
                        ordinal=ordinal, months=months, charts=charts, Markup=Markup, WF=M.WF, AREAS=AREAS, menu=MENU, sections=dict(SECTIONS), section_of=SECTION_OF,
                        guides=GUIDES, asset=asset, contact_email=CONTACT_EMAIL, domain=DOMAIN, fetched=fetched,
                        JSONLD=JSONLD, UPDATED=UPDATED, root="",
@@ -784,6 +822,7 @@ def main():
     names = [n for n, _ in PAGES] + [n for n, _ in GUIDES]
     for name in sorted(names, key=lambda n: n == "sources.html"):
         PAGE_DATES.clear()
+        SHORT_CITED.clear()
         html = add_contents(name, add_anchors(env.get_template(name).render(page=name, **ctx)))
         rendered[name] = (html, max(PAGE_DATES, default=None))
     info = {}
