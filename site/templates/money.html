@@ -18,9 +18,10 @@
 <thead><tr><th scope="col">What</th><th scope="col">Figure</th><th scope="col">Detail</th><th scope="col">Source</th></tr></thead>
 <tbody>
 {% for f in local.finance %}
-<tr><td>{{ f.label }}</td><td><strong>{{ f.value }}</strong></td><td>{{ f.detail }}</td><td>{{ cite(f.source, f.page) }}</td></tr>
+<tr><td>{{ f.label }}</td><td><strong>{{ f.value }}</strong></td><td>{{ f.detail }}</td><td>{{ cite(f.source, f.page, short=True) }}</td></tr>
 {% endfor %}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 
 <h3>The forecast for each block of the schools budget</h3>
 <p>The council's month 6 report shows the whole of the 2026/27 overspend in the High Needs Block. The other blocks are forecast to break even. The deficit is held as a single DSG reserve, so surpluses in other blocks count against the High Needs deficit ({{ cite("bpcc_nov2026_pack", 236) }}).</p>
@@ -53,9 +54,10 @@
 <thead><tr><th scope="col">Date</th><th scope="col">DSG Adjustment Account (£ thousand)</th><th scope="col">Detail</th><th scope="col">Source</th></tr></thead>
 <tbody>
 {% for r in local.dsg_accounts %}
-<tr><th scope="row">{{ r.date }}</th><td>{{ r.value }}</td><td>{{ r.note }}</td><td>{{ cite(r.source, r.page) }}</td></tr>
+<tr><th scope="row">{{ r.date }}</th><td>{{ r.value }}</td><td>{{ r.note }}</td><td>{{ cite(r.source, r.page, short=True) }}</td></tr>
 {% endfor %}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 <p class="note">These accounts are drafts and have not been audited. KPMG expects to issue a "disclaimer of opinion" on the 2025/26 accounts by January 2027 ({{ cite("ext_audit_update_oct2026", 2) }}). This means it could not get enough evidence to give an opinion. It did the same for 2023/24 and 2024/25, as part of the government's plan to clear a national backlog of council audits ({{ cite("kpmg_rebuilding_2026", 3) }}). For 2024/25 it said it could not finish checking the "split of usable and unusable reserves" ({{ cite("kpmg_isa260_2025", 7) }}). The DSG Adjustment Account is one of those reserves.</p>
 
 <h3>The council's risk register</h3>
@@ -65,9 +67,10 @@
 <thead><tr><th scope="col">Register</th><th scope="col">Score before controls</th><th scope="col">Score after controls</th><th scope="col">Source</th></tr></thead>
 <tbody>
 {% for o in sr.observations %}
-<tr><th scope="row">{{ o.register }}</th><td>{{ o.inherent[0] }} × {{ o.inherent[1] }} = {{ o.inherent[2] }}</td><td>{{ o.residual[0] }} × {{ o.residual[1] }} = {{ o.residual[2] }}</td><td>{{ cite(o.source, o.page) }}</td></tr>
+<tr><th scope="row">{{ o.register }}</th><td>{{ o.inherent[0] }} × {{ o.inherent[1] }} = {{ o.inherent[2] }}</td><td>{{ o.residual[0] }} × {{ o.residual[1] }} = {{ o.residual[2] }}</td><td>{{ cite(o.source, o.page, short=True) }}</td></tr>
 {% endfor %}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 <p class="note">Each score is likelihood × impact, both from 1 to 5. Before its controls, the council scores this risk 4 for likelihood ("probable") and 4 for impact ("major"). After its controls, it scores it 2 for likelihood ("unlikely", an 11% to 30% chance) and 3 for impact ("significant"; for money, a loss of between £500,000 and £2 million) ({{ cite("risk_scoring_2026", 1) }}). The scores were the same in all 3 registers. The July 2026 register's controls include applying for grants and monitoring the High Needs Block with schools and the Schools Forum. One still reads: "Subject to receipt of HNB finance settlement from central govt. expected early 2026" ({{ cite(sr.source, sr.page) }}).</p>
 
 <h3>What the auditors say</h3>

@@ -22,7 +22,7 @@ London {{ fmt(m.latest["London"], u) }} · England {{ fmt(m.latest["England"], u
   <td>{{ o.period }}</td>
   <td><strong>{{ fmt(o.value, meas.unit) }}</strong>{% if o.n is defined %} <span class="note">({{ "{:,}".format(o.n) }} {{ meas.n_label }})</span>{% endif %}
   {% if o.note is defined %}<br><span class="note">{{ o.note }}</span>{% endif %}</td>
-  <td>{{ cite(o.source, o.page) }}</td>
+  <td>{{ cite(o.source, o.page, short=True) }}</td>
 </tr>
 {% endfor %}
 {% endmacro %}
@@ -35,6 +35,7 @@ London {{ fmt(m.latest["London"], u) }} · England {{ fmt(m.latest["England"], u
 <tbody>
 {{ observation_rows(meas.observations[-1:], meas) }}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 {% if meas.not_updated is defined %}<p class="note">{{ meas.not_updated }}</p>{% endif %}
 {% if meas.observations|length > 1 %}
 <details><summary>Earlier figures</summary>
@@ -44,6 +45,7 @@ London {{ fmt(m.latest["London"], u) }} · England {{ fmt(m.latest["England"], u
 <tbody>
 {{ observation_rows(meas.observations[:-1]|reverse|list, meas) }}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 </details>
 {% endif %}
 <p class="note"><strong>Published target:</strong>

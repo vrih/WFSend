@@ -824,6 +824,8 @@ def main():
         PAGE_DATES.clear()
         SHORT_CITED.clear()
         html = add_contents(name, add_anchors(env.get_template(name).render(page=name, **ctx)))
+        if SHORT_CITED:  # a short citation's document must be named in full somewhere on the page
+            sys.exit(f"{name}: short citations with no table_sources() after them: {SHORT_CITED}")
         rendered[name] = (html, max(PAGE_DATES, default=None))
     info = {}
     for name, (html, updated) in rendered.items():

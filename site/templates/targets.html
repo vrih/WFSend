@@ -135,9 +135,10 @@
 <thead><tr><th scope="col">Year</th><th scope="col">Figure, as printed</th><th scope="col">Source</th></tr></thead>
 <tbody>
 {% for y in sd.years %}
-<tr><td>{{ y.period }}</td><td>{% for r in y.rows %}{{ r.label }}: <strong>{{ "{:,}".format(r.value) if r.value is number else r.value }}</strong>{% if not loop.last %}<br>{% endif %}{% endfor %}</td><td>{{ cite(y.source, y.page) }}</td></tr>
+<tr><td>{{ y.period }}</td><td>{% for r in y.rows %}{{ r.label }}: <strong>{{ "{:,}".format(r.value) if r.value is number else r.value }}</strong>{% if not loop.last %}<br>{% endif %}{% endfor %}</td><td>{{ cite(y.source, y.page, short=True) }}</td></tr>
 {% endfor %}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 <p class="note">{{ sd.note }} Centre 404's 2025-26 report gives one figure for Enfield and Waltham Forest together, so it isn't shown.</p>
 
 <h2>What the law requires</h2>
@@ -165,10 +166,11 @@
 {% for key in ["annual_reviews_on_time", "year9_reviews", "ehcp_audit_quality", "complaints"] %}
 {% set m = local.measures[key] %}{% set o = m.observations[-1] %}
 <tr><td>{{ m.title }}{% if m.plan_ref is defined %}<br><span class="note">{{ m.plan_ref }}</span>{% endif %}</td>
-<td>{{ fmt(o.value, m.unit) }} ({{ o.period }})<br><span class="note">{{ cite(o.source, o.page) }}</span></td>
+<td>{{ fmt(o.value, m.unit) }} ({{ o.period }})<br><span class="note">Source: {{ cite(o.source, o.page, short=True) }}</span></td>
 <td><span class="notarget">None published</span></td></tr>
 {% endfor %}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 <p class="note">The council hasn't published any of these measures since its September 2025 highlight report.</p>
 <p>The SEND Reform Plan, accepted by the DfE in October 2026, now sets a target for the 20-week measure: 30% by 2027, the England average by 2028 and above it by 2029 ({{ cite("scrutiny_nov2026_summary", 6) }}). It is listed under commitments below. See <a href="reform-plan.html">what we know about the SEND Reform Plan</a>.</p>
 <p>The SEND Strategy 2025–2028 says the partnership will "develop a local area plan with clear targets that measure if we are realising our vision" ({{ cite("send_strategy_2025", 4) }}). If you know where those targets are published, please get in touch.</p>
@@ -180,12 +182,13 @@
 <tbody>
 {% for t in local.targets %}
 {% set st = statuses[t.status] %}
-<tr><td>{{ t.commitment }}<br><span class="note">{{ cite(t.source.source, t.source.page) }}</span></td>
+<tr><td>{{ t.commitment }}<br><span class="note">Source: {{ cite(t.source.source, t.source.page, short=True) }}</span></td>
 <td>{{ t.due }}</td>
-<td>{{ t.latest }}{% if t.latest_source is defined %}<br><span class="note">{{ cite(t.latest_source.source, t.latest_source.page) }}</span>{% endif %}{% if t.latest_dfe is defined %}<br><span class="note">{{ cite_dfe(t.latest_dfe) }}</span>{% endif %}</td>
+<td>{{ t.latest }}{% if t.latest_source is defined %}<br><span class="note">Source: {{ cite(t.latest_source.source, t.latest_source.page, short=True) }}</span>{% endif %}{% if t.latest_dfe is defined %}<br><span class="note">Source: {{ cite_dfe(t.latest_dfe, short=True) }}</span>{% endif %}</td>
 <td><span class="status {{ st[0] }}">{{ st[1] }}</span></td></tr>
 {% endfor %}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 
 <h2>Progress on the improvement plan</h2>
 {% set s = local.improvement_plan_status %}
@@ -195,13 +198,15 @@
 <div class="tablewrap"><table class="wide">
 <thead><tr><th scope="col">When</th><th scope="col">What happened</th><th scope="col">Source</th></tr></thead>
 <tbody>
-{% for h in inspection.response %}<tr><td>{{ h.date }}</td><td>{{ h.summary }}</td><td>{{ cite(h.source) }}</td></tr>{% endfor %}
+{% for h in inspection.response %}<tr><td>{{ h.date }}</td><td>{{ h.summary }}</td><td>{{ cite(h.source, short=True) }}</td></tr>{% endfor %}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 <h2>Inspection history</h2>
 <div class="tablewrap"><table class="wide">
 <thead><tr><th scope="col">When</th><th scope="col">What happened</th><th scope="col">Source</th></tr></thead>
 <tbody>
-{% for h in inspection.history %}<tr><td>{{ h.date }}</td><td>{{ h.summary }}</td><td>{{ cite(h.source) }}</td></tr>{% endfor %}
+{% for h in inspection.history %}<tr><td>{{ h.date }}</td><td>{{ h.summary }}</td><td>{{ cite(h.source, short=True) }}</td></tr>{% endfor %}
 </tbody></table></div>
+<p class="source">{{ table_sources() }}</p>
 
 {% endblock %}
