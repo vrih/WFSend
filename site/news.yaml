@@ -11,6 +11,8 @@
 #   summary  one or two plain sentences with the headline figure. Used as the
 #            page description, in the list of news and in the RSS feed.
 #   pages    the site pages the change updated, with a #section if it was one part
+#            of the page. List each page once: with no #section if it changed in
+#            more than one place.
 #   body     HTML, rendered with Jinja. Cite every figure: ref(source, page)
 #            for a document in data/local/sources.yaml, nhs_ref(dataset,
 #            folder) for an NHS England file in data/nhs/, dfe_ref(key) for a
@@ -27,7 +29,7 @@ entries:
     date: 2026-12-17
     title: "High Needs spending line by line, and the money for SEN support in schools, December 2026"
     summary: "Waltham Forest Council still forecasts a £14.755m High Needs overspend this year. Its papers for the Schools Forum show where the money goes, and that the notional SEN budget in mainstream schools is £25.0m, 9.66% of their funding."
-    pages: [money.html#high-needs-lines, money.html#next-year, money.html#notional-sen, spending.html#cost-per-plan, reform-plan.html#timeline, assessments.html#policy]
+    pages: [money.html, spending.html#cost-per-plan, reform-plan.html#timeline, assessments.html#policy]
     body: |
       <h2>What's new</h2>
       <p>The council's papers for the Schools Forum meeting on 9 December 2026 are now on the site. They give the High Needs forecast for 2026/27 at month 7 of the financial year, the DfE's provisional High Needs funding for 2027/28, and how the council works out the money in mainstream school budgets for pupils with SEN.</p>
