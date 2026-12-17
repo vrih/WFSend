@@ -387,6 +387,24 @@ finance:
     detail: 'The forecast overspend rose from £12.241m to £14.755m. The council says "the principal driver of this movement is a forecast increase in demand in Mainstream (£1.020m) and Independent (£0.687m) settings". The report does not say what makes up the rest. It adds: "It is anticipated that there will be further increases in EHC Plans as the SEND reforms are being embedded, after which there should be a decrease." That is the council''s expectation, not a forecast it has published figures for.'
     source: bpcc_nov2026_pack
     page: 236
+  - id: hnb_forecast_2627_m7
+    label: Forecast High Needs overspend 2026/27 (month 7, December 2026 report)
+    value: "£14.755m"
+    detail: 'The same as at month 6. The Schools Forum report compares it with month 4 (£13.682m), an increase of £1.073m, and says it is "a further £4.47m since budget setting". It says: "The average cost of an Education & Health Care Plan (EHCP''s) has gone up 8.2% in special school settings and 7.5% in mainstream settings. There continue to be pressures on the placement of pupils in Independent and Out of Borough settings." The council still forecasts a DSG deficit of £29.076m at 31 March 2027, and £16.187m after the High Needs Stability Grant.'
+    source: sf_dec2026
+    page: "14 to 17"
+  - id: hnb_allocation_2728
+    label: High Needs Block allocation 2027/28 (provisional)
+    value: "£66.347m"
+    detail: 'Before academy recoupment and places the DfE funds directly. The 2026/27 allocation on the same basis was £65.872m. The DfE no longer uses its national formula as the main way to set this. Each council gets its 2026/27 baseline plus extra amounts, including £4,660 for each pupil in a special school or independent specialist provision and a share of £245 million shared out by the number of children aged 2 to 18. The figures will be updated during 2027. The council says "a full review of the high needs budget for 2027/28 is currently taking place to reflect increases in demand".'
+    source: sf_dec2026
+    page: "15, 23 and 24"
+  - id: notional_sen_2627
+    label: Notional SEN budget in mainstream schools 2026/27
+    value: "£25.0m"
+    detail: '9.66% of the Schools Block. The council says that nationally "66% of councils falling in the range of 10%-17.5% with the average being 12.4%". This is the part of each mainstream school''s budget the council identifies as a guide for spending on pupils with SEN. It is not a separate budget. The council told the Schools Forum it must consult the Forum on it every year, and that this "has been unfortunately not occurred in recent years".'
+    source: sf_dec2026
+    page: "27 and 28"
   - id: htst_taxi_2627
     label: Forecast spend on school transport taxis 2026/27
     value: "£2.25m"
@@ -446,6 +464,71 @@ dsg_reserves_2627:
     - { label: "High Needs Block", values: ["19.786", "14.755", "(12.889)", "(5.465)", "16.187"] }
     - { label: "Early Years Block", values: ["(4.362)", "0", "0", "4.362", "0"] }
     - { label: "Total", values: ["14.321", "14.755", "(12.889)", "–", "16.187"] }
+
+# The High Needs Block budget and month 7 forecast for 2026/27, line by line,
+# from the Schools Forum pack of 9 December 2026. Pounds, as published.
+hnb_lines_2627:
+  title: High Needs Block budget and forecast, 2026/27 at month 7 (£)
+  source: sf_dec2026
+  page: 16
+  note: Line names are the council's own. Figures in brackets are underspends or negative amounts. The council does not explain the negative forecast for "AP Exclusions". "Income" is the High Needs funding after the DfE's deductions for academies and colleges. The budget here plans an overspend of £10,284,374. The report says the table shows "the rise in EHCPs over the last 2 years", but the pack has no such figures.
+  columns: ["Budget", "Forecast", "Variance"]
+  rows:
+    - { label: "Independent Fees", values: ["6,080,000", "6,449,550", "369,550"] }
+    - { label: "High Needs Block Legacy Grants", values: ["4,555,200", "4,555,200", "0"] }
+    - { label: "College Top Up Funding - 16-25 Provision", values: ["4,226,000", "4,891,037", "665,037"] }
+    - { label: "Other Local Authority Top Up Funding", values: ["3,490,000", "4,465,013", "975,013"] }
+    - { label: "Alternative Education Services", values: ["3,350,300", "3,758,818", "408,518"] }
+    - { label: "George Monoux College Top Up Funding", values: ["360,000", "305,961", "(54,039)"] }
+    - { label: "High Needs Block General Fund Recharges", values: ["499,000", "531,317", "32,317"] }
+    - { label: "Special Schools Place Funding", values: ["972,500", "1,051,464", "78,964"] }
+    - { label: "Hornbeam Special School Top Up Funding", values: ["5,435,100", "5,758,428", "323,328"] }
+    - { label: "Joseph Clarke Special School Top Up Funding", values: ["724,400", "852,340", "127,940"] }
+    - { label: "Whitefield Special School Top Up Funding", values: ["5,888,600", "5,966,915", "78,315"] }
+    - { label: "Belmont Park Special School Top Up Funding", values: ["947,900", "1,001,415", "53,515"] }
+    - { label: "Special Resource Provision Place Funding", values: ["641,000", "720,000", "79,000"] }
+    - { label: "Special Resource Provision Top Up Funding", values: ["2,676,100", "2,654,356", "(21,744)"] }
+    - { label: "Mainstream Primary Top Up Funding", values: ["13,716,000", "14,058,724", "342,724"] }
+    - { label: "Mainstream Secondary Top Up Funding", values: ["6,933,000", "7,610,439", "677,439"] }
+    - { label: "CEHN - Hawkswood SEND", values: ["512,000", "508,950", "(3,050)"] }
+    - { label: "CEHN - Hawkswood PRU Primary", values: ["200,000", "234,702", "34,702"] }
+    - { label: "CEHN - Hawkswood PRU Secondary", values: ["200,000", "246,437", "46,437"] }
+    - { label: "CEHN - Burnside Secondary PRU", values: ["460,000", "539,815", "79,815"] }
+    - { label: "CEHN - Burnside Assessment", values: ["747,800", "951,212", "203,412"] }
+    - { label: "Big Creative Education College Top Up Funding", values: ["166,000", "210,000", "44,000"] }
+    - { label: "Additional Commissioned Alternative Provision Places", values: ["634,000", "434,483", "(199,517)"] }
+    - { label: "AP Exclusions", values: ["136,000", "(114,121)", "(250,121)"] }
+    - { label: "High Needs Contracts", values: ["934,000", "857,746", "(76,254)"] }
+    - { label: "Contribution to Early Years Inclusion", values: ["770,000", "1,136,734", "366,734"] }
+    - { label: "SEND Outreach Team", values: ["797,000", "886,000", "89,000"] }
+    - { label: "Total", values: ["66,051,900", "70,522,935", "4,471,035"] }
+    - { label: "Income", values: ["(55,767,526)", "(55,767,526)", ""] }
+    - { label: "Overspend", values: ["10,284,374", "14,755,409", ""] }
+
+# How the council works out each mainstream school's notional SEN budget:
+# the share of each funding formula factor it counts. Schools Forum pack,
+# 9 December 2026.
+notional_sen_factors:
+  title: Share of each funding factor counted as the notional SEN budget
+  source: sf_dec2026
+  page: "27 and 28"
+  note: 'Factor names are the council''s own. FSM6 is pupils eligible for free school meals in the last 6 years. IDACI bands measure income deprivation affecting children where a pupil lives. The council calls these the factors it has "historically" used. It does not count English as an additional language, mobility, the lump sum, sparsity, split sites, rates, PFI funding, exceptional circumstances, or the extra funding to reach the minimum per pupil level or the minimum funding guarantee. The council asked the Schools Forum in December 2026 whether to keep these factors.'
+  columns: ["Share"]
+  rows:
+    - { label: "Basic per-pupil entitlement", values: ["3.50%"] }
+    - { label: "FSM6", values: ["36.00%"] }
+    - { label: "IDACI Band F", values: ["38.00%"] }
+    - { label: "IDACI Band E", values: ["38.00%"] }
+    - { label: "IDACI Band D", values: ["38.00%"] }
+    - { label: "IDACI Band C", values: ["38.00%"] }
+    - { label: "IDACI Band B", values: ["38.00%"] }
+    - { label: "IDACI Band A", values: ["38.00%"] }
+    - { label: "Primary low prior attainment", values: ["77.00%"] }
+    - { label: "Secondary low prior attainment (year 7)", values: ["77.00%"] }
+    - { label: "Secondary low prior attainment (year 8)", values: ["77.00%"] }
+    - { label: "Secondary low prior attainment (year 9)", values: ["77.00%"] }
+    - { label: "Secondary low prior attainment (year 10)", values: ["77.00%"] }
+    - { label: "Secondary low prior attainment (year 11)", values: ["77.00%"] }
 
 # The DSG deficit as the council's Statement of Accounts records it: the
 # balance on the "DSG Adjustment Account", an unusable reserve, in £'000 as

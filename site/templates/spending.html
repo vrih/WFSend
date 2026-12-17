@@ -28,6 +28,7 @@
 {{ ui.foi_table(pl) }}
 {% set lp = local.live_plans|selectattr("period", "equalto", "March 2026")|first %}
 <p class="note">The response doesn't say which year these figures are for. The council reported {{ "{:,}".format(lp.value) }} plans in March 2026{{ ref(lp.source, lp.page) }}, and its January 2026 return to the DfE counted {{ fmt(pcn["Total"]["Jan 2026"], "count") }}. {{ "{:,}".format(pl.rows[1].value) }} is closer to the {{ fmt(pcn["Total"]["Jan 2025"], "count") }} it reported in January 2025, so the figures may be for 2024-25. Treat the average as a rough guide.</p>
+<p>The council told the Schools Forum in December 2026 that "the average cost of an Education & Health Care Plan (EHCP's) has gone up 8.2% in special school settings and 7.5% in mainstream settings"{{ ref("sf_dec2026", 16) }}. It didn't give the averages or say over what period they rose. Its High Needs forecast line by line is on the <a href="money.html#high-needs-lines">Money page</a>.</p>
 
 {% set pay = d.supplier_payments %}{% set ly = pay.latest_year %}
 {% set src %}Source: London Borough of Waltham Forest, <a class="cite" href="{{ pay.manifest.url }}">{{ pay.manifest.title }}</a> (downloaded {{ fetched(pay.manifest) }}). Copy used here: <a href="data/spend_send_payments.csv">spend_send_payments.csv</a>.{% endset %}
