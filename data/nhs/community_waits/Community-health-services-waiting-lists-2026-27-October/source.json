@@ -1,0 +1,79 @@
+{
+  "dataset": "community_waits",
+  "original_file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+  "original_sha256": "c5fd2d4afaf82ddcc50e9b7f8c50bf5b324d0ac3e84c2638468ce4f8dd4bc144",
+  "original_bytes": 1427241,
+  "extracted": "2026-12-17",
+  "files": [
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Cover page",
+      "rows_kept": 0
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Contents",
+      "rows_kept": 0
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 1",
+      "rows_kept": 5
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 2",
+      "rows_kept": 3
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 3",
+      "rows_kept": 5
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 4",
+      "rows_kept": 8
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 4a",
+      "rows_kept": 8
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 4b",
+      "rows_kept": 8
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 4c",
+      "rows_kept": 8
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 4d",
+      "rows_kept": 8
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 4e",
+      "rows_kept": 8
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 4f",
+      "rows_kept": 8
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 4g",
+      "rows_kept": 8
+    },
+    {
+      "file": "Community-health-services-waiting-lists-2026-27-October.xlsx",
+      "sheet": "Table 4h",
+      "rows_kept": 8
+    }
+  ]
+}
