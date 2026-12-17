@@ -41,7 +41,7 @@
   {{ ui.tile("SEND Tribunal appeal rate, " ~ d.appeal_rate.latest_period,
              fmt(d.appeal_rate.latest[WF]), "England " ~ fmt(d.appeal_rate.latest["England"]) ~ " · Similar areas " ~ fmt(d.appeal_rate.latest[SN]), rank_text(d.appeal_rate), "Complaints and appeals", "disputes.html", sn_rank_text(d.appeal_rate)) }}
   {{ ui.tile("Schools budget (DSG) deficit, 31 March 2026",
-             fin.dsg_deficit.value, "High Needs overspend forecast for 2026/27: " ~ fin.hnb_forecast_2627_nov.value, "", "Money", "money.html") }}
+             fin.dsg_deficit.value, "High Needs overspend forecast for 2026/27: " ~ fin.hnb_forecast_2627_m7.value, "", "Money", "money.html") }}
   {{ ui.tile("Ofsted / CQC area SEND inspection, February 2025",
              "Inconsistent", "The middle of three outcomes: experiences and outcomes are inconsistent", "", "Inspection and targets", "targets.html#inspection") }}
 </ul>

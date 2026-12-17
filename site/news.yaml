@@ -23,6 +23,39 @@
 
 entries:
 
+  - id: schools-forum-december-2026
+    date: 2026-12-17
+    title: "High Needs spending line by line, and the money for SEN support in schools, December 2026"
+    summary: "Waltham Forest Council still forecasts a £14.755m High Needs overspend this year. Its papers for the Schools Forum show where the money goes, and that the notional SEN budget in mainstream schools is £25.0m, 9.66% of their funding."
+    pages: [money.html#high-needs-lines, money.html#next-year, money.html#notional-sen, spending.html#cost-per-plan, reform-plan.html#timeline, assessments.html#policy]
+    body: |
+      <h2>What's new</h2>
+      <p>The council's papers for the Schools Forum meeting on 9 December 2026 are now on the site. They give the High Needs forecast for 2026/27 at month 7 of the financial year, the DfE's provisional High Needs funding for 2027/28, and how the council works out the money in mainstream school budgets for pupils with SEN.</p>
+
+      <h2>What the figures show</h2>
+      <ul>
+        <li>The council still forecasts a High Needs overspend of £14.755m in 2026/27, the same as in November. That is £4.47m more than the £10.28m overspend it planned when it set the budget. It forecasts a deficit of £29.076m at 31 March 2027, and £16.187m after the High Needs Stability Grant{{ ref("sf_dec2026", "pages 14 to 17") }}.</li>
+        <li>The council says "the average cost of an Education & Health Care Plan (EHCP's) has gone up 8.2% in special school settings and 7.5% in mainstream settings"{{ ref("sf_dec2026", 16) }}.</li>
+        <li>The largest overspends are on top-up funding paid to other councils (£975,013 over budget), top-up funding for pupils in mainstream secondary schools (£677,439) and for colleges (£665,037). Spending on early years inclusion funding is £366,734 over its £770,000 budget{{ ref("sf_dec2026", 16) }}.</li>
+        <li>The DfE's provisional High Needs funding for Waltham Forest in 2027/28 is £66.347m, against £65.872m in 2026/27, a rise of less than 1%{{ ref("sf_dec2026", "pages 15 and 24") }}.</li>
+        <li>The notional SEN budget, the part of mainstream schools' budgets identified as a guide for spending on pupils with SEN, was £25.0m in 2026/27, or 9.66% of the Schools Block. The council says two-thirds of councils use between 10% and 17.5%, and the average is 12.4%. It told the Forum it should have consulted it on this every year, but this "has been unfortunately not occurred in recent years"{{ ref("sf_dec2026", "pages 27 and 28") }}.</li>
+      </ul>
+
+      <h2>What it means for families</h2>
+      <ul>
+        <li>Most children with SEN in mainstream schools don't have an EHC plan, and schools pay for their support from their own budgets. The notional SEN budget doesn't add money, but it shows how much of a school's budget the council expects to go on SEN support.</li>
+        <li>Children on early years inclusion funding (SENIF) now keep it until the end of Reception. The council told the Forum in October that the change "is implemented"{{ ref("sf_dec2026", 11) }}.</li>
+        <li>The council promised the Schools Forum a breakdown of how its SEND Reform Plan money, including "Experts at Hand" support for schools, will be spent. It wasn't on the December agenda, or on the list of items for January{{ ref("sf_dec2026", "pages 2 and 3") }}.</li>
+      </ul>
+
+      <h2>What the figures can't show</h2>
+      <ul>
+        <li>The council doesn't say what the average cost of an EHC plan is, or over what period it rose. A higher average could mean more support in each plan, higher prices, or more children with greater needs.</li>
+        <li>The report says it shows "the rise in EHCPs over the last 2 years", but the papers include no such figures.</li>
+        <li>The 2027/28 funding is provisional and will change during 2027. The council is reviewing its High Needs budget for next year and hasn't published it.</li>
+        <li>Councils work out the notional SEN budget in different ways, so the shares can't be compared exactly.</li>
+      </ul>
+
   - id: camhs-waits-october-2026
     date: 2026-12-10
     title: "Shorter mental health waits for children in North East London, October 2026"
