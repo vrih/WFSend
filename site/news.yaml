@@ -25,6 +25,38 @@
 
 entries:
 
+  - id: community-health-waits-october-2026
+    date: 2026-12-17
+    title: "More children waiting over a year for a community paediatrician, October 2026"
+    summary: "At the end of October 2026, 1,947 children on NELFT's community paediatrics waiting list had waited over a year, up from 1,719 a month earlier and 709 a year earlier. 78.3% of the 4,833 children waiting had waited over 18 weeks."
+    pages: [health.html#nhs-waits]
+    body: |
+      <h2>What's new</h2>
+      <p>NHS England's community health services waiting lists for October 2026 are now on the health page. They show how many children were waiting at the end of the month for services such as community paediatrics and therapies, and how long they had already waited. NELFT, the NHS trust that runs children's community health services in Waltham Forest, is the provider shown.</p>
+
+      <h2>What the figures show</h2>
+      <ul>
+        <li>4,833 children were on NELFT's community paediatrics waiting list at the end of October 2026, down from 5,073 at the end of September. But 1,947 of them had waited over a year, up from 1,719{{ nhs_ref("community_waits", "Community-health-services-waiting-lists-2026-27-October") }}{{ nhs_ref("community_waits", "Community-health-services-waiting-lists-2026-27-September") }}. That is about 2 in every 5 children on the list.</li>
+        <li>A year earlier, at the end of October 2025, 3,893 children were on the list and 709 had waited over a year{{ nhs_ref("community_waits", "Community-health-services-waiting-lists-2025-26-October") }}.</li>
+        <li>3,782 of the children waiting for community paediatrics in October 2026, or 78.3%, had waited over 18 weeks. In October 2025 it was 52.3%. In October 2026 it was 68.4% across London and 75.8% across England.</li>
+        <li>Waits for therapies at NELFT were shorter. The share of children who had waited over 18 weeks was 12.5% for speech and language therapy (1,341 children waiting), 22.7% for occupational therapy (736), 3.5% for physiotherapy (1,071) and 28.1% for audiology (538). For speech and language therapy, England's figure was 33.8%.</li>
+        <li>For wheelchairs, orthotics, prosthetics and equipment, 29 of the 199 children waiting had waited over 18 weeks (14.6%), up from 7.5% in September.</li>
+      </ul>
+
+      <h2>What it means for families</h2>
+      <ul>
+        <li>Community paediatricians see children with complex needs, assess children under 5 for autism, and give medical advice for EHC needs assessments{{ ref("nelft_wf_community_paeds", "list of services") }}. A long wait to see one can hold up a diagnosis or the health advice in an EHC plan.</li>
+        <li>When the council asks a health service for advice for an EHC needs assessment, the service must normally send it within 6 weeks{{ ref("send_regs_2014", "regulation 8") }}. The council must issue the final plan within 20 weeks of the request{{ ref("send_regs_2014", "regulation 13(2)") }}. Our <a href="deadlines.html">deadlines calculator</a> works out the dates for your child.</li>
+      </ul>
+
+      <h2>What the figures can't show</h2>
+      <ul>
+        <li>NELFT also serves other boroughs, so these figures are not for Waltham Forest alone.</li>
+        <li>The figures count children still waiting, and how long they had waited so far. They don't show how long a child referred now will wait.</li>
+        <li>NHS England publishes these as management information that hasn't been validated. Providers that don't send data in a month change the London and England totals.</li>
+        <li>The percentages are worked out by this site from NHS England's counts. Some lists are small, so a few children can move them a lot: the wheelchair and equipment figures are an example.</li>
+      </ul>
+
   - id: schools-forum-december-2026
     date: 2026-12-17
     title: "High Needs spending line by line, and the money for SEN support in schools, December 2026"
