@@ -62,6 +62,7 @@ COLUMNS = [
 # Ofsted has renamed columns between months. The site's extract keeps the names
 # it was first built with, so map the newer published names back to them.
 ALIASES = {
+    "Web Link (opens in new window)": "Web Link",
     "Latest OEIF safeguarding is effective?": "Latest OEIF  safeguarding is effective?",
     "School name at time of ungraded inspection": "School name at time of the ungraded inspection",
 }
