@@ -8,9 +8,11 @@ releases:
   - key: tribunals
     title: Tribunals statistics quarterly, July to September 2026
     covers: SEND Tribunal appeals and outcomes for England, academic year 2025/26 (not broken down by council)
-    date: 2026-12-10
-    status: confirmed
-    url: https://www.gov.uk/government/statistics/announcements/tribunals-statistics-quarterly-july-to-september-2026
+    # The release came out on 10 December 2026 without the yearly SEND tables. It says they are delayed to the end of January 2027.
+    date: 2027-01-31
+    display: January 2027
+    status: provisional
+    url: https://www.gov.uk/government/statistics/tribunals-statistics-quarterly-july-to-september-2026
   - key: ehcp
     title: "Education, health and care plans: reporting year 2027"
     covers: Plans in place in January 2027, and requests, 20-week timeliness, annual reviews and tribunal appeal rates for the 2026 calendar year
@@ -46,12 +48,6 @@ releases:
     display: March 2027
     status: provisional
     url: https://www.gov.uk/government/statistics/announcements/school-capacity-in-england-academic-year-2025-to-2026
-  - key: ks2_revised
-    title: "Key stage 2 attainment (revised): 2026"
-    covers: Revised results at the end of primary school for 2025/26, replacing the provisional figures
-    date: 2026-12-10
-    status: confirmed
-    url: https://www.gov.uk/government/statistics/announcements/key-stage-2-attainment-revised-2026
   - key: ks4_revised
     title: Key stage 4 performance 2026 (revised)
     covers: Revised GCSE results for 2025/26, replacing the provisional figures

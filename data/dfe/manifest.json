@@ -145,13 +145,13 @@
   "ks2_attainment": {
     "title": "Attainment by region, local authority and pupil characteristics",
     "publication": "ks2",
-    "dataset_url": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/33799174-6834-4433-b0d0-a0e602ea90b7",
-    "download_url": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/33799174-6834-4433-b0d0-a0e602ea90b7/csv",
-    "api_id": null,
-    "api_version": null,
-    "published": null,
+    "dataset_url": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/9628aad9-a372-4de3-ba88-6461f6133ca3",
+    "download_url": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/9628aad9-a372-4de3-ba88-6461f6133ca3/csv",
+    "api_id": "d42e9901-ffd5-0871-87a4-5c99e5ae1f62",
+    "api_version": "2.0.2",
+    "published": "2026-12-18T14:03:22.249727+00:00",
     "rows": 1358,
-    "fetched": "2026-10-25"
+    "fetched": "2026-12-28"
   },
   "ks4_destinations_sen": {
     "title": "Key stage 4 destination measures",

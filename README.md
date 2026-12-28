@@ -235,7 +235,6 @@ release comes out. Check them each year:
 |---|---|
 | Education, health and care plans (annual reviews, assessments, appeal rates) | June |
 | Special educational needs in England | June |
-| Key stage 2 attainment | September (provisional), December (revised) |
 | Suspensions and permanent exclusions | July |
 | LA and school expenditure (section 251 outturn) | Usually winter |
 | Pupil absence (autumn and spring terms) | Summer, with the full year in spring |
