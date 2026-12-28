@@ -380,6 +380,22 @@ cabinet_dec2026_htst:
   url: https://democracy.walthamforest.gov.uk/documents/s112085/HTST%20Taxis%20Open%20Framework%20-%20Dec%20Cabinet.pdf
   notes: The final version of the draft published with the Children and Families Scrutiny Committee papers on 4 November 2026 (scrutiny_nov2026_htst_cabinet). The figures and their pages are the same as in the draft. The PDF has no printed page numbers, so pages are PDF page numbers.
 
+cabinet_dec2026_month6:
+  title: 2026-27 Month 6 Budget Monitoring (Cabinet report)
+  publisher: London Borough of Waltham Forest
+  date: 2026-12-01
+  meeting: Cabinet, 1 December 2026
+  url: https://www.civico.net/walthamforest/documents/74243856/download
+  notes: The report asks Cabinet to approve the savings in its Appendix 4 (cabinet_dec2026_savings). Page numbers are pages of the PDF.
+
+cabinet_dec2026_savings:
+  title: Savings Proposals for Approval (Appendix 4 to the month 6 budget monitoring report)
+  publisher: London Borough of Waltham Forest
+  date: 2026-12-01
+  meeting: Cabinet, 1 December 2026
+  url: https://www.civico.net/walthamforest/documents/74243855/download
+  notes: A 1-page table of savings by year, in thousands of pounds.
+
 # Letters and emails sent to the site's author by named council or NHS
 # officers. They are not published, so they have `kind: correspondence` and
 # no url. Attribute them to the person and their role. Quote them exactly,
