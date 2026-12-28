@@ -25,6 +25,36 @@
 
 entries:
 
+  - id: key-stage-2-results-correction-2026
+    date: 2026-12-28
+    title: "Correction: key stage 2 results for pupils with SEND, and the revised 2026 figures"
+    summary: "Our key stage 2 chart showed results for reading only, not reading, writing and maths together. The right figure for Waltham Forest pupils with an EHC plan in 2025/26 is 24.5%, not 35.3%."
+    pages: [outcomes.html#ks2_educ]
+    body: |
+      <h2>What was wrong</h2>
+      <p>The key stage 2 chart on the outcomes page said it showed pupils who met the expected standard in reading, writing and maths. By mistake, the figures behind it were for reading only. Fewer pupils meet the standard in all three subjects, so every percentage in the chart was too high, for every area and year. We're sorry for the mistake.</p>
+      <p>We have corrected every year. We have also replaced the provisional results for 2025/26 with the revised ones the DfE published in December 2026.</p>
+
+      <h2>What the figures show</h2>
+      <ul>
+        <li>In 2025/26, 63 of the 257 pupils with an EHC plan in Waltham Forest, or 24.5%, met the expected standard in reading, writing and maths{{ dfe_ref("ks2_attainment") }}. The site had said 35.3%. It was 13.5% in London and 10.2% in England.</li>
+        <li>In 2024/25 it was 28 of 230 pupils in Waltham Forest, or 12.2%.</li>
+        <li>For pupils on SEN support in Waltham Forest it was 51.0% in 2025/26 (240 of 471 pupils), down from 54.1% in 2024/25. The site had said 67.7% for 2025/26. It was 44.9% in London and 31.5% in England.</li>
+      </ul>
+
+      <h2>What it means for families</h2>
+      <ul>
+        <li>A larger share of pupils with SEND in Waltham Forest met the standard than in London or England in 2025/26. That was also true of the reading figures we showed before.</li>
+        <li>About 3 in 4 pupils with an EHC plan in Waltham Forest, and about half of those on SEN support, did not meet the standard in all three subjects.</li>
+      </ul>
+
+      <h2>What the figures can't show</h2>
+      <ul>
+        <li>The number of pupils with an EHC plan in each year group is small, so the percentage can change a lot from one year to the next.</li>
+        <li>The figures don't show the progress pupils made from their own starting points, or why results changed.</li>
+        <li>The percentages are worked out by this site from the DfE's counts. The 2025/26 results are revised, not final.</li>
+      </ul>
+
   - id: community-health-waits-october-2026
     date: 2026-12-17
     title: "More children waiting over a year for a community paediatrician, October 2026"

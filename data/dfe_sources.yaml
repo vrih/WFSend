@@ -12,7 +12,8 @@
 #
 # `keep` restricts rows to the breakdowns the site uses, to keep the committed
 # CSVs small. Rows are always limited to England, London, the London boroughs
-# and Waltham Forest's statistical neighbours (listed below).
+# and Waltham Forest's statistical neighbours (listed below). Quote any value
+# that contains a comma, or YAML splits it into two values.
 
 # The 10 councils most like Waltham Forest, from the DfE's Children's services
 # statistical neighbour benchmarking tool (ModelLong sheet). The site compares
@@ -170,10 +171,9 @@ datasets:
 
   ks2_attainment:
     publication: ks2
-    file_id: 33799174-6834-4433-b0d0-a0e602ea90b7
-    title: Attainment by region, local authority and pupil characteristics
+    api_id: d42e9901-ffd5-0871-87a4-5c99e5ae1f62
     keep:
-      subject: [Reading, writing and maths]
+      subject: ["Reading, writing and maths"]
       sex: [Total]
       disadvantage_status: [Total]
       fsm_status: [Total]
