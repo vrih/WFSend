@@ -55,6 +55,35 @@ entries:
         <li>The percentages are worked out by this site from the DfE's counts. The 2025/26 results are revised, not final.</li>
       </ul>
 
+  - id: post-16-transport-saving-december-2026
+    date: 2026-12-28
+    title: "Council plans to review post-16 school transport to save £167,000"
+    summary: "Waltham Forest Council plans to review and consult on its transport policy for young people over 16. It expects to save £97,000 in 2027/28 and £70,000 in 2028/29."
+    pages: [spending.html#post-16-transport]
+    body: |
+      <h2>What's new</h2>
+      <p>The council's budget papers for its Cabinet meeting on 1 December 2026 include a proposal on transport to school and college for young people over 16. It is now on the spending page.</p>
+
+      <h2>What the figures show</h2>
+      <ul>
+        <li>The council's list of savings says: "Reviewing and consulting on the Post 16 Policy for Home to School Transport. Proposal subject to consultation." It puts the saving at £97,000 in 2027/28 and £70,000 in 2028/29, £167,000 in total{{ ref("cabinet_dec2026_savings", 1) }}.</li>
+        <li>Cabinet was asked to approve the full list, which adds up to £4.205m across the council{{ ref("cabinet_dec2026_month6", 2) }}.</li>
+        <li>The council says it will publish its full programme of savings up to 2029/30 with the final budget in February 2027{{ ref("cabinet_dec2026_month6", 5) }}.</li>
+      </ul>
+
+      <h2>What it means for families</h2>
+      <ul>
+        <li>Nothing has changed yet. The council says the proposal is subject to consultation, so families should be able to give their views before it changes the policy.</li>
+        <li>If your child is over 16, or soon will be, and uses council transport to get to school or college, look out for the consultation.</li>
+      </ul>
+
+      <h2>What the figures can't show</h2>
+      <ul>
+        <li>The papers don't say what would change, how many young people it would affect or when the consultation will start.</li>
+        <li>We haven't yet seen the minutes showing what Cabinet decided.</li>
+        <li>The papers don't say how much of the saving would come from transport for young people with SEND.</li>
+      </ul>
+
   - id: community-health-waits-october-2026
     date: 2026-12-17
     title: "More children waiting over a year for a community paediatrician, October 2026"

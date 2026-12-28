@@ -611,6 +611,21 @@ htst_taxi_framework:
   forum_themes: communication with families, driver consistency, safeguarding, SEND-specific training, information sharing and the importance of defining what good-quality Home to School Transport looks like from the perspective of children and families
   forum_page: 5
 
+# Proposed saving on post-16 school transport, from Appendix 4 to the month 6
+# budget report to Cabinet on 1 December 2026. The table is in £'000: 97 in
+# 2027/28, 70 in 2028/29, 167 in total, and nothing in 2026/27 or 2029/30.
+post16_transport_saving:
+  source: cabinet_dec2026_savings
+  report_source: cabinet_dec2026_month6
+  cabinet_date: 1 December 2026
+  description: "Reviewing and consulting on the Post 16 Policy for Home to School Transport. Proposal subject to consultation."
+  saving_2728: "£97,000"
+  saving_2829: "£70,000"
+  total: "£167,000"
+  page: 1
+  approve_page: 2
+  programme_page: 5
+
 # Schools Capital Programme 2026-2030, report to Cabinet on 1 December 2026.
 # The PDF has no printed page numbers, so pages are PDF page numbers.
 schools_capital_2026:
